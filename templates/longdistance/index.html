@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Miles Apart</title>
+<meta name="theme-color" content="#f4ecdc">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath fill='%232f5aa8' d='M4 20 36 6 26 36 19 23z'/%3E%3Cpath fill='%23d94b4b' d='M19 23 36 6 15 26z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Courier+Prime:wght@400;700&family=Long+Cang&family=Noto+Sans+SC:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="../../shared/runtime.css">
+<style>
+  :root {
+    --paper: #f4ecdc; --card: #fffdf7; --red: #d94b4b; --blue: #2f5aa8; --ink: #2b2b33; --ink-soft: #77736b; --line: #e3d8c3;
+    --mono: "Courier Prime", "Noto Sans SC", monospace;
+    --hand: "Long Cang", "Caveat", cursive;
+    --body: "Noto Sans SC", "Courier Prime", sans-serif;
+    --music-fg: #2b2b33; --music-bg: rgba(255,253,247,.85); --music-line: #e3d8c3;
+  }
+  :root[data-lang="en"] { --hand: "Caveat", "Long Cang", cursive; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; color: var(--ink); font-family: var(--body); -webkit-tap-highlight-color: transparent; background: var(--paper);
+    background-image: radial-gradient(rgba(120, 100, 60, .07) 1px, transparent 1px); background-size: 14px 14px; }
+  body.locked { overflow: hidden; }
+  .wrap { max-width: 480px; margin: 0 auto; padding: calc(60px + env(safe-area-inset-top, 0px)) 18px calc(60px + env(safe-area-inset-bottom, 0px)); display: grid; gap: 22px; }
+  .airmail { position: relative; padding: 8px; border-radius: 12px; background: repeating-linear-gradient(-45deg, var(--red) 0 12px, var(--card) 12px 22px, var(--blue) 22px 34px, var(--card) 34px 44px); box-shadow: 0 14px 34px rgba(60, 40, 10, .15); }
+  .airmail > .inner { background: var(--card); border-radius: 6px; padding: 20px 18px; }
+
+  /* ================= 航空信封面 ================= */
+  .cover { position: fixed; inset: 0; z-index: 30; display: grid; place-items: center; padding: 20px; background: var(--paper); cursor: pointer; transition: opacity .8s ease .5s, visibility 0s 1.3s; }
+  .cover.gone { opacity: 0; visibility: hidden; pointer-events: none; }
+  .env { width: min(92vw, 380px); aspect-ratio: 16 / 10; transition: transform 1s cubic-bezier(.6,0,.4,1); animation: tilt 4s ease-in-out infinite; }
+  .cover.gone .env { animation: none; transform: translateY(-80vh) rotate(-14deg); }
+  @keyframes tilt { 0%, 100% { transform: rotate(-2deg); } 50% { transform: rotate(1deg) translateY(-6px); } }
+  .env .inner { position: relative; height: 100%; display: grid; align-content: end; }
+  .env .par { position: absolute; left: 14px; top: 12px; font-family: var(--mono); font-weight: 700; font-size: 12px; color: var(--blue); border: 2px solid var(--blue); padding: 3px 8px; border-radius: 4px; letter-spacing: .1em; transform: rotate(-3deg); }
+  .stamp { position: absolute; right: 14px; top: 10px; width: 64px; height: 76px; background: #fff; padding: 5px;
+    -webkit-mask: radial-gradient(circle 3px, transparent 98%, #000) -3px -3px / 9px 9px; mask: radial-gradient(circle 3px, transparent 98%, #000) -3px -3px / 9px 9px; }
+  .stamp div { height: 100%; background: linear-gradient(160deg, var(--stamp-a, #ffd1dc), var(--stamp-b, #ff8fab)); display: grid; place-items: center; color: #fff; font-size: 26px; position: relative; }
+  .stamp div::after { content: "520"; position: absolute; bottom: 3px; right: 5px; font-family: var(--mono); font-size: 9px; font-weight: 700; }
+  .postmark { position: absolute; right: 54px; top: 34px; width: 74px; height: 74px; border-radius: 50%; border: 2px solid rgba(43, 43, 51, .45); display: grid; place-items: center; text-align: center;
+    font-family: var(--mono); font-size: 9px; line-height: 1.3; color: rgba(43, 43, 51, .6); transform: rotate(-14deg); }
+  .postmark::after { content: ""; position: absolute; left: -46px; top: 30px; width: 44px; height: 14px; background: repeating-linear-gradient(transparent 0 3px, rgba(43,43,51,.4) 3px 4px); }
+  .env .addr { font-family: var(--hand); font-size: 28px; line-height: 1.2; padding-left: 8px; }
+  :root[data-lang="en"] .env .addr { font-size: 32px; }
+  .env .addr small { display: block; font-family: var(--mono); font-size: 12px; color: var(--ink-soft); }
+  .cover .hint { position: absolute; left: 0; right: 0; bottom: calc(14vh + env(safe-area-inset-bottom, 0px)); text-align: center; font-family: var(--mono); font-size: 13px; color: var(--ink-soft); letter-spacing: .12em; animation: blink 2.2s ease-in-out infinite; }
+  @keyframes blink { 0%, 100% { opacity: .35; } 50% { opacity: 1; } }
+
+  /* ================= 登机牌 ================= */
+  .pass { background: var(--card); border-radius: 16px; overflow: hidden; box-shadow: 0 14px 34px rgba(60, 40, 10, .15); }
+  .pass header { display: flex; justify-content: space-between; align-items: center; padding: 12px 18px; background: var(--blue); color: #fff; font-family: var(--mono); font-size: 12px; letter-spacing: .14em; }
+  .pass header b { font-size: 14px; }
+  .route { display: grid; grid-template-columns: 1fr auto 1fr; align-items: end; gap: 6px; padding: 18px 18px 4px; }
+  .route .city { font-family: var(--mono); }
+  .route .city small { display: block; font-size: 11px; color: var(--ink-soft); letter-spacing: .1em; }
+  .route .city b { display: block; font-size: 30px; line-height: 1.1; letter-spacing: .02em; }
+  .route .city span { display: block; font-size: 13px; overflow-wrap: anywhere; }
+  .route .city.to { text-align: right; }
+  .flight { position: relative; height: 70px; margin: 0 18px; }
+  .flight svg { width: 100%; height: 100%; overflow: visible; }
+  .meta { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; padding: 8px 18px 16px; font-family: var(--mono); }
+  .meta small { display: block; font-size: 10px; color: var(--ink-soft); letter-spacing: .12em; }
+  .meta b { font-size: 14px; overflow-wrap: anywhere; }
+  .tear { position: relative; border-top: 2px dashed var(--line); margin: 0 14px; }
+  .tear::before, .tear::after { content: ""; position: absolute; top: -12px; width: 22px; height: 22px; border-radius: 50%; background: var(--paper); }
+  .tear::before { left: -26px; } .tear::after { right: -26px; }
+  .count { padding: 16px 18px 20px; text-align: center; }
+  .count .title { font-size: 13px; letter-spacing: .3em; color: var(--ink-soft); }
+  :root[data-lang="en"] .count .title { letter-spacing: .1em; font-family: var(--mono); }
+  .flaps { display: flex; justify-content: center; gap: 8px; margin-top: 10px; }
+  .flap { min-width: 62px; }
+  .flap b { display: block; position: relative; font-family: var(--mono); font-weight: 700; font-size: 32px; line-height: 1; padding: 12px 6px; color: #fff; background: #2b2b33; border-radius: 8px; box-shadow: inset 0 -2px 0 rgba(0,0,0,.4); }
+  .flap b::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: rgba(0,0,0,.6); }
+  .flap b.tick { animation: flip .35s ease; }
+  @keyframes flip { 0% { transform: rotateX(0); } 50% { transform: rotateX(-80deg); } 100% { transform: rotateX(0); } }
+  .flap small { display: block; margin-top: 5px; font-size: 11px; color: var(--ink-soft); font-family: var(--mono); }
+  .met { font-family: var(--hand); font-size: 34px; color: var(--red); margin-top: 8px; }
+
+  /* ================= 两地时钟 ================= */
+  .clocks { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .clock { background: var(--card); border-radius: 16px; padding: 16px 12px 14px; text-align: center; box-shadow: 0 10px 24px rgba(60, 40, 10, .12); }
+  .clock svg { width: 96px; height: 96px; display: block; margin: 0 auto 8px; }
+  .clock .who { font-weight: 700; font-size: 15px; overflow-wrap: anywhere; }
+  .clock .where { font-size: 12px; color: var(--ink-soft); overflow-wrap: anywhere; }
+  .clock .time { font-family: var(--mono); font-size: 18px; margin-top: 4px; }
+  .clock .time i { font-style: normal; margin-left: 4px; }
+  .gap { text-align: center; font-family: var(--mono); font-size: 12px; color: var(--ink-soft); margin-top: -8px; }
+
+  /* ================= 信 ================= */
+  .letter .inner { background-image: repeating-linear-gradient(transparent 0 35px, rgba(47, 90, 168, .14) 35px 36px); background-position: 0 14px; }
+  .letter p { margin: 0; font-family: var(--hand); font-size: 23px; line-height: 36px; overflow-wrap: anywhere; }
+  :root[data-lang="en"] .letter p { font-size: 26px; }
+  .letter .sign { margin-top: 14px; text-align: right; font-family: var(--hand); font-size: 26px; color: var(--blue); }
+  .miss { display: grid; justify-items: center; gap: 8px; }
+  .missBtn { font-family: var(--mono); font-weight: 700; font-size: 17px; color: #fff; background: var(--red); border: none; border-radius: 999px; padding: 13px 28px; cursor: pointer; box-shadow: 0 8px 20px rgba(217, 75, 75, .35); transition: transform .2s cubic-bezier(.2,1.6,.4,1); }
+  .missBtn:active { transform: scale(.94); }
+  .missCount { font-family: var(--mono); font-size: 12px; color: var(--ink-soft); }
+  .plane { position: fixed; z-index: 40; width: 46px; pointer-events: none; offset-rotate: auto; animation: fly 2.4s cubic-bezier(.4,0,.6,1) forwards; }
+  @keyframes fly { from { offset-distance: 0%; opacity: 1; } 85% { opacity: 1; } to { offset-distance: 100%; opacity: 0; } }
+  .reveal { opacity: 0; transform: translateY(18px); transition: opacity .8s ease, transform .8s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { .env, .cover .hint { animation: none; } .flap b.tick { animation: none; } .reveal { transition: none; } }
+</style>
+</head>
+<body class="locked">
+
+<div class="cover" id="cover" role="button" tabindex="0">
+  <div class="env airmail"><div class="inner">
+    <div class="par">PAR AVION · 航空</div>
+    <div class="stamp"><div>♥</div></div>
+    <div class="postmark" id="postmark"></div>
+    <div class="addr" id="addr"></div>
+  </div></div>
+  <div class="hint" id="coverHint"></div>
+</div>
+
+<main class="wrap">
+  <section class="pass reveal" id="pass">
+    <header><b>BOARDING PASS</b><span id="passKicker"></span></header>
+    <div class="route">
+      <div class="city"><small>FROM</small><b id="fromCode"></b><span id="fromCity"></span></div>
+      <div></div>
+      <div class="city to"><small>TO</small><b id="toCode"></b><span id="toCity"></span></div>
+    </div>
+    <div class="flight"><svg viewBox="0 0 300 70" preserveAspectRatio="none" aria-hidden="true">
+      <path id="arc" d="M6 62 Q150 -30 294 62" fill="none" stroke="#2f5aa8" stroke-width="2" stroke-dasharray="4 6" opacity=".55" vector-effect="non-scaling-stroke"/>
+      <circle cx="6" cy="62" r="4" fill="#2f5aa8"/><circle cx="294" cy="62" r="4" fill="#d94b4b"/>
+      <g><path d="M-9 -4 L10 0 L-9 4 L-5 0 Z" fill="#d94b4b"/>
+        <animateMotion dur="5s" repeatCount="indefinite" rotate="auto" keyPoints="0;1" keyTimes="0;1" calcMode="spline" keySplines=".45 0 .55 1"><mpath href="#arc"/></animateMotion></g>
+    </svg></div>
+    <div class="meta">
+      <div><small>PASSENGER</small><b id="passenger"></b></div>
+      <div><small>FLIGHT</small><b>LOVE 520</b></div>
+      <div><small id="distLabel">DISTANCE</small><b id="dist"></b></div>
+    </div>
+    <div class="tear"></div>
+    <div class="count">
+      <div class="title" id="countTitle"></div>
+      <div class="flaps" id="flaps"></div>
+      <div class="met" id="met" hidden></div>
+    </div>
+  </section>
+
+  <section class="clocks reveal" id="clocks"></section>
+  <div class="gap reveal" id="gap"></div>
+
+  <section class="airmail letter reveal" id="letter"><div class="inner"><p id="letterText"></p><div class="sign" id="sign"></div></div></section>
+
+  <section class="miss reveal">
+    <button class="missBtn" id="missBtn" type="button"></button>
+    <div class="missCount" id="missCount"></div>
+  </section>
+</main>
+
+<!-- JTS:DATA -->
+<script src="../../shared/runtime.js"></script>
+<script src="schema.js"></script>
+<script>
+(function () {
+  const F = JTS.load(), L = JTS.L, esc = JTS.esc, $ = (id) => document.getElementById(id);
+  const P = JTS.preview, reduce = JTS.reduce;
+  // 从送的人那边飞到收的人那边
+  const me = { name: F.boy, city: F.boyCity, zone: F.boyZone };      // boy = 送的人
+  const you = { name: F.girl, city: F.girlCity, zone: F.girlZone };
+  const code = (city) => { const a = Array.from(String(city || '').replace(/\s+/g, '')); return /^[a-z]/i.test(a[0] || '') ? a.slice(0, 3).join('').toUpperCase() : a.slice(0, 2).join(''); };
+  const meet = JTS.parseDate(F.meetDate);
+
+  document.title = L('致 ', 'For ') + F.to;
+  $('addr').innerHTML = '<small>TO</small>' + esc(F.to) + '<small>' + esc(you.city) + '</small>';
+  $('postmark').innerHTML = esc(me.city) + '<br>' + esc(JTS.today()).replace(/ /g, '');
+  $('coverHint').textContent = L('轻触拆开航空信', 'Tap to open your airmail');
+  $('passKicker').textContent = meet ? JTS.fmtDate(meet) : '';
+  $('fromCode').textContent = code(me.city); $('fromCity').textContent = me.city;
+  $('toCode').textContent = code(you.city); $('toCity').textContent = you.city;
+  $('passenger').textContent = F.from;
+  const km = parseInt(F.distance, 10);
+  $('dist').textContent = km > 0 ? km.toLocaleString() + ' km' : '♥';
+  $('countTitle').textContent = F.countTitle;
+  $('letterText').innerHTML = JTS.rich(F.letter);
+  $('sign').textContent = '—— ' + F.from;
+  $('missBtn').textContent = F.missLabel + ' ✈';
+
+  // ---- 倒数 ----
+  const UNITS = L(['天', '时', '分', '秒'], ['DAYS', 'HRS', 'MIN', 'SEC']);
+  $('flaps').innerHTML = UNITS.map((u) => '<div class="flap"><b>--</b><small>' + u + '</small></div>').join('');
+  const flapEls = $('flaps').querySelectorAll('b');
+  function tick() {
+    if (!meet) { $('flaps').hidden = true; return; }
+    let ms = meet - new Date();
+    if (ms <= 0) { $('flaps').hidden = true; $('countTitle').hidden = true; $('met').hidden = false; $('met').textContent = F.metText; return; }
+    const d = Math.floor(ms / 864e5); ms -= d * 864e5;
+    const h = Math.floor(ms / 36e5); ms -= h * 36e5;
+    const m = Math.floor(ms / 6e4), s = Math.floor((ms - m * 6e4) / 1000);
+    [d, h, m, s].forEach((v, i) => {
+      const t = i ? String(v).padStart(2, '0') : String(v);
+      if (flapEls[i].textContent !== t) { flapEls[i].textContent = t; if (!reduce) { flapEls[i].classList.remove('tick'); void flapEls[i].offsetWidth; flapEls[i].classList.add('tick'); } }
+    });
+  }
+
+  // ---- 两地时钟 ----
+  function partsIn(zone) {
+    try {
+      const p = new Intl.DateTimeFormat('en-GB', { timeZone: zone, hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false }).formatToParts(new Date());
+      const g = (t) => +p.find((x) => x.type === t).value;
+      return { h: g('hour') % 24, m: g('minute'), s: g('second') };
+    } catch (e) { const n = new Date(); return { h: n.getHours(), m: n.getMinutes(), s: n.getSeconds() }; }
+  }
+  const face = '<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#fffdf7" stroke="#2b2b33" stroke-width="3"/>' +
+    Array.from({ length: 12 }, (_, i) => '<line x1="50" y1="9" x2="50" y2="' + (i % 3 ? 14 : 17) + '" stroke="#2b2b33" stroke-width="' + (i % 3 ? 1.5 : 3) + '" transform="rotate(' + i * 30 + ' 50 50)"/>').join('') +
+    '<line class="hh" x1="50" y1="50" x2="50" y2="28" stroke="#2b2b33" stroke-width="4.5" stroke-linecap="round"/>' +
+    '<line class="mm" x1="50" y1="50" x2="50" y2="17" stroke="#2b2b33" stroke-width="3" stroke-linecap="round"/>' +
+    '<line class="ss" x1="50" y1="56" x2="50" y2="14" stroke="#d94b4b" stroke-width="1.5" stroke-linecap="round"/><circle cx="50" cy="50" r="3.5" fill="#d94b4b"/></svg>';
+  const people = [{ name: F.boy, city: F.boyCity, zone: F.boyZone }, { name: F.girl, city: F.girlCity, zone: F.girlZone }];
+  $('clocks').innerHTML = people.map((p) => '<div class="clock">' + face + '<div class="who">' + esc(p.name) + '</div><div class="where">' + esc(p.city) + '</div><div class="time"></div></div>').join('');
+  const clockEls = $('clocks').querySelectorAll('.clock');
+  function clocks() {
+    const now = people.map((p) => partsIn(p.zone));
+    now.forEach((t, i) => {
+      const c = clockEls[i];
+      c.querySelector('.hh').setAttribute('transform', 'rotate(' + ((t.h % 12) * 30 + t.m / 2) + ' 50 50)');
+      c.querySelector('.mm').setAttribute('transform', 'rotate(' + (t.m * 6 + t.s / 10) + ' 50 50)');
+      c.querySelector('.ss').setAttribute('transform', 'rotate(' + t.s * 6 + ' 50 50)');
+      c.querySelector('.time').innerHTML = String(t.h).padStart(2, '0') + ':' + String(t.m).padStart(2, '0') + '<i>' + (t.h >= 6 && t.h < 18 ? '☀︎' : '☾') + '</i>';
+    });
+    let diff = ((now[1].h * 60 + now[1].m) - (now[0].h * 60 + now[0].m)) / 60;
+    if (diff > 12) diff -= 24; if (diff < -12) diff += 24;
+    $('gap').textContent = diff === 0 ? L('我们在同一个时间里', 'Same time, different places')
+      : (Math.abs(diff) === 1 ? JTS.Lf('时差 {n} 小时', '{n} hour apart', { n: 1 }) : JTS.Lf('时差 {n} 小时', '{n} hours apart', { n: Math.abs(diff) }));
+  }
+  tick(); clocks();
+  setInterval(() => { tick(); clocks(); }, 1000);
+
+  // ---- 想你：丢一架纸飞机 ----
+  const MISS_KEY = 'jts-miss:' + F.boy + ':' + F.girl;
+  let misses = (JTS.store.get(MISS_KEY) || 0);
+  const paintMiss = () => { $('missCount').textContent = misses ? (misses === 1 ? JTS.Lf('已经想了 {n} 次', 'Missed you {n} time', { n: 1 }) : JTS.Lf('已经想了 {n} 次', 'Missed you {n} times', { n: misses })) : ''; };
+  paintMiss();
+  $('missBtn').addEventListener('click', (e) => {
+    misses += 1; JTS.store.set(MISS_KEY, misses); paintMiss();
+    if (reduce) return;
+    const r = e.currentTarget.getBoundingClientRect(), x0 = r.left + r.width / 2, y0 = r.top;
+    const pl = document.createElement('div');
+    pl.className = 'plane';
+    pl.innerHTML = '<svg viewBox="0 0 40 30"><path d="M2 14 38 2 26 28 19 17z" fill="#fff" stroke="#2f5aa8" stroke-width="1.6" stroke-linejoin="round"/><path d="M19 17 38 2 15 20z" fill="#d6e2f7" stroke="#2f5aa8" stroke-width="1.6" stroke-linejoin="round"/></svg>';
+    const dx = (Math.random() < 0.5 ? -1 : 1) * innerWidth * 0.5;
+    pl.style.left = '0px'; pl.style.top = '0px';
+    pl.style.offsetPath = "path('M" + x0 + ' ' + y0 + ' C ' + (x0 + dx) + ' ' + (y0 - 160) + ', ' + (x0 - dx) + ' ' + (y0 - 340) + ', ' + (x0 + dx * 0.6) + ' ' + (-80) + "')";
+    document.body.appendChild(pl);
+    setTimeout(() => pl.remove(), 2600);
+    JTS.fx.burst(x0, y0, { n: 10, speed: 3, colors: ['#d94b4b', '#2f5aa8', '#ffd1dc'], shapes: ['heart'], size: 9 });
+  });
+
+  // ---- 拆信 / 出现 ----
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.2 });
+  JTS.music.init(JTS.musicCfg);
+  const cover = $('cover');
+  function open() {
+    if (cover.classList.contains('gone')) return;
+    JTS.music.start();
+    cover.classList.add('gone');
+    document.body.classList.remove('locked');
+    setTimeout(() => { cover.remove(); document.querySelectorAll('.reveal').forEach((el) => io.observe(el)); }, reduce ? 0 : 1100);
+  }
+  cover.addEventListener('click', open);
+  cover.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
+
+  if (P && P.step && P.step !== 'cover') {
+    cover.remove();
+    document.body.classList.remove('locked');
+    document.documentElement.style.scrollBehavior = 'auto';
+    document.querySelectorAll('.reveal').forEach((el) => el.classList.add('in'));
+    if (P.step === 'letter') $('letter').scrollIntoView();
+  }
+})();
+</script>
+</body>
+</html>

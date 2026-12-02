@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Thank you</title>
+<meta name="theme-color" content="#ffe3ea">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='14' cy='14' r='7' fill='%23ff8fab'/%3E%3Ccircle cx='26' cy='13' r='7' fill='%23ffd166'/%3E%3Cpath d='M10 20 30 20 20 38z' fill='%23d9b48a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fraunces:ital,wght@0,600;1,500&family=Nunito:wght@600;700;800&family=ZCOOL+XiaoWei&family=Long+Cang&display=swap">
+<link rel="stylesheet" href="../../shared/runtime.css">
+<style>
+  :root { --bg-a: #fff4ea; --bg-b: #ffe3ea; --ink: #4a2a35; --soft: #8a6670; --accent: #e2678a; --card: rgba(255,255,255,.75);
+    --display: "ZCOOL XiaoWei", "Fraunces", serif; --hand: "Long Cang", "Caveat", cursive; --body: "Nunito", "PingFang SC", "Microsoft YaHei", sans-serif;
+    --music-fg: #4a2a35; --music-bg: rgba(255,255,255,.65); --music-line: rgba(74, 42, 53, .2); }
+  :root[data-lang="en"] { --display: "Fraunces", "ZCOOL XiaoWei", serif; --hand: "Caveat", "Long Cang", cursive; }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body { margin: 0; color: var(--ink); font-family: var(--body); background: linear-gradient(170deg, var(--bg-a), var(--bg-b)); background-attachment: fixed; -webkit-tap-highlight-color: transparent; overflow: hidden; }
+  body.st-finale { overflow-y: auto; }
+
+  /* ================= 花束（三幕共用，位置不一样） ================= */
+  .stage { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; padding: calc(28px + env(safe-area-inset-top, 0px)) 20px calc(26px + env(safe-area-inset-bottom, 0px)); text-align: center; }
+  .st-finale .stage { position: relative; inset: auto; min-height: 100%; padding-top: calc(36px + env(safe-area-inset-top, 0px)); }
+  .head h1 { margin: 0; font-family: var(--display); font-weight: 600; font-size: clamp(26px, 7.4vw, 38px); line-height: 1.25; overflow-wrap: anywhere; }
+  .head p { margin: 6px 0 0; font-weight: 800; color: var(--soft); }
+  .bouquet { position: relative; width: min(78vw, 46vh, 380px); aspect-ratio: 300 / 360; margin: 12px 0 0; flex: none; cursor: pointer; border: none; background: none; padding: 0; transition: width .8s; }
+  .st-finale .bouquet { width: min(58vw, 260px); cursor: default; }
+  .bouquet svg { width: 100%; height: 100%; overflow: visible; display: block; }
+  .fl { transform-box: fill-box; transform-origin: 50% 100%; animation: grow .8s cubic-bezier(.2,1.5,.4,1) both; }
+  .fl .head-g { animation: sway 4s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 100%; }
+  .stem { stroke-dasharray: 300; stroke-dashoffset: 300; animation: stem .6s ease-out forwards; }
+  @keyframes grow { from { transform: scale(0) translateY(40px); } }
+  @keyframes stem { to { stroke-dashoffset: 0; } }
+  @keyframes sway { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
+  .bow { opacity: 0; transform-box: fill-box; transform-origin: 50% 50%; transform: scale(0); transition: transform .7s cubic-bezier(.2,1.6,.4,1), opacity .3s; }
+  .tied .bow { opacity: 1; transform: none; }
+  .hint { margin-top: 6px; font-weight: 800; letter-spacing: .1em; font-size: 13px; color: var(--accent); animation: pulse 1.8s ease-in-out infinite; }
+  @keyframes pulse { 50% { opacity: .45; } }
+
+  /* 阳光、蝴蝶 */
+  .rays { position: fixed; left: -30vmax; top: -30vmax; width: 90vmax; height: 90vmax; pointer-events: none; opacity: .5;
+    background: repeating-conic-gradient(from 100deg at 50% 50%, rgba(255,255,255,.55) 0 4deg, transparent 4deg 14deg); -webkit-mask: radial-gradient(circle, #000 0, transparent 70%); mask: radial-gradient(circle, #000 0, transparent 70%); animation: rays 60s linear infinite; }
+  @keyframes rays { to { rotate: 360deg; } }
+  .bfly { position: fixed; z-index: 5; width: 34px; pointer-events: none; transition: left 1.4s cubic-bezier(.4, 0, .2, 1), top 1.4s cubic-bezier(.4, 0, .2, 1); }
+  .bfly svg { width: 100%; display: block; overflow: visible; }
+  .bfly .w { transform-box: fill-box; animation: wing .22s ease-in-out infinite alternate; }
+  .bfly .w.l { transform-origin: 100% 50%; } .bfly .w.r { transform-origin: 0% 50%; }
+  @keyframes wing { to { transform: scaleX(.25); } }
+  .bfly.roam { animation: roam 14s ease-in-out infinite; }
+  .bfly.roam.b2 { animation-duration: 18s; animation-delay: -6s; }
+  @keyframes roam { 0%, 100% { translate: 0 0; } 25% { translate: 60vw 14vh; } 50% { translate: 30vw 40vh; } 75% { translate: -10vw 20vh; } }
+  /* 封面：挂在花束上的小吊牌 */
+  .tag { position: absolute; left: 60%; top: 70%; transform-origin: 0 0; animation: swingTag 3s ease-in-out infinite; pointer-events: none; }
+  .tag::before { content: ""; position: absolute; left: -2px; top: -26px; width: 2px; height: 30px; background: #8a6a4a; transform: rotate(-30deg); transform-origin: bottom; }
+  .tag b { display: block; position: relative; padding: 8px 16px 8px 24px; background: #fffaf0; color: #5a3a2a; font-family: var(--hand); font-weight: 700; font-size: 24px; white-space: nowrap;
+    clip-path: polygon(14px 0, 100% 0, 100% 100%, 14px 100%, 0 50%); box-shadow: 0 6px 12px rgba(0,0,0,.12); }
+  .tag b::before { content: ""; position: absolute; left: 12px; top: 50%; width: 6px; height: 6px; margin-top: -3px; border-radius: 50%; background: rgba(90, 58, 42, .35); }
+  @keyframes swingTag { 0%, 100% { transform: rotate(6deg); } 50% { transform: rotate(-4deg); } }
+  .st-grow .tag, .st-finale .tag { display: none; }
+  /* 每朵花的那句谢谢：一张挂起来的纸牌 */
+  .reason { position: relative; width: min(100%, 400px); min-height: 100px; margin-top: 18px; padding: 18px 20px 16px 36px; background: #fffaf0; color: #4a2a35;
+    clip-path: polygon(22px 0, 100% 0, 100% 100%, 22px 100%, 0 50%); filter: drop-shadow(0 10px 18px rgba(74, 42, 53, .14));
+    display: grid; place-items: center; font-family: var(--hand); font-size: clamp(24px, 6.6vw, 30px); line-height: 1.3; overflow-wrap: anywhere; transform: rotate(-1.5deg); }
+  .reason::before { content: ""; position: absolute; left: 16px; top: 50%; width: 9px; height: 9px; margin-top: -4.5px; border-radius: 50%; background: rgba(74, 42, 53, .25); }
+  .reason .k { display: inline-flex; align-items: center; gap: 6px; font-family: var(--body); font-size: 11px; font-weight: 800; letter-spacing: .16em; color: var(--accent); margin-bottom: 4px; }
+  .reason .k i { width: 12px; height: 12px; border-radius: 50%; background: var(--c); }
+  .reason.swap { animation: swap .6s cubic-bezier(.2, 1.5, .4, 1); }
+  @keyframes swap { from { opacity: 0; transform: rotate(-12deg) translateY(-20px); } }
+  .btn { margin-top: 16px; font: inherit; font-weight: 800; font-size: 17px; color: #fff; background: var(--accent); border: none; border-radius: 999px; padding: 14px 28px; cursor: pointer; box-shadow: 0 6px 0 color-mix(in srgb, var(--accent) 60%, #000), 0 14px 26px rgba(0,0,0,.15); }
+  .btn:active { transform: translateY(3px); box-shadow: 0 3px 0 color-mix(in srgb, var(--accent) 60%, #000); }
+  .btn:disabled { opacity: .5; }
+  .st-cover .reason, .st-cover .btn, .st-finale .reason, .st-finale .btn, .st-finale .hint, .st-grow .hint { display: none; }
+
+  /* ================= 谢谢你：一张打开的卡片 ================= */
+  .end { display: none; width: min(100%, 440px); perspective: 1200px; }
+  .st-finale .end { display: block; }
+  .st-finale .head { display: none; }
+  .st-finale .bouquet { margin-top: 4px; }
+  .card { position: relative; margin-top: -30px; background: #fffdf8; color: #4a2a35; border-radius: 6px; padding: 34px 22px 24px; box-shadow: 0 24px 50px rgba(74, 42, 53, .2);
+    transform-origin: 0 50%; animation: openCard 1.2s cubic-bezier(.3, 1.1, .3, 1) .3s both; }
+  @keyframes openCard { from { transform: rotateY(-95deg); opacity: 0; } 30% { opacity: 1; } }
+  .card::before { content: ""; position: absolute; inset: 8px; border: 1.5px solid color-mix(in srgb, var(--accent) 35%, transparent); border-radius: 3px; pointer-events: none; }
+  .card::after { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 18px; background: linear-gradient(90deg, rgba(0,0,0,.08), transparent); border-radius: 6px 0 0 6px; }
+  .end h2 { margin: 0; font-family: var(--display); font-weight: 600; font-size: clamp(44px, 13vw, 72px); line-height: 1.05; color: var(--accent); overflow-wrap: anywhere; }
+  .end h2 span { display: inline-block; animation: rise .7s cubic-bezier(.2,1.5,.4,1) both; }
+  @keyframes rise { from { opacity: 0; transform: translateY(30px); } }
+  .end .name { margin-top: 2px; font-family: var(--hand); font-size: clamp(32px, 9vw, 42px); overflow-wrap: anywhere; }
+  .end .media { margin: 18px auto 0; background: #fff; padding: 9px 9px 30px; transform: rotate(-2deg); box-shadow: 0 12px 26px rgba(74, 42, 53, .2); }
+  .end .media img, .end .media video { display: block; width: 100%; max-height: 56vh; object-fit: cover; background: #000; }
+  .end .msg { margin: 18px 0 0; font-family: var(--display); font-size: clamp(20px, 5.6vw, 24px); line-height: 1.6; overflow-wrap: anywhere; }
+  .end .list { margin: 18px 0 0; padding: 14px 0 0; list-style: none; text-align: left; font-size: 15px; color: #7a5a64; border-top: 1px dashed color-mix(in srgb, var(--accent) 35%, transparent); }
+  .end .list li { padding: 6px 0 6px 30px; position: relative; overflow-wrap: anywhere; }
+  .end .list li::before { content: ""; position: absolute; left: 4px; top: 9px; width: 14px; height: 14px; border-radius: 50%; background: radial-gradient(circle, #ffc93c 0 26%, var(--c) 30%); box-shadow: 0 0 0 2px #fff; }
+  .end .sign { margin-top: 16px; font-family: var(--hand); font-size: 28px; text-align: right; color: #4a2a35; }
+  .again { margin-top: 22px; font: inherit; font-size: 13px; color: var(--soft); background: var(--card); border: none; border-radius: 999px; padding: 8px 16px; cursor: pointer; }
+  @media (prefers-reduced-motion: reduce) { .fl, .fl .head-g, .stem, .hint, .end h2 span, .rays, .bfly, .bfly *, .tag, .card { animation: none !important; stroke-dashoffset: 0; } }
+</style>
+</head>
+<body class="st-cover">
+<div class="rays" aria-hidden="true"></div>
+<main class="stage" id="stage">
+  <div class="head"><h1 id="intro"></h1><p id="forLine"></p></div>
+  <button class="bouquet" id="bouquet" type="button" aria-label="bouquet"><svg viewBox="0 0 300 360" id="svg" aria-hidden="true"></svg><span class="tag"><b id="tagText"></b></span></button>
+  <div class="hint" id="hint"></div>
+  <div class="reason" id="reason"></div>
+  <button class="btn" id="btn" type="button"></button>
+  <div class="end"><div class="card">
+    <h2 id="title"></h2>
+    <div class="name" id="name"></div>
+    <div class="media" id="photo" hidden></div>
+    <div class="msg" id="msg"></div>
+    <ul class="list" id="list"></ul>
+    <div class="sign" id="sign"></div>
+  </div>
+    <button class="again" id="again" type="button"></button>
+  </div>
+</main>
+
+<!-- JTS:DATA -->
+<script src="../../shared/runtime.js"></script>
+<script src="schema.js"></script>
+<script>
+(function () {
+  const F = JTS.load(), L = JTS.L, esc = JTS.esc, $ = (id) => document.getElementById(id);
+  const P = JTS.preview, reduce = JTS.reduce, body = document.body;
+  const stage = (n) => { body.className = body.className.replace(/\bst-\w+/g, '').trim() + ' st-' + n; };
+  const reasons = (F.reasons || []).map((s) => String(s || '').trim()).filter(Boolean).slice(0, 12);
+  const N = Math.max(reasons.length, 1);
+
+  document.title = F.title + ' · ' + F.to;
+  $('intro').textContent = F.intro;
+  $('forLine').textContent = JTS.Lf('给 {to}', 'For {to}', { to: F.to });
+  $('hint').textContent = L('点一下包装纸', 'TAP THE BOUQUET');
+  $('title').innerHTML = JTS.letters(F.title, 0.08);
+  $('name').textContent = F.to;
+  $('msg').innerHTML = JTS.rich(F.message);
+  $('sign').textContent = '—— ' + F.from;
+  $('tagText').textContent = JTS.Lf('给 {to}', 'For {to}', { to: F.to });
+  $('again').textContent = L('再送一次', 'Again from the start');
+  if (F.photo) { $('photo').innerHTML = JTS.media(F.photo); $('photo').hidden = false; JTS.hydrateMedia($('photo')); }
+
+  // ---- 花 ----
+  const PAL = ['#ff8fab', '#ffd166', '#c3a6ff', '#ff6b6b', '#ffb4a2', '#9bd5ff', '#f78fb3', '#fff1a8'];
+  const KINDS = ['rose', 'tulip', 'daisy', 'sunflower', 'carnation'];
+  const kindOf = (i) => (F.flower === 'mix' || !KINDS.includes(F.flower) ? KINDS[i % KINDS.length] : F.flower);
+  const colOf = (i, k) => (k === 'sunflower' ? '#ffc93c' : k === 'daisy' ? '#ffffff' : k === 'rose' ? ['#e63950', '#ff8fab', '#ff6b6b', '#f78fb3'][i % 4] : PAL[i % PAL.length]);
+  const petals = (n, r, w, col, stroke) => Array.from({ length: n }, (_, k) => '<ellipse cx="0" cy="' + (-r) + '" rx="' + w + '" ry="' + r + '" fill="' + col + '" stroke="' + stroke + '" stroke-width="1" transform="rotate(' + (k * 360 / n).toFixed(1) + ')"/>').join('');
+  function flowerHead(k, col) {
+    if (k === 'daisy') return petals(12, 13, 4.5, '#fff', '#eadfd5') + '<circle r="7" fill="#ffc93c"/>';
+    if (k === 'sunflower') return petals(14, 15, 5, col, '#e0a800') + '<circle r="10" fill="#6b4226"/><circle r="10" fill="none" stroke="#4e2f1a" stroke-dasharray="1.5 2.5" stroke-width="3"/>';
+    if (k === 'tulip') return '<path d="M-14 -4 C -16 -24, -8 -30, -6 -20 C -4 -32, 4 -32, 6 -20 C 8 -30, 16 -24, 14 -4 C 10 8, -10 8, -14 -4 Z" fill="' + col + '" stroke="rgba(0,0,0,.12)"/><path d="M0 -22 C -4 -10, -2 2, 0 6" stroke="rgba(0,0,0,.12)" fill="none"/>';
+    if (k === 'carnation') return petals(10, 13, 7, col, 'rgba(0,0,0,.08)') + petals(8, 8, 5, col, 'rgba(255,255,255,.6)') + '<circle r="4" fill="rgba(255,255,255,.5)"/>';
+    // 玫瑰：一圈一圈
+    return '<circle r="17" fill="' + col + '"/><path d="M-11 -2 A 11 11 0 1 1 6 9" stroke="rgba(0,0,0,.18)" stroke-width="2" fill="none"/><path d="M-5 0 A 6 6 0 1 1 3 5" stroke="rgba(0,0,0,.2)" stroke-width="2" fill="none"/><circle r="2.5" fill="rgba(0,0,0,.15)"/>';
+  }
+  // 花头的位置：一个半圆顶（向日葵式螺旋，越前面的越靠中间）
+  const spots = Array.from({ length: N }, (_, i) => {
+    const t = (i + 0.5) / N, a = i * 2.39996, r = Math.sqrt(t);
+    return { x: 150 + Math.cos(a) * r * 96, y: 120 + Math.sin(a) * r * 62 - (1 - r) * 18, s: 1.5 - r * 0.3 };
+  }).sort((p, q) => p.y - q.y);
+  const WRAP = { kraft: ['#d9b48a', '#c49a6c'], pink: ['#f9c6d3', '#ee9fb4'], white: ['#f4f1ec', '#dcd5ca'], navy: ['#2c3e66', '#1d2a47'] }[F.wrap] || ['#d9b48a', '#c49a6c'];
+  $('svg').innerHTML =
+    '<g id="back"><path d="M70 170 L150 345 L230 170 Q 150 196 70 170 Z" fill="' + WRAP[1] + '"/></g>' +
+    '<g fill="#7cc47f">' + [[110, 176, -40], [190, 174, 40], [128, 166, -15], [172, 164, 18], [150, 160, 0]].map(([x, y, r]) => '<ellipse cx="' + x + '" cy="' + y + '" rx="9" ry="26" transform="rotate(' + r + ' ' + x + ' ' + y + ')"/>').join('') +
+    [[98, 168], [204, 166], [150, 150]].map(([x, y]) => '<g transform="translate(' + x + ' ' + y + ')"><circle r="3.5" fill="#fff"/><circle r="3.5" cx="5" cy="3" fill="#fff"/><circle r="3.5" cx="-4" cy="4" fill="#fff"/><circle r="2" cx="0" cy="2" fill="#ffd166"/></g>').join('') + '</g>' +
+    '<g id="stems"></g><g id="leaves"></g><g id="flowers"></g>' +
+    '<path d="M86 196 L150 350 L214 196 Q 190 236 150 238 Q 110 236 86 196 Z" fill="' + WRAP[0] + '"/>' +
+    '<path d="M86 196 Q 110 236 150 238 Q 190 236 214 196" stroke="rgba(0,0,0,.12)" stroke-width="2" fill="none"/>' +
+    '<path d="M150 238 L150 350" stroke="rgba(0,0,0,.08)" stroke-width="2"/>' +
+    '<g transform="translate(150 266)"><g class="bow"><path d="M0 0 C -30 -26, -46 6, -8 6 Z" fill="var(--accent)"/><path d="M0 0 C 30 -26, 46 6, 8 6 Z" fill="var(--accent)"/>' +
+    '<path d="M-4 4 L -18 40 L -8 36 L -2 44 Z M4 4 L 18 40 L 8 36 L 2 44 Z" fill="var(--accent)"/><circle r="7" fill="var(--accent)" stroke="rgba(0,0,0,.15)"/></g></g>';
+
+  const dot = (i) => { const c = colOf(i, kindOf(i)); return c === '#ffffff' ? '#eadcc8' : c; };
+  $('list').innerHTML = reasons.map((r, i) => '<li style="--c:' + dot(i) + '">' + esc(r) + '</li>').join('');
+  // ---- 蝴蝶：两只在画面里飞；长出新花时，一只飞过去停在上面 ----
+  const BF = (c) => '<svg viewBox="0 0 40 32"><g class="w l"><path d="M20 16 C 8 0, -2 6, 6 16 C -2 26, 8 32, 20 18 Z" fill="' + c + '" stroke="rgba(0,0,0,.2)"/></g>' +
+    '<g class="w r"><path d="M20 16 C 32 0, 42 6, 34 16 C 42 26, 32 32, 20 18 Z" fill="' + c + '" stroke="rgba(0,0,0,.2)"/></g><rect x="19" y="8" width="2.4" height="18" rx="1.2" fill="#4a2a35"/></svg>';
+  const flies = ['#ffb3c6', '#c3a6ff'].map((c, k) => {
+    const d = document.createElement('div');
+    d.className = 'bfly roam' + (k ? ' b2' : ''); d.setAttribute('aria-hidden', 'true');
+    d.style.left = (8 + k * 30) + 'vw'; d.style.top = (14 + k * 8) + 'vh';
+    d.innerHTML = BF(c); document.body.appendChild(d); return d;
+  });
+  function landOn(i) {
+    if (reduce) return;
+    const svgR = $('svg').getBoundingClientRect(), p = spots[i];
+    const f = flies[0];
+    f.classList.remove('roam');
+    f.style.left = (svgR.left + p.x / 300 * svgR.width - 17) + 'px';
+    f.style.top = (svgR.top + p.y / 360 * svgR.height - 34) + 'px';
+  }
+
+  let shown = 0;
+  function addFlower(i, instant) {
+    const p = spots[i], k = kindOf(i), col = colOf(i, k);
+    const NS = 'http://www.w3.org/2000/svg';
+    const stem = document.createElementNS(NS, 'path');
+    stem.setAttribute('d', 'M' + p.x.toFixed(1) + ' ' + p.y.toFixed(1) + ' Q ' + ((p.x + 150) / 2).toFixed(1) + ' ' + ((p.y + 260) / 2 + 10).toFixed(1) + ' 150 262');
+    stem.setAttribute('stroke', '#5f9e57'); stem.setAttribute('stroke-width', '3'); stem.setAttribute('fill', 'none'); stem.setAttribute('class', instant ? '' : 'stem');
+    $('stems').appendChild(stem);
+    const leaf = document.createElementNS(NS, 'path');
+    const lx = (p.x * 0.4 + 150 * 0.6), ly = (p.y * 0.4 + 230 * 0.6), side = p.x < 150 ? -1 : 1;
+    leaf.setAttribute('d', 'M' + lx.toFixed(1) + ' ' + ly.toFixed(1) + ' q ' + (side * 18) + ' -14 ' + (side * 30) + ' -4 q ' + (side * -14) + ' 12 ' + (side * -30) + ' 4 Z');
+    leaf.setAttribute('fill', '#7cc47f');
+    $('leaves').appendChild(leaf);
+    const g = document.createElementNS(NS, 'g');
+    g.setAttribute('transform', 'translate(' + p.x.toFixed(1) + ' ' + p.y.toFixed(1) + ') scale(' + p.s.toFixed(2) + ')');
+    g.innerHTML = '<g class="' + (instant ? '' : 'fl') + '"><g class="head-g" style="animation-delay:-' + (i * 0.7).toFixed(1) + 's">' + flowerHead(k, col) + '</g></g>';
+    $('flowers').appendChild(g);
+  }
+  function showReason(i) {
+    const r = $('reason');
+    r.innerHTML = '<div><span class="k" style="--c:' + colOf(i, kindOf(i)) + '"><i></i>' + esc(JTS.Lf('第 {n} 朵', 'FLOWER {n}', { n: i + 1 })) + '</span><br>' + esc(reasons[i] || '♥') + '</div>';
+    r.classList.remove('swap'); void r.offsetWidth; r.classList.add('swap');
+  }
+  function paintBtn() {
+    const left = N - shown;
+    $('btn').textContent = left > 0 ? JTS.Lf('再加一朵花（还有 {n} 朵）', 'Add a flower ({n} left)', { n: left }) : JTS.Lf('把花送给 {to} ›', 'Give it to {to} ›', { to: F.to });
+  }
+  function next() {
+    if (shown < N) {
+      addFlower(shown, false); showReason(shown); landOn(shown); shown += 1;
+      if (shown === N) setTimeout(() => $('bouquet').classList.add('tied'), reduce ? 0 : 500);
+      paintBtn();
+      if (!reduce) { const b = $('bouquet').getBoundingClientRect(); JTS.fx.burst(b.left + b.width / 2, b.top + b.height * 0.3, { n: 14, speed: 3, colors: PAL, shapes: ['petal', 'heart'], size: 9 }); }
+      return;
+    }
+    finale();
+  }
+  function finale() {
+    for (; shown < N; shown++) addFlower(shown, true);
+    $('bouquet').classList.add('tied');
+    stage('finale');
+    flies.forEach((f) => { f.classList.add('roam'); });
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    if (P || reduce) return;
+    setTimeout(() => JTS.fx.rain({ colors: PAL.concat('#ffffff'), shapes: ['petal', 'heart'], ms: 3200, rate: 5 }), 300);
+  }
+  $('btn').addEventListener('click', next);
+  $('again').addEventListener('click', () => location.reload());
+
+  JTS.music.init(JTS.musicCfg);
+  function start() {
+    if (!body.classList.contains('st-cover')) { if (body.classList.contains('st-grow')) next(); return; }
+    JTS.music.start();
+    stage('grow');
+    paintBtn();
+    next();
+  }
+  $('bouquet').addEventListener('click', start);
+
+  if (P && P.step === 'grow') { stage('grow'); const upto = Math.min(N, P.index != null ? P.index + 1 : N); for (; shown < upto; shown++) addFlower(shown, true); showReason(shown - 1); if (shown === N) $('bouquet').classList.add('tied'); paintBtn(); }
+  else if (P && P.step === 'finale') finale();
+})();
+</script>
+</body>
+</html>

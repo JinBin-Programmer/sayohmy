@@ -1,0 +1,8 @@
+# 节日专页：短网址打开购买页，页面自己看网址决定显示哪个节日（index.html 里的 SEASONS）
+/deepavali   /   200
+/christmas   /   200
+/cny         /   200
+/raya        /   200
+/valentine   /   200
+/mothersday  /   200
+/teachersday  /   200

@@ -1,0 +1,66 @@
+/* 纪念日 · 我们的唱片 —— 字段定义 */
+JTS.register({
+  id: 'vinyl',
+  version: 1,
+  name: { zh: '我们的唱片', en: 'Our Song' },
+  category: { zh: '纪念日', en: 'Anniversary' },
+  occasions: ['anniversary', 'birthday', 'longdistance'],
+  tagline: {
+    zh: '一张写着你们名字的黑胶唱片。放上唱机，唱针落下，每一首歌就是你们的一段回忆，照片印在唱片中间转啊转。',
+    en: 'A vinyl record with both your names on it. Drop the needle and every track is one of your memories, with its photo spinning on the label.',
+  },
+  thumb: 'radial-gradient(circle at 50% 50%, #f6b8c8 0 9%, #111 9.5% 30%, #2a2a2a 30.5% 31%, #111 31.5% 40%, transparent 40.5%), linear-gradient(160deg, #2b1d3a, #120c1c)',
+  music: 'box',
+  steps: [
+    { id: 'cover', label: { zh: '唱片封面', en: 'Sleeve' } },
+    { id: 'tracks', label: { zh: '每一首歌', en: 'Tracks' } },
+    { id: 'end',   label: { zh: '隐藏曲目', en: 'Bonus track' } },
+  ],
+  fields: [
+    ...JTS.couple('cover'),
+    ...JTS.look([
+      { v: 'midnight', swatch: 'linear-gradient(160deg, #2b1d3a, #120c1c)', label: { zh: '午夜紫', en: 'Midnight' } },
+      { v: 'retro', swatch: 'linear-gradient(160deg, #f4e4c8, #e0b97f)', label: { zh: '复古奶油', en: 'Retro cream' },
+        vars: { '--bg': 'radial-gradient(ellipse at 50% 30%, #fbf1df 0%, #ecd3a8 60%, #d9b27a 100%)', '--ink': '#3d2a1a', '--soft': 'rgba(61, 42, 26, .65)', '--accent': '#c0583b', '--card': 'rgba(255, 252, 245, .78)',
+          '--music-fg': '#3d2a1a', '--music-bg': 'rgba(255,255,255,.5)', '--music-line': 'rgba(61,42,26,.3)' } },
+      { v: 'rose', swatch: 'linear-gradient(160deg, #4a1630, #9e3d61)', label: { zh: '玫瑰红', en: 'Rose' },
+        vars: { '--bg': 'radial-gradient(ellipse at 50% 25%, #9e3d61 0%, #5c1d3a 55%, #2e0b1c 100%)', '--accent': '#ffc2d1' } },
+      { v: 'ocean', swatch: 'linear-gradient(160deg, #0f2b45, #2d6a8f)', label: { zh: '深海蓝', en: 'Ocean' },
+        vars: { '--bg': 'radial-gradient(ellipse at 50% 25%, #2d6a8f 0%, #163a5a 55%, #0a1a2b 100%)', '--accent': '#9ad7ff' } },
+    ], 'sparkles'),
+    { key: 'disc', step: 'look', type: 'choice', label: { zh: '唱片颜色', en: 'Record colour' }, default: 'black',
+      options: [
+        { v: 'black', swatch: 'radial-gradient(circle, #444 0 20%, #111 22%)', label: { zh: '经典黑', en: 'Classic black' } },
+        { v: 'red', swatch: 'radial-gradient(circle, #ff8a8a 0 20%, #b3122e 22%)', label: { zh: '樱桃红', en: 'Cherry red' } },
+        { v: 'pink', swatch: 'radial-gradient(circle, #fff 0 20%, #f59ab4 22%)', label: { zh: '草莓粉', en: 'Strawberry' } },
+        { v: 'gold', swatch: 'radial-gradient(circle, #fff3c4 0 20%, #d4a017 22%)', label: { zh: '金色', en: 'Gold' } },
+      ] },
+    { key: 'album', step: 'cover', type: 'text', max: 22, label: { zh: '唱片名字', en: 'Album title' }, default: { zh: '我们的情歌', en: 'Our Love Songs' } },
+    { key: 'startDate', step: 'cover', type: 'date', label: { zh: '在一起的那天（可不填）', en: 'Your day one (optional)' }, default: '2023-05-20' },
+    { key: 'tracks', step: 'tracks', type: 'list', max: 30, min: 1, label: { zh: '歌单（一首歌一段回忆）', en: 'Tracklist (one memory per song)' },
+      itemLabel: { zh: '歌', en: 'Track' },
+      item: [
+        { key: 'title', type: 'text', max: 24, label: { zh: '歌名', en: 'Song title' } },
+        { key: 'date', type: 'text', max: 20, label: { zh: '什么时候（随便写）', en: 'When (anything)' } },
+        { key: 'text', type: 'textarea', label: { zh: '歌词（那天的事，一行一句）', en: 'Lyrics (what happened, one line each)' } },
+        { key: 'photo', type: 'media', label: { zh: '照片或视频（印在唱片中间）', en: 'Photo or video (on the record label)' } },
+      ],
+      default: {
+        zh: [
+          { title: '初次见面', date: '2023 年 5 月', text: '人群里一眼就看到你\n你笑了一下\n我就忘了要说什么', photo: '' },
+          { title: '第一次约会', date: '那个周末', text: '电影演了什么我全忘了\n只记得你靠过来的时候\n心跳得好大声', photo: '' },
+          { title: '雨天的伞', date: '某个雨天', text: '一把伞两个人\n你的肩膀湿了一半\n却说一点都不冷', photo: '' },
+          { title: '我们的家', date: '现在', text: '一起煮饭，一起发呆\n平凡的每一天\n都是我最喜欢的歌', photo: '' },
+        ],
+        en: [
+          { title: 'The Day We Met', date: 'May 2023', text: 'I saw you across the room\nYou smiled once\nAnd I forgot every word', photo: '' },
+          { title: 'First Date', date: 'That weekend', text: "I can't remember the movie\nOnly the moment you leaned in\nAnd my heart got loud", photo: '' },
+          { title: 'Umbrella for Two', date: 'One rainy day', text: 'One umbrella, two of us\nYour shoulder soaking wet\nYou said you were fine', photo: '' },
+          { title: 'Home', date: 'Now', text: 'Cooking, laughing, doing nothing\nEvery ordinary day with you\nIs my favourite song', photo: '' },
+        ],
+      } },
+    { key: 'endTitle', step: 'end', type: 'text', max: 24, label: { zh: '隐藏曲目的标题', en: 'Bonus track title' }, default: { zh: '隐藏曲目：永远', en: 'Bonus track: Forever' } },
+    { key: 'endText', step: 'end', type: 'textarea', label: { zh: '最后的话', en: 'Final message' },
+      default: { zh: '这张唱片还没录完，\n剩下的歌，我想跟你一起写。', en: "This record isn't finished yet.\nI want to write the rest of the songs with you." } },
+  ],
+});

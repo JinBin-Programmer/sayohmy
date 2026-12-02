@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Happy Birthday</title>
+<meta name="theme-color" content="#fff4e6">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect x='8' y='20' width='24' height='14' rx='3' fill='%23ff8fab'/%3E%3Crect x='18' y='10' width='4' height='10' fill='%23a0e7e5'/%3E%3Cpath d='M20 3c3 3 3 6 0 7-3-1-3-4 0-7z' fill='%23ffb703'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700&family=ZCOOL+KuaiLe&display=swap">
+<link rel="stylesheet" href="../../shared/runtime.css">
+<style>
+  :root {
+    --cream: #fff6ea; --pink: #ff8fab; --pink-2: #fb6f92; --mint: #8eddd6; --lemon: #ffd166; --lilac: #cdb4db; --ink: #5b3a4a; --ink-soft: #9a7887;
+    --display: "ZCOOL KuaiLe", "Fredoka", "PingFang SC", sans-serif;
+    --body: "Nunito", "PingFang SC", "Microsoft YaHei", sans-serif;
+    --music-fg: #5b3a4a; --music-bg: rgba(255,255,255,.75); --music-line: #ffc8dd;
+  }
+  :root[data-lang="en"] { --display: "Fredoka", "ZCOOL KuaiLe", sans-serif; }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body { margin: 0; color: var(--ink); font-family: var(--body); overflow: hidden; -webkit-tap-highlight-color: transparent;
+    background-color: var(--cream);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cg opacity='.55'%3E%3Crect x='10' y='14' width='12' height='4' rx='2' fill='%23ff8fab' transform='rotate(30 16 16)'/%3E%3Crect x='70' y='30' width='12' height='4' rx='2' fill='%238eddd6' transform='rotate(-40 76 32)'/%3E%3Crect x='40' y='80' width='12' height='4' rx='2' fill='%23ffd166' transform='rotate(70 46 82)'/%3E%3Crect x='94' y='92' width='12' height='4' rx='2' fill='%23cdb4db' transform='rotate(-15 100 94)'/%3E%3Ccircle cx='100' cy='12' r='3' fill='%23ffd166'/%3E%3Ccircle cx='24' cy='100' r='3' fill='%238eddd6'/%3E%3C/g%3E%3C/svg%3E");
+  }
+  body.st-party { overflow-y: auto; }
+  .dim { position: fixed; inset: 0; z-index: 5; pointer-events: none; background: radial-gradient(ellipse at 50% 46%, rgba(40, 20, 30, .15), rgba(30, 14, 24, .82) 70%);
+    opacity: 0; transition: opacity 1.4s ease; }
+  .st-cake .dim { opacity: 1; }
+  .scene { position: fixed; inset: 0; z-index: 6; display: grid; place-items: center; padding: 20px; transition: opacity .8s, visibility 0s .8s; }
+  .scene.off { opacity: 0; visibility: hidden; pointer-events: none; }
+
+  /* ================= 礼物 ================= */
+  .gift { position: relative; width: 190px; height: 190px; cursor: pointer; border: none; background: none; padding: 0; -webkit-tap-highlight-color: transparent; }
+  .gift .boxb { position: absolute; left: 12px; right: 12px; bottom: 0; height: 120px; border-radius: 10px; background: linear-gradient(180deg, var(--pink), var(--pink-2));
+    box-shadow: 0 20px 30px rgba(251, 111, 146, .35); }
+  .gift .boxb::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 26px; transform: translateX(-50%); background: var(--mint); }
+  .gift .lidb { position: absolute; left: 0; right: 0; bottom: 112px; height: 40px; border-radius: 10px; background: linear-gradient(180deg, var(--pink-l, #ffa3bb), var(--pink));
+    box-shadow: 0 6px 0 rgba(0,0,0,.06); transition: transform .9s cubic-bezier(.3,1.4,.5,1), opacity .9s; z-index: 2; }
+  .gift .lidb::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 26px; transform: translateX(-50%); background: var(--mint); }
+  .gift .bow { position: absolute; left: 50%; bottom: 100%; width: 90px; height: 46px; transform: translateX(-50%); }
+  .gift .bow::before, .gift .bow::after { content: ""; position: absolute; bottom: 0; width: 44px; height: 40px; border: 9px solid var(--mint); border-radius: 50% 50% 10% 50%; }
+  .gift .bow::before { left: 0; transform: rotate(-20deg); } .gift .bow::after { right: 0; transform: scaleX(-1) rotate(-20deg); }
+  .gift.shake { animation: shake .5s ease; }
+  @keyframes shake { 0%,100% { transform: rotate(0); } 20% { transform: rotate(-8deg) scale(1.04); } 40% { transform: rotate(7deg); } 60% { transform: rotate(-5deg); } 80% { transform: rotate(3deg); } }
+  .gift.idle { animation: hopGift 2.6s ease-in-out infinite; }
+  @keyframes hopGift { 0%, 70%, 100% { transform: translateY(0); } 78% { transform: translateY(-14px) rotate(-3deg); } 86% { transform: translateY(0) scale(1.05, .95); } }
+  .gift.popped .lidb { transform: translate(60px, -60vh) rotate(160deg); opacity: 0; }
+  .gift.popped .boxb { animation: drop .8s ease .4s forwards; }
+  @keyframes drop { to { transform: translateY(60vh); opacity: 0; } }
+  .giftText { position: absolute; left: 0; right: 0; bottom: calc(18vh + env(safe-area-inset-bottom, 0px)); text-align: center; }
+  .giftText b { display: block; font-family: var(--display); font-size: 26px; font-weight: 600; }
+  .giftText span { display: block; margin-top: 8px; color: var(--ink-soft); font-size: 15px; }
+  .for { position: absolute; left: 0; right: 0; top: calc(16vh + env(safe-area-inset-top, 0px)); text-align: center; font-family: var(--display); font-size: 20px; color: var(--pink-2); }
+
+  /* ================= 蛋糕 ================= */
+  .cakeWrap { position: relative; width: min(84vw, 330px); }
+  .cakeWrap svg.cake { width: 100%; display: block; }
+  .candles { position: absolute; left: 0; right: 0; bottom: 74%; display: flex; justify-content: center; align-items: flex-end; gap: 6px; }
+  .candle { position: relative; display: grid; justify-items: center; border: none; background: none; padding: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .candle .num { font-family: "Fredoka", sans-serif; font-weight: 700; font-size: 74px; line-height: .9; color: #fff;
+    background: repeating-linear-gradient(-45deg, var(--pink) 0 8px, #fff 8px 16px); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+    -webkit-text-stroke: 2.5px var(--pink-2); filter: drop-shadow(0 3px 0 rgba(0,0,0,.08)); }
+  .candle .stick { width: 12px; height: 56px; border-radius: 4px; background: repeating-linear-gradient(-45deg, var(--mint) 0 6px, #fff 6px 12px); box-shadow: inset 0 0 0 1.5px #5cc8bf; }
+  .flame { position: relative; width: 16px; height: 26px; margin-bottom: 2px; border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%;
+    background: radial-gradient(ellipse at 50% 72%, #fff 0 18%, #ffe066 40%, #ff9f1c 75%, transparent 76%);
+    box-shadow: 0 0 22px 8px rgba(255, 200, 80, .55); transform-origin: 50% 90%; animation: flick .18s ease-in-out infinite alternate; transition: opacity .3s, transform .3s; }
+  @keyframes flick { from { transform: rotate(-3deg) scaleY(1); } to { transform: rotate(3deg) scaleY(1.08); } }
+  .candle.spark .stick { width: 4px; height: 70px; background: linear-gradient(#ddd, #888); box-shadow: none; }
+  .candle.spark .flame { width: 30px; height: 30px; border-radius: 50%; margin-bottom: -10px; background: radial-gradient(circle, #fff 0 12%, #fff3b0 22%, rgba(255, 200, 80, .6) 40%, transparent 62%);
+    box-shadow: none; animation: sparkle .12s steps(2) infinite; }
+  .candle.spark .flame::before, .candle.spark .flame::after { content: "✦"; position: absolute; color: #fff6c9; font-size: 12px; text-shadow: 0 0 6px #ffd166; }
+  .candle.spark .flame::before { left: -6px; top: -4px; } .candle.spark .flame::after { right: -6px; bottom: 2px; }
+  @keyframes sparkle { from { transform: rotate(0) scale(1); } to { transform: rotate(40deg) scale(1.15); } }
+  .candle.out .flame { opacity: 0; transform: scale(.2) translateY(6px); animation: none; }
+  .smoke { position: absolute; left: 50%; top: -6px; width: 10px; height: 10px; border-radius: 50%; background: rgba(200, 200, 200, .7); opacity: 0; pointer-events: none; }
+  .candle.out .smoke { animation: smoke 1.4s ease-out forwards; }
+  @keyframes smoke { 0% { opacity: .8; transform: translate(-50%, 0) scale(.6); } 100% { opacity: 0; transform: translate(-30%, -60px) scale(3); } }
+  .cakeHint { position: absolute; left: 0; right: 0; top: calc(100% + 26px); text-align: center; color: #fff; font-size: 15px; text-shadow: 0 1px 6px rgba(0,0,0,.4); }
+  .blowAll { display: block; margin: 12px auto 0; font: inherit; font-weight: 700; font-size: 15px; color: var(--ink); background: #fff; border: none; border-radius: 999px; padding: 10px 22px; cursor: pointer; box-shadow: 0 6px 16px rgba(0,0,0,.2); }
+  .scene.cake { z-index: 7; }
+
+  /* ================= 派对 ================= */
+  .party { position: relative; z-index: 4; min-height: 100%; padding: calc(70px + env(safe-area-inset-top, 0px)) 20px calc(60px + env(safe-area-inset-bottom, 0px)); text-align: center;
+    opacity: 0; transition: opacity 1s ease .3s; }
+  .st-party .party { opacity: 1; }
+  .party h1 { margin: 0; font-family: var(--display); font-weight: 700; font-size: clamp(42px, 13vw, 72px); line-height: 1.05; color: var(--pink-2); letter-spacing: .02em; text-shadow: 3px 3px 0 #fff, 6px 6px 0 rgba(251, 111, 146, .2); overflow-wrap: anywhere; }
+  .party h1 span { display: inline-block; animation: wave 1.6s ease-in-out infinite; }
+  @keyframes wave { 0%, 60%, 100% { transform: translateY(0); } 30% { transform: translateY(-10px) rotate(-4deg); } }
+  .party .name { margin-top: 10px; font-family: var(--display); font-size: clamp(28px, 8vw, 40px); color: var(--ink); }
+  .party .name::before, .party .name::after { content: "✿"; color: var(--lemon); margin: 0 .4em; font-size: .7em; vertical-align: middle; }
+  .note { max-width: 440px; margin: 26px auto 0; background: #fff; border-radius: 22px; padding: 22px 22px 20px; box-shadow: 0 12px 30px rgba(251, 111, 146, .18), 0 0 0 3px var(--note-ring, #ffe0ea);
+    font-size: 16px; line-height: 1.9; text-align: left; position: relative; overflow-wrap: anywhere; }
+  :root[data-lang="en"] .note { font-size: 17px; line-height: 1.6; }
+  .note::before { content: ""; position: absolute; top: -12px; left: 50%; width: 80px; height: 22px; transform: translateX(-50%) rotate(-2deg); background: rgba(142, 221, 214, .75); border-radius: 3px; }
+  .note .sign { margin-top: 12px; text-align: right; font-family: var(--display); font-size: 20px; color: var(--pink-2); }
+  .pics { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 26px 20px 18px; margin: 10px -20px 0; scrollbar-width: none; }
+  .pics::-webkit-scrollbar { display: none; }
+  .pics figure { flex: none; width: min(64vw, 240px); margin: 0; background: #fff; padding: 10px 10px 0; border-radius: 4px; box-shadow: 0 10px 24px rgba(91, 58, 74, .18); scroll-snap-align: center; transform: rotate(var(--r)); }
+  .pics img, .pics video { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block; background: #000; }
+  .pics figcaption { font-family: var(--display); font-size: 17px; padding: 10px 4px 12px; min-height: 1.5em; }
+  .balloons { position: fixed; inset: 0; z-index: 3; pointer-events: none; overflow: hidden; opacity: 0; transition: opacity 1s; }
+  .st-party .balloons { opacity: 1; }
+  .balloon { position: absolute; bottom: -140px; width: 54px; height: 66px; border-radius: 50% 50% 48% 48%; animation: float linear infinite; }
+  .balloon::before { content: ""; position: absolute; left: 50%; top: 100%; width: 1px; height: 60px; background: rgba(91, 58, 74, .35); }
+  .balloon::after { content: ""; position: absolute; left: 14px; top: 12px; width: 10px; height: 16px; border-radius: 50%; background: rgba(255,255,255,.55); transform: rotate(20deg); }
+  @keyframes float { from { transform: translate(0, 0) rotate(-4deg); } 50% { transform: translate(18px, -60vh) rotate(4deg); } to { transform: translate(-10px, -130vh) rotate(-4deg); } }
+  .again { margin-top: 26px; font: inherit; font-size: 13px; color: var(--ink-soft); background: none; border: none; text-decoration: underline dotted; text-underline-offset: 3px; cursor: pointer; }
+  @media (prefers-reduced-motion: reduce) { .gift.idle, .flame, .party h1 span, .balloon { animation: none !important; } }
+</style>
+</head>
+<body class="st-gift">
+<div class="balloons" id="balloons" aria-hidden="true"></div>
+<div class="dim" aria-hidden="true"></div>
+
+<section class="scene" id="giftScene">
+  <div class="for" id="for"></div>
+  <button class="gift idle" id="gift" type="button"><span class="boxb"></span><span class="lidb"><span class="bow"></span></span></button>
+  <div class="giftText"><b id="giftTitle"></b><span id="giftHint"></span></div>
+</section>
+
+<section class="scene cake off" id="cakeScene">
+  <div class="cakeWrap">
+    <div class="candles" id="candles"></div>
+    <svg class="cake" id="cake" viewBox="0 0 300 200" aria-hidden="true"></svg>
+    <div class="cakeHint" id="cakeHint"></div>
+  </div>
+</section>
+
+<main class="party" id="party">
+  <h1 id="title"></h1>
+  <div class="name" id="name"></div>
+  <div class="pics" id="pics"></div>
+  <div class="note"><div id="message"></div><div class="sign" id="sign"></div></div>
+  <button class="again" id="again" type="button"></button>
+</main>
+
+<!-- JTS:DATA -->
+<script src="../../shared/runtime.js"></script>
+<script src="schema.js"></script>
+<script>
+(function () {
+  const F = JTS.load(), L = JTS.L, esc = JTS.esc, $ = (id) => document.getElementById(id);
+  const P = JTS.preview, reduce = JTS.reduce, body = document.body;
+  const stage = (n) => { body.className = body.className.replace(/\bst-\w+/g, '').trim() + ' st-' + n; };
+  const COLORS = ['#ff8fab', '#ffd166', '#8eddd6', '#cdb4db', '#fb6f92', '#ffffff'];
+
+  document.title = F.title + ' · ' + F.to;
+  $('for').textContent = L('给 ', 'For ') + F.to;
+  $('giftTitle').textContent = L('有一份礼物', 'A little gift');
+  $('giftHint').textContent = L('戳一戳，拆开它', 'Poke it to unwrap');
+  $('cakeHint').innerHTML = esc(F.wishHint) + '<button class="blowAll" id="blowAll" type="button">' + L('一口气吹灭 💨', 'Blow them all 💨') + '</button>';
+  $('title').innerHTML = JTS.letters(F.title, 0.08);
+  $('name').textContent = F.to;
+  $('message').innerHTML = JTS.rich(F.message);
+  $('sign').textContent = '—— ' + F.from;
+  $('again').textContent = L('再拆一次', 'Unwrap again');
+  const photos = (F.photos || []).filter((p) => p && p.photo);
+  $('pics').innerHTML = photos.map((p, i) => '<figure style="--r:' + (i % 2 ? 2.5 : -2.5) + 'deg">' + JTS.media(p.photo) + '<figcaption>' + esc(p.caption || '') + '</figcaption></figure>').join('');
+  if (!photos.length) $('pics').remove(); else JTS.hydrateMedia();
+
+  // ---- 蛋糕：口味、层数、装饰都是客人选的，这里现画 ----
+  const FLAVOR = {   // 从下往上每层轮流用：[蛋糕体, 上面那层奶油]
+    strawberry: [['#ffd6e0', '#fff'], ['#fff1c1', '#ff8fab']],
+    chocolate: [['#8b5a3c', '#5a3423'], ['#a86f4c', '#f3e3d3']],
+    matcha: [['#b9dc9c', '#fff'], ['#f4f1de', '#8dbf6a']],
+    vanilla: [['#ffe7b0', '#fff'], ['#fff6dc', '#ffd166']],
+    taro: [['#e3d3f6', '#fff'], ['#f3ebff', '#a98bd8']],
+    redvelvet: [['#c0392b', '#fff8f0'], ['#d9544a', '#fff8f0']],
+    rainbow: [['url(#rainbow)', '#fff']],
+  };
+  const SHAPES = { 1: [[36, 84, 228, 96]], 2: [[40, 96, 220, 84], [80, 42, 140, 60]], 3: [[32, 132, 236, 48], [64, 86, 172, 50], [98, 44, 104, 46]] };
+  const tiers = SHAPES[F.tiers] || SHAPES[2], flav = FLAVOR[F.cake] || FLAVOR.strawberry;
+  const DOTS = ['#ff8fab', '#8eddd6', '#ffd166', '#cdb4db'];
+  const rnd = (() => { let x = 7; return () => (x = (x * 9301 + 49297) % 233280) / 233280; })();   // 每次画出来都一样
+  const heart = (x, y, r, c) => '<path fill="' + c + '" d="M' + x + ' ' + (y + r) + 'c' + (-r * 2) + ' ' + (-r * 1.3) + ' ' + (-r * 1.2) + ' ' + (-r * 3) + ' 0 ' + (-r * 1.7) + 'c' + (r * 1.2) + ' ' + (-r * 1.3) + ' ' + (r * 2) + ' ' + (r * .3) + ' 0 ' + (r * 1.7) + 'z"/>';
+  const flower = (x, y, r, c) => [0, 72, 144, 216, 288].map((a) => '<circle cx="' + (x + Math.cos(a * Math.PI / 180) * r).toFixed(1) + '" cy="' + (y + Math.sin(a * Math.PI / 180) * r).toFixed(1) + '" r="' + r + '" fill="' + c + '"/>').join('') + '<circle cx="' + x + '" cy="' + y + '" r="' + r * .8 + '" fill="#ffd166"/>';
+  let svg = '<defs><linearGradient id="rainbow" x1="0" y1="0" x2="0" y2="1">' + ['#ff9aa2', '#ffdac1', '#fff1a8', '#b5ead7', '#c7ceea', '#e2c2f0']
+    .map((c, k, a) => '<stop offset="' + (k / a.length).toFixed(3) + '" stop-color="' + c + '"/><stop offset="' + ((k + 1) / a.length).toFixed(3) + '" stop-color="' + c + '"/>').join('') + '</linearGradient></defs>' +
+    '<ellipse cx="150" cy="186" rx="146" ry="12" fill="#fff" opacity=".9"/>';
+  tiers.forEach(([x, y, w, h], i) => {
+    const [cake, cream] = flav[i % flav.length], r = Math.min(16, h / 4), n = Math.max(3, Math.round(w / 24)), st = w / n;
+    let drip = 'M' + x + ' ' + (y + r) + 'q0 ' + (-r) + ' ' + r + ' ' + (-r) + 'h' + (w - 2 * r) + 'q' + r + ' 0 ' + r + ' ' + r + 'v6';
+    for (let k = 0; k < n; k++) drip += 'q' + (-st / 2).toFixed(1) + ' 14 ' + (-st).toFixed(1) + ' 0';
+    svg += '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="' + r + '" fill="' + cake + '"/><path d="' + drip + 'z" fill="' + cream + '"/>';
+    // 蛋糕侧面的装饰
+    const spots = Math.max(2, Math.round(w / 52));
+    for (let k = 0; k < spots; k++) {
+      const cx = x + w * (k + 0.5) / spots + (rnd() - 0.5) * 10, cy = y + 26 + rnd() * Math.max(4, h - 40), c = DOTS[(k + i) % DOTS.length];
+      if (F.topping === 'dots') svg += '<circle cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="4.5" fill="' + c + '"/>';
+      else if (F.topping === 'sprinkles') for (let m = 0; m < 3; m++) svg += '<rect x="' + (cx + (rnd() - 0.5) * 30).toFixed(1) + '" y="' + (cy + (rnd() - 0.5) * 14).toFixed(1) + '" width="9" height="3" rx="1.5" fill="' + DOTS[(k + m) % 4] + '" transform="rotate(' + Math.round(rnd() * 180) + ' ' + cx.toFixed(1) + ' ' + cy.toFixed(1) + ')"/>';
+      else if (F.topping === 'hearts') svg += heart(cx, cy, 4, '#ff6f91');
+      else if (F.topping === 'flowers') svg += flower(cx, cy, 3.6, '#fff');
+      else if (F.topping === 'strawberries' || F.topping === 'cherries') svg += '<circle cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="3" fill="#fff" opacity=".9"/>';
+    }
+  });
+  // 最上面那层的顶上：草莓 / 樱桃（中间留给蜡烛）
+  const [tx, ty, tw] = tiers[tiers.length - 1];
+  if (F.topping === 'strawberries' || F.topping === 'cherries') {
+    [tx + 14, tx + tw - 14].forEach((x) => {
+      if (F.topping === 'strawberries') svg += '<path d="M' + (x - 9) + ' ' + (ty - 8) + 'q9 -6 18 0q-2 14 -9 18q-7 -4 -9 -18z" fill="#e63950"/><path d="M' + (x - 6) + ' ' + (ty - 9) + 'l6 -6l6 6z" fill="#4caf50"/>' +
+        '<g fill="#ffd9a0"><circle cx="' + (x - 3) + '" cy="' + (ty - 3) + '" r="1"/><circle cx="' + (x + 3) + '" cy="' + (ty - 1) + '" r="1"/><circle cx="' + x + '" cy="' + (ty + 4) + '" r="1"/></g>';
+      else svg += '<path d="M' + x + ' ' + (ty - 4) + 'q2 -12 9 -16" stroke="#5d8a3a" stroke-width="2" fill="none"/><circle cx="' + x + '" cy="' + (ty - 2) + '" r="7" fill="#d62839"/><circle cx="' + (x - 2.5) + '" cy="' + (ty - 4.5) + '" r="2" fill="#fff" opacity=".6"/>';
+    });
+  }
+  $('cake').innerHTML = svg;
+  $('candles').style.bottom = ((200 - ty - 10) / 2) + '%';
+
+  // 蜡烛：数字蜡烛（几岁就几个数字，没填岁数就三根细的）/ 细长蜡烛 / 仙女棒
+  const age = parseInt(F.age, 10);
+  const plain = Math.min(9, Math.max(1, age > 0 && age < 10 ? age : 3));
+  const digits = F.candle === 'number' && age > 0 ? String(age).split('') : Array(F.candle === 'sparkler' ? 3 : plain).fill('');
+  $('candles').innerHTML = digits.map((d) => '<button class="candle' + (F.candle === 'sparkler' ? ' spark' : '') + '" type="button" aria-label="' + L('吹灭蜡烛', 'Blow out candle') + '"><span class="smoke"></span><span class="flame"></span>' +
+    (d ? '<span class="num">' + d + '</span>' : '<span class="stick"></span>') + '</button>').join('');
+
+  // 气球
+  const bc = ['#ff8fab', '#ffd166', '#8eddd6', '#cdb4db', '#fb6f92'];
+  $('balloons').innerHTML = Array.from({ length: 9 }, (_, i) => '<i class="balloon" style="left:' + (4 + i * 11 + Math.random() * 4).toFixed(1) + '%;background:' + bc[i % bc.length] +
+    ';animation-duration:' + (14 + Math.random() * 10).toFixed(1) + 's;animation-delay:-' + (Math.random() * 20).toFixed(1) + 's"></i>').join('');
+
+  JTS.music.init(JTS.musicCfg);
+  // ---- 拆礼物：要戳三下 ----
+  const gift = $('gift');
+  let pokes = 0;
+  const POKE = L(['再戳一下！', '快了快了，最后一下！'], ['Again!', 'Almost… one more!']);
+  gift.addEventListener('click', () => {
+    if (pokes >= 3) return;
+    JTS.music.start();
+    pokes += 1;
+    gift.classList.remove('idle', 'shake'); void gift.offsetWidth;
+    if (pokes < 3) { gift.classList.add('shake'); $('giftHint').textContent = POKE[pokes - 1]; return; }
+    gift.classList.add('popped');
+    const r = gift.getBoundingClientRect();
+    JTS.fx.burst(r.left + r.width / 2, r.top + r.height / 2, { n: 120, colors: COLORS, speed: 10 });
+    setTimeout(toCake, reduce ? 0 : 1300);
+  });
+  function toCake() {
+    $('giftScene').classList.add('off');
+    $('cakeScene').classList.remove('off');
+    stage('cake');
+    $('blowAll').addEventListener('click', () => {
+      $('candles').querySelectorAll('.candle:not(.out)').forEach((c, i) => setTimeout(() => blow(c), i * 220));
+    });
+  }
+  // ---- 吹蜡烛 ----
+  function blow(c) {
+    if (c.classList.contains('out')) return;
+    c.classList.add('out');
+    if (!$('candles').querySelector('.candle:not(.out)')) setTimeout(party, reduce ? 0 : 900);
+  }
+  $('candles').addEventListener('click', (e) => { const c = e.target.closest('.candle'); if (c) blow(c); });
+  function party() {
+    $('cakeScene').classList.add('off');
+    stage('party');
+    if (P) return;
+    JTS.fx.rain({ colors: COLORS, ms: 3200, rate: 6 });
+    JTS.fx.burst(innerWidth / 2, innerHeight * 0.3, { n: 100, colors: COLORS, shapes: ['rect', 'star', 'dot'] });
+  }
+  $('again').addEventListener('click', () => location.reload());
+
+  if (P && P.step === 'cake') { $('giftScene').classList.add('off'); toCake(); }
+  else if (P && P.step === 'party') { $('giftScene').classList.add('off'); party(); }
+})();
+</script>
+</body>
+</html>

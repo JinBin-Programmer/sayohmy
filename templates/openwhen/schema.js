@@ -1,0 +1,62 @@
+/* "当你……的时候打开" · 一叠信 —— 字段定义 */
+JTS.register({
+  id: 'openwhen',
+  version: 1,
+  name: { zh: '当你……时打开', en: 'Open When… Letters' },
+  category: { zh: '信件', en: 'Letters' },
+  occasions: ['longdistance', 'anniversary', 'birthday', 'farewell', 'letter'],
+  tagline: {
+    zh: '一叠盖着蜡封的信："想我的时候打开""睡不着的时候打开""心情不好的时候打开"……TA 什么时候需要，就拆哪一封。',
+    en: 'A bundle of wax-sealed letters: open when you miss me, when you can\'t sleep, when you\'ve had a bad day… They open the one they need, when they need it.',
+  },
+  thumb: 'linear-gradient(160deg, #f4e6cf 0 40%, #d9b48a 40% 60%, #a8322d 60% 64%, #f4e6cf 64%)',
+  music: 'box',
+  steps: [
+    { id: 'cover', label: { zh: '封面', en: 'Cover' } },
+    { id: 'letters', label: { zh: '一封一封', en: 'Letters' } },
+    { id: 'end', label: { zh: '最后一封', en: 'Last letter' } },
+  ],
+  fields: [
+    ...JTS.couple('cover'),
+    ...JTS.look([
+      { v: 'kraft', swatch: 'linear-gradient(160deg, #f4e6cf, #d9b48a)', label: { zh: '牛皮纸', en: 'Kraft' } },
+      { v: 'blush', swatch: 'linear-gradient(160deg, #fff1f0, #f6c4cc)', label: { zh: '粉色', en: 'Blush' },
+        vars: { '--bg': '#fff4f2', '--bg2': '#f9d9dc', '--env': '#f6c4cc', '--env2': '#ec9fad', '--wax': '#b3204a', '--ink': '#4a2230', '--soft': '#8a5a66' } },
+      { v: 'sage', swatch: 'linear-gradient(160deg, #f1f4ec, #b9c9a7)', label: { zh: '鼠尾草绿', en: 'Sage' },
+        vars: { '--bg': '#f3f5ee', '--bg2': '#dbe4cf', '--env': '#c4d3b2', '--env2': '#9fb48a', '--wax': '#7a3b1d', '--ink': '#2e3a25', '--soft': '#66735a' } },
+      { v: 'night', swatch: 'linear-gradient(160deg, #1f2340, #3b3466)', label: { zh: '夜晚', en: 'Night' },
+        vars: { '--bg': '#1c2040', '--bg2': '#352f5e', '--env': '#e9dcc4', '--env2': '#cdb994', '--wax': '#c0392b', '--ink': '#2b2333', '--soft': '#6b5f70',
+          '--page-ink': '#f6efe2', '--page-soft': '#c9c0dc', '--music-fg': '#fff', '--music-bg': 'rgba(255,255,255,.12)', '--music-line': 'rgba(255,255,255,.3)' } },
+    ], 'none'),
+    { key: 'title', step: 'cover', type: 'text', max: 20, label: { zh: '封面标题', en: 'Cover title' }, default: { zh: '当你……时打开', en: 'Open when…' } },
+    { key: 'intro', step: 'cover', type: 'text', max: 60, label: { zh: '封面那句', en: 'Cover line' },
+      default: { zh: '每一种日子，我都先写好了一封信', en: 'A letter for every kind of day, written ahead of time' } },
+    { key: 'letters', step: 'letters', type: 'list', max: 12, min: 1, label: { zh: '信（一封一个时刻）', en: 'Letters (one for each moment)' },
+      itemLabel: { zh: '信', en: 'Letter' },
+      item: [
+        { key: 'when', type: 'text', max: 30, label: { zh: '信封上写：当你……时打开', en: 'On the envelope: open when…' } },
+        { key: 'text', type: 'textarea', label: { zh: '信里的话', en: 'The letter' } },
+        { key: 'media', type: 'media', label: { zh: '照片或视频（可不放）', en: 'Photo or video (optional)' } },
+      ],
+      default: {
+        zh: [
+          { when: '想我的时候', text: '闭上眼睛数到三。\n我也在想你，真的。\n等见面，我要抱你很久很久。', media: '' },
+          { when: '睡不着的时候', text: '把手机放下，深呼吸。\n想想我们下次要去吃什么。\n晚安，我梦里见。', media: '' },
+          { when: '今天过得很糟的时候', text: '先抱一下。\n糟糕的一天不代表糟糕的人生。\n你已经做得很好了，我一直都看得到。', media: '' },
+          { when: '需要笑一下的时候', text: '还记得你上次把盐当成糖放进咖啡吗？\n我到现在想起来还会笑。', media: '' },
+          { when: '想知道我有多爱你的时候', text: '比你想象的多。\n比昨天多一点。\n比明天少一点。', media: '' },
+        ],
+        en: [
+          { when: 'you miss me', text: 'Close your eyes and count to three.\nI am missing you too, I promise.\nWhen I see you, I am hugging you for a very long time.', media: '' },
+          { when: "you can't sleep", text: "Put the phone down and breathe.\nThink about what we'll eat next time.\nGood night, see you in my dreams.", media: '' },
+          { when: "you've had a bad day", text: "Hug first.\nA bad day isn't a bad life.\nYou are doing so much better than you think, and I see it.", media: '' },
+          { when: 'you need a laugh', text: 'Remember when you put salt in your coffee instead of sugar?\nI still laugh about it.', media: '' },
+          { when: 'you want to know how much I love you', text: 'More than you think.\nA little more than yesterday.\nA little less than tomorrow.', media: '' },
+        ],
+      } },
+    { key: 'endWhen', step: 'end', type: 'text', max: 30, label: { zh: '最后一封的信封', en: 'Last envelope' },
+      default: { zh: '全部都看完的时候', en: "you've read them all" } },
+    { key: 'endText', step: 'end', type: 'textarea', label: { zh: '最后一封信', en: 'The last letter' },
+      default: { zh: '信看完了，\n但我想对你说的话还没说完。\n剩下的，我想当面慢慢讲给你听。', en: "You've read them all,\nbut I'm not done telling you things.\nThe rest I want to say in person, slowly." } },
+  ],
+});

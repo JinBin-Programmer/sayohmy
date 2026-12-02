@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Boy or girl?</title>
+<meta name="theme-color" content="#fff6fa">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cellipse cx='14' cy='15' rx='9' ry='11' fill='%2389c4ff'/%3E%3Cellipse cx='26' cy='15' rx='9' ry='11' fill='%23ff9cc6'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800;900&family=ZCOOL+KuaiLe&display=swap">
+<link rel="stylesheet" href="../../shared/runtime.css">
+<style>
+  :root {
+    --bg-a: #fff6fa; --bg-b: #eef7ff; --card: #ffffff; --ink: #3f3550; --soft: #8a7f99; --line: rgba(63, 53, 80, .1);
+    --girl: #ff7eb3; --girl-2: #ffd1e3; --boy: #4fa8ff; --boy-2: #c7e6ff;
+    --display: "ZCOOL KuaiLe", "Fredoka", "PingFang SC", sans-serif;
+    --body: "Nunito", "PingFang SC", "Microsoft YaHei", sans-serif;
+    --music-fg: #3f3550; --music-bg: rgba(255,255,255,.7); --music-line: rgba(63, 53, 80, .2);
+  }
+  :root[data-lang="en"] { --display: "Fredoka", "ZCOOL KuaiLe", sans-serif; }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html, body { height: 100%; }
+  body { margin: 0; color: var(--ink); font-family: var(--body); overflow: hidden; -webkit-tap-highlight-color: transparent;
+    background: linear-gradient(115deg, color-mix(in srgb, var(--boy-2) 55%, var(--bg-b)) 0 48%, color-mix(in srgb, var(--girl-2) 55%, var(--bg-a)) 52% 100%); }
+  :root[data-theme="night"] body { background: linear-gradient(160deg, var(--bg-a), var(--bg-b)); }
+  :root[data-theme="neutral"] body, :root[data-theme="sunny"] body { background: linear-gradient(160deg, var(--bg-a), var(--bg-b)); }
+  h1, h2 { font-family: var(--display); font-weight: 700; margin: 0; overflow-wrap: anywhere; }
+  .scene { position: fixed; inset: 0; display: grid; place-items: center; padding: 24px; text-align: center; opacity: 0; visibility: hidden; transform: scale(.97); transition: opacity .6s, transform .6s, visibility 0s .6s; }
+  .scene > div { width: min(100%, 420px); }
+  .st-cover .cover, .st-guess .guess, .st-reveal .reveal { opacity: 1; visibility: visible; transform: none; transition: opacity .6s, transform .6s; }
+  .btn { font: inherit; font-weight: 900; font-size: 17px; color: #fff; border: none; border-radius: 999px; padding: 15px 34px; cursor: pointer;
+    background: linear-gradient(90deg, var(--boy), var(--girl)); box-shadow: 0 8px 0 rgba(63, 53, 80, .14), 0 16px 30px rgba(63, 53, 80, .18); }
+  .btn:active { transform: translateY(4px); box-shadow: 0 4px 0 rgba(63, 53, 80, .14); }
+
+  /* ================= 开场：两颗绑在一起的气球 ================= */
+  .duo { position: relative; width: min(56vw, 210px); margin: 0 auto 8px; animation: float 3.4s ease-in-out infinite; }
+  .duo svg { width: 100%; display: block; overflow: visible; filter: drop-shadow(0 16px 22px rgba(63, 53, 80, .18)); }
+  @keyframes float { 0%, 100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-12px) rotate(2deg); } }
+  .intro { margin: 6px 0 12px; color: var(--soft); line-height: 1.7; font-size: 16px; overflow-wrap: anywhere; }
+  .cover h1 { font-size: clamp(32px, 9.4vw, 46px); line-height: 1.12; margin-bottom: 10px; }
+  .cover h1 em { font-style: normal; display: block; background: linear-gradient(90deg, var(--boy), var(--girl)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .due { display: inline-block; margin: 0 0 22px; font-weight: 800; font-size: 14px; color: var(--ink); background: color-mix(in srgb, var(--card) 80%, transparent); border-radius: 999px; padding: 7px 16px; }
+  .due:empty { display: none; }
+  .cover .btn { display: block; margin: 0 auto; }
+
+  /* ================= 猜：两队 ================= */
+  .guess h2 { font-size: clamp(26px, 7.6vw, 34px); line-height: 1.2; margin-bottom: 24px; }
+  .picks { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .picks button { position: relative; font: inherit; border: none; cursor: pointer; border-radius: 28px; padding: 22px 8px 18px; color: #fff; display: grid; justify-items: center; gap: 8px;
+    box-shadow: 0 10px 0 rgba(0,0,0,.1), 0 20px 34px rgba(63, 53, 80, .2); transition: transform .25s cubic-bezier(.3, 1.6, .5, 1); }
+  .picks button:hover { transform: translateY(-4px) rotate(var(--t)); }
+  .picks .b { background: linear-gradient(160deg, color-mix(in srgb, var(--boy) 70%, #fff), var(--boy)); --t: -2deg; }
+  .picks .g { background: linear-gradient(160deg, color-mix(in srgb, var(--girl) 70%, #fff), var(--girl)); --t: 2deg; }
+  .picks svg { width: 70%; max-width: 110px; }
+  .picks small { font-weight: 900; font-size: 11px; letter-spacing: .2em; text-transform: uppercase; opacity: .9; }
+  .picks b { font-family: var(--display); font-size: 26px; }
+  .picks .mine::after { content: attr(data-mine); position: absolute; right: -8px; top: -12px; background: #fff; color: var(--ink); font-weight: 900; font-size: 12px; padding: 6px 10px; border-radius: 999px; transform: rotate(10deg); box-shadow: 0 4px 10px rgba(0,0,0,.15); }
+  .note { margin-top: 18px; color: var(--soft); font-weight: 700; font-size: 14px; min-height: 1.2em; }
+
+  /* ================= 揭晓：聚光灯舞台 ================= */
+  .reveal { background: radial-gradient(ellipse 60% 50% at 50% 52%, rgba(255, 250, 235, .95), rgba(255, 250, 235, 0) 70%), linear-gradient(180deg, #2b2440, #463a63); color: #fff; }
+  :root[data-theme="night"] .reveal { background: radial-gradient(ellipse 60% 50% at 50% 52%, rgba(255, 240, 200, .3), transparent 70%), linear-gradient(180deg, #0d1030, #24224a); }
+  .reveal h2 { font-size: clamp(26px, 7.6vw, 34px); color: #fff; text-shadow: 0 2px 10px rgba(0,0,0,.3); margin-bottom: 16px; }
+  .reveal .hint { margin-top: 18px; font-weight: 800; font-size: 15px; color: #3f3550; background: rgba(255,255,255,.85); display: inline-block; padding: 8px 16px; border-radius: 999px; animation: nudge 1.6s ease-in-out infinite; }
+  @keyframes nudge { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+  .bigBalloon { border: none; background: none; padding: 0; cursor: pointer; width: min(56vw, 230px); transition: transform .25s cubic-bezier(.3, 1.8, .5, 1); animation: float 3s ease-in-out infinite; }
+  .bigBalloon svg { width: 100%; display: block; overflow: visible; filter: drop-shadow(0 18px 24px rgba(0,0,0,.35)); }
+  .bigBalloon.pop { animation: popAway .25s ease forwards; }
+  @keyframes popAway { to { transform: scale(1.5); opacity: 0; } }
+  .box { position: relative; width: min(56vw, 220px); aspect-ratio: 1; border: none; background: none; padding: 0; cursor: pointer; }
+  .box .base { position: absolute; left: 8%; right: 8%; bottom: 0; height: 66%; border-radius: 12px; background: linear-gradient(160deg, #fff, #e9e4f2); box-shadow: 0 20px 30px rgba(0,0,0,.35); }
+  .box .base::before, .box .lid::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 16%; transform: translateX(-50%); background: linear-gradient(90deg, var(--boy), var(--girl)); }
+  .box .lid { position: absolute; left: 2%; right: 2%; top: 22%; height: 18%; border-radius: 10px; background: linear-gradient(160deg, #fff, #ece7f4); box-shadow: 0 6px 10px rgba(0,0,0,.2); transition: transform .8s cubic-bezier(.3, 1.4, .5, 1); }
+  .box .lid::after { content: ""; position: absolute; left: 50%; top: -46%; width: 52%; height: 70%; transform: translateX(-50%); border: 9px solid var(--girl); border-bottom: none; border-radius: 50% 50% 0 0 / 100% 100% 0 0; border-left-color: var(--boy); border-top-color: color-mix(in srgb, var(--boy) 50%, var(--girl)); }
+  .box .q { position: absolute; left: 0; right: 0; bottom: 20%; font-family: "Fredoka", sans-serif; font-weight: 700; font-size: 60px; color: rgba(63, 53, 80, .2); }
+  .box.shake { animation: shake .45s ease; }
+  .box.open .lid { transform: translateY(-140%) rotate(-24deg); }
+  @keyframes shake { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-7deg); } 50% { transform: rotate(6deg); } 75% { transform: rotate(-3deg); } }
+  .scratch { position: relative; width: min(80vw, 320px); aspect-ratio: 1.6; margin: 0 auto; border-radius: 24px; overflow: hidden; background: #fff; box-shadow: 0 20px 34px rgba(0,0,0,.35); border: 6px solid #f2c84b; }
+  .scratch .under { position: absolute; inset: 0; display: grid; place-items: center; font-family: var(--display); font-weight: 700; font-size: clamp(42px, 13vw, 60px); }
+  .scratch canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+  /* 3、2、1 */
+  .cd { position: fixed; inset: 0; z-index: 30; display: grid; place-items: center; pointer-events: none; }
+  .cd b { font-family: "Fredoka", sans-serif; font-weight: 700; font-size: 40vmin; color: #fff; text-shadow: 0 10px 40px rgba(0,0,0,.4); animation: cd .9s ease-out forwards; }
+  @keyframes cd { 0% { transform: scale(2.2); opacity: 0; } 25% { opacity: 1; } 100% { transform: scale(.6); opacity: 0; } }
+  /* 彩色烟雾 */
+  .smoke { position: fixed; inset: 0; z-index: 25; pointer-events: none; overflow: hidden; }
+  .smoke i { position: absolute; left: 50%; top: 55%; width: 60vmax; height: 60vmax; margin: -30vmax 0 0 -30vmax; border-radius: 50%; background: radial-gradient(circle, var(--c) 0 30%, transparent 68%); filter: blur(16px);
+    transform: translate(var(--x), var(--y)) scale(.05); opacity: 0; animation: puff 2.6s cubic-bezier(.2, .8, .3, 1) var(--d) forwards; }
+  @keyframes puff { 15% { opacity: .95; } 100% { transform: translate(calc(var(--x) * 2.4), calc(var(--y) * 2.4)) scale(1.5); opacity: 0; } }
+
+  /* ================= 答案 ================= */
+  .result { position: fixed; inset: 0; overflow-y: auto; padding: calc(40px + env(safe-area-inset-top, 0px)) 22px calc(40px + env(safe-area-inset-bottom, 0px)); text-align: center; opacity: 0; visibility: hidden; transition: opacity 1s .2s, visibility 0s 1.2s;
+    background: radial-gradient(ellipse at 50% 0%, color-mix(in srgb, var(--ans) 45%, transparent), transparent 65%), linear-gradient(180deg, var(--ans-2), var(--bg-a)); }
+  :root[data-theme="night"] .result { background: radial-gradient(ellipse at 50% 0%, color-mix(in srgb, var(--ans) 45%, transparent), transparent 65%), linear-gradient(180deg, var(--bg-a), var(--bg-b)); }
+  .st-result .result { opacity: 1; visibility: visible; transition: opacity 1s .2s; }
+  .result { display: flex; flex-direction: column; }
+  .result > * { max-width: 440px; width: 100%; margin-left: auto; margin-right: auto; }
+  .result > :first-child { margin-top: auto; } .result > :last-child { margin-bottom: auto; }
+  .bunch { width: 150px !important; margin-bottom: 6px; animation: float 3.2s ease-in-out infinite; }
+  .bunch svg { width: 100%; display: block; overflow: visible; filter: drop-shadow(0 12px 18px color-mix(in srgb, var(--ans) 35%, transparent)); }
+  .ghost { width: auto !important; }
+  .eyebrow { font-weight: 900; font-size: 13px; letter-spacing: .26em; text-transform: uppercase; color: var(--ans); }
+  .result h1 { margin: 10px 0 6px; font-size: clamp(54px, 17vw, 86px); line-height: 1; color: var(--ans); text-shadow: 0 5px 0 rgba(255,255,255,.75), 0 12px 30px color-mix(in srgb, var(--ans) 35%, transparent); }
+  .st-result .result h1 { animation: bigIn 1s cubic-bezier(.2, 1.6, .4, 1) .3s both; }
+  @keyframes bigIn { from { transform: scale(.3) rotate(-8deg); opacity: 0; } }
+  .baby { font-family: var(--display); font-size: 24px; margin-bottom: 14px; }
+  .baby:empty { display: none; }
+  .media { margin: 10px auto 16px; padding: 10px; background: #fff; border-radius: 22px; box-shadow: 0 14px 30px rgba(63, 53, 80, .16); transform: rotate(-1.5deg); }
+  .media img, .media video { display: block; width: 100%; max-height: 50vh; object-fit: cover; border-radius: 14px; background: #000; }
+  .msg { line-height: 1.8; font-size: 17px; margin: 0 auto 18px; overflow-wrap: anywhere; }
+  .tally { background: var(--card); border-radius: 22px; padding: 16px; margin: 0 auto 18px; box-shadow: 0 10px 24px rgba(63, 53, 80, .1); display: grid; gap: 10px; }
+  .tally b { font-weight: 900; }
+  .bar { display: flex; height: 40px; border-radius: 999px; overflow: hidden; background: var(--line); }
+  .bar i { display: grid; place-items: center; font-style: normal; font-weight: 900; font-size: 14px; color: #fff; transition: width 1.4s cubic-bezier(.3, 1.2, .4, 1); white-space: nowrap; }
+  .bar .b { background: var(--boy); } .bar .g { background: var(--girl); }
+  .tally small { font-weight: 800; color: var(--soft); }
+  .sign { font-family: var(--display); font-size: 22px; margin-bottom: 14px; }
+  .ghost { font: inherit; font-weight: 800; font-size: 13px; color: var(--soft); background: none; border: 2px solid var(--line); border-radius: 999px; padding: 8px 18px; cursor: pointer; }
+  @media (prefers-reduced-motion: reduce) { .duo, .bigBalloon, .hint { animation: none !important; } }
+</style>
+</head>
+<body class="st-cover">
+
+<section class="scene cover" id="cover">
+  <div>
+    <div class="duo" aria-hidden="true"><svg viewBox="0 0 220 230"></svg></div>
+    <p class="intro" id="intro"></p>
+    <h1 id="who"></h1>
+    <div class="due" id="due"></div>
+    <button class="btn" id="start" type="button"></button>
+  </div>
+</section>
+
+<section class="scene guess" id="guess">
+  <div>
+    <h2 id="question"></h2>
+    <div class="picks">
+      <button class="b" type="button" data-v="a"><svg viewBox="0 0 100 70" aria-hidden="true"><path d="M50 35 L12 14 Q4 35 12 56 Z M50 35 L88 14 Q96 35 88 56 Z" fill="#fff"/><rect x="40" y="25" width="20" height="20" rx="6" fill="#fff"/><path d="M50 35 L16 20 Q12 35 16 50 Z M50 35 L84 20 Q88 35 84 50 Z" fill="currentColor" opacity=".15"/></svg><small>Team</small><b id="boyL"></b></button>
+      <button class="g" type="button" data-v="b"><svg viewBox="0 0 100 70" aria-hidden="true"><path d="M50 35 C 30 0, 2 10, 14 32 C 22 46, 40 40, 50 35 Z M50 35 C 70 0, 98 10, 86 32 C 78 46, 60 40, 50 35 Z" fill="#fff"/><path d="M46 38 L34 66 L44 62 L50 68 M54 38 L66 66 L56 62 L50 68" fill="#fff"/><circle cx="50" cy="35" r="8" fill="#fff"/></svg><small>Team</small><b id="girlL"></b></button>
+    </div>
+    <div class="note" id="guessNote"></div>
+  </div>
+</section>
+
+<section class="scene reveal" id="reveal">
+  <div>
+    <h2 id="revealTitle"></h2>
+    <div id="stage"></div>
+    <div class="hint" id="revealHint"></div>
+  </div>
+</section>
+
+<main class="result" id="result">
+  <div class="bunch" aria-hidden="true"><svg viewBox="0 0 220 210" id="bunch"></svg></div>
+  <div class="eyebrow" id="resEyebrow"></div>
+  <h1 id="resTitle"></h1>
+  <div class="baby" id="babyName"></div>
+  <div class="media" id="media" hidden></div>
+  <div class="msg" id="msg"></div>
+  <div class="tally" id="tally" hidden><b id="tallyTitle"></b><div class="bar"><i class="b" id="barB"></i><i class="g" id="barG"></i></div><small id="tallyNote"></small></div>
+  <div class="sign" id="sign"></div>
+  <button class="ghost" id="again" type="button"></button>
+</main>
+
+<!-- JTS:DATA -->
+<script src="../../shared/runtime.js"></script>
+<script src="schema.js"></script>
+<script>
+(function () {
+  const F = JTS.load(), L = JTS.L, Lf = JTS.Lf, esc = JTS.esc, $ = (id) => document.getElementById(id);
+  const P = JTS.preview, reduce = JTS.reduce, body = document.body;
+  const stage = (n) => { body.className = body.className.replace(/\bst-\w+/g, '').trim() + ' st-' + n; };
+  const girl = F.answer !== 'boy';
+  const COL = girl ? ['#ff7eb3', '#ffd1e3', '#ffffff', '#ffb0d2'] : ['#4fa8ff', '#c7e6ff', '#ffffff', '#8cc8ff'];
+  const A = F.boy || '', B = F.girl || '';
+  const VOTE_KEY = 'jts-vote:' + A + ':' + B;
+  const root = document.documentElement;
+  root.style.setProperty('--ans', girl ? 'var(--girl)' : 'var(--boy)');
+  root.style.setProperty('--ans-2', girl ? 'var(--girl-2)' : 'var(--boy-2)');
+  document.title = L('男孩还是女孩？', 'Boy or girl?') + ' · ' + A + ' & ' + B;
+
+  // ---- 气球（开场的两颗、揭晓的那一颗） ----
+  const balloon = (cx, cy, rx, ry, fill, id, q) => '<defs><radialGradient id="' + id + '" cx="35%" cy="28%" r="75%"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="' + fill + '"/><stop offset="1" style="stop-color:color-mix(in srgb, ' + fill + ' 70%, #000)"/></radialGradient></defs>' +
+    '<ellipse cx="' + cx + '" cy="' + cy + '" rx="' + rx + '" ry="' + ry + '" fill="url(#' + id + ')"/><path d="M' + (cx - 6) + ' ' + (cy + ry - 1) + ' h12 l-4 8 h-4 z" fill="' + fill + '"/>' +
+    '<ellipse cx="' + (cx - rx * .4) + '" cy="' + (cy - ry * .45) + '" rx="' + rx * .16 + '" ry="' + ry * .24 + '" fill="#fff" opacity=".55" transform="rotate(-25 ' + (cx - rx * .4) + ' ' + (cy - ry * .45) + ')"/>' +
+    (q ? '<text x="' + cx + '" y="' + (cy + ry * .32) + '" font-size="' + ry * .95 + '" text-anchor="middle" fill="#fff" font-family="Fredoka, sans-serif" font-weight="700" opacity=".95">?</text>' : '');
+  document.querySelector('.duo svg').innerHTML = '<path d="M70 118 Q 90 170 112 226 M150 118 Q 132 170 112 226" stroke="#9a93ab" stroke-width="1.6" fill="none"/><path d="M104 214 q8 -10 16 0 q-8 8 -16 0z" fill="#ffd166"/>' +
+    balloon(70, 66, 50, 58, '#89c4ff', 'bb') + balloon(150, 66, 50, 58, '#ff9cc6', 'bg') + '<text x="110" y="70" font-size="44" text-anchor="middle" fill="#3f3550" font-family="Fredoka, sans-serif" font-weight="700" opacity=".85">?</text>';
+
+  // ---- 开场 ----
+  $('intro').innerHTML = JTS.rich(F.intro || '');
+  $('who').innerHTML = esc(A) + ' & ' + esc(B) + '<em>' + esc(L('要当爸爸妈妈啦', 'are having a baby!')) + '</em>';
+  const due = JTS.parseDate(F.due);
+  $('due').textContent = due ? '🍼 ' + Lf('预产期 · {date}', 'Due · {date}', { date: JTS.fmtDate(due) }) : '';
+  $('start').textContent = L('男孩还是女孩？', 'Boy or girl?');
+
+  // ---- 猜 ----
+  $('question').textContent = F.guessText || '';
+  $('boyL').textContent = L('男孩', 'Boy');
+  $('girlL').textContent = L('女孩', 'Girl');
+  document.querySelectorAll('.picks small').forEach((s) => { s.textContent = L('我猜', 'Team'); });
+  let myPick = (JTS.store.get(VOTE_KEY) || {}).pick || '', tally = null;
+  const markMine = () => document.querySelectorAll('.picks button').forEach((b) => { b.classList.toggle('mine', b.dataset.v === myPick); b.dataset.mine = L('你的选择', 'Your guess'); });
+  if (myPick) { $('guessNote').textContent = L('你已经猜过了，再选一次也只算第一次', 'You already guessed; only your first guess counts'); markMine(); }
+  document.querySelector('.picks').addEventListener('click', async (e) => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    JTS.music.start();
+    const first = !myPick;
+    myPick = myPick || b.dataset.v;
+    if (first) {
+      JTS.store.set(VOTE_KEY, { pick: myPick });
+      JTS.vote(myPick).then((t) => { tally = t; }).catch(() => {});   // 放上网的才算票
+    }
+    markMine();
+    const r = b.getBoundingClientRect();
+    JTS.fx.burst(r.left + r.width / 2, r.top + r.height / 3, { n: 30, speed: 5, colors: b.dataset.v === 'a' ? ['#4fa8ff', '#c7e6ff', '#fff'] : ['#ff7eb3', '#ffd1e3', '#fff'], shapes: ['heart', 'dot'] });
+    setTimeout(toReveal, reduce ? 0 : 700);
+  });
+
+  // ---- 揭晓：戳三下 / 刮开 / 开礼盒；最后 3、2、1 倒数，然后一团彩色烟雾 ----
+  $('revealTitle').textContent = L('答案就在里面…', 'The answer is inside…');
+  function toReveal() {
+    stage('reveal');
+    const s = F.style;
+    if (s === 'scratch') {
+      $('stage').innerHTML = '<div class="scratch"><div class="under" style="color:' + COL[0] + '">' + esc(girl ? L('女孩！', 'GIRL!') : L('男孩！', 'BOY!')) + '</div><canvas id="cv"></canvas></div>';
+      $('revealHint').textContent = L('用手指刮开 👆', 'Scratch with your finger 👆');
+      scratch($('cv'));
+    } else if (s === 'box') {
+      $('stage').innerHTML = '<button class="box" id="box" type="button"><span class="base"></span><span class="q">?</span><span class="lid"></span></button>';
+      $('revealHint').textContent = L('戳三下打开礼盒', 'Tap three times to open');
+      let n = 0;
+      $('box').addEventListener('click', () => {
+        n += 1; const bx = $('box');
+        bx.classList.remove('shake'); void bx.offsetWidth;
+        if (n < 3) { bx.classList.add('shake'); return; }
+        if (n > 3) return;
+        countdown(() => { bx.classList.add('open'); boom(bx); });
+      });
+    } else {
+      $('stage').innerHTML = '<button class="bigBalloon" id="bal" type="button" aria-label="' + esc(L('戳破气球', 'Pop the balloon')) + '"><svg viewBox="0 0 120 170" aria-hidden="true">' +
+        '<path d="M60 128 C 52 140, 68 150, 56 168" stroke="#d8d2e4" stroke-width="1.6" fill="none"/>' + balloon(60, 66, 52, 62, '#c9c3d6', 'bq', true) + '</svg></button>';
+      $('revealHint').textContent = L('戳三下，戳破它！', 'Tap three times to pop it!');
+      let n = 0;
+      $('bal').addEventListener('click', () => {
+        n += 1; const bl = $('bal');
+        if (n < 3) { bl.style.transform = 'scale(' + (1 + n * 0.14) + ')'; return; }
+        if (n > 3) return;
+        bl.style.transform = 'scale(1.4)';
+        countdown(() => { bl.classList.add('pop'); boom(bl); });
+      });
+    }
+  }
+  function countdown(then) {
+    if (reduce || P) { then(); return; }
+    $('revealHint').textContent = '';
+    const box = document.createElement('div');
+    box.className = 'cd'; document.body.appendChild(box);
+    let k = 3;
+    (function step() {
+      if (!k) { box.remove(); then(); return; }
+      box.innerHTML = '<b>' + k + '</b>'; k -= 1;
+      setTimeout(step, 850);
+    })();
+  }
+  function scratch(cv) {
+    const r = cv.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1), g = cv.getContext('2d');
+    cv.width = r.width * dpr; cv.height = r.height * dpr;
+    const grad = g.createLinearGradient(0, 0, cv.width, cv.height);
+    grad.addColorStop(0, '#e8c25a'); grad.addColorStop(.45, '#fff2bf'); grad.addColorStop(.55, '#f5d77a'); grad.addColorStop(1, '#c99a2e');
+    g.fillStyle = grad; g.fillRect(0, 0, cv.width, cv.height);
+    g.fillStyle = 'rgba(120, 80, 10, .55)'; g.font = '700 ' + (26 * dpr) + 'px Fredoka, sans-serif'; g.textAlign = 'center';
+    g.fillText('? ? ?', cv.width / 2, cv.height / 2 + 9 * dpr);
+    g.globalCompositeOperation = 'destination-out';
+    let down = false, moves = 0, done = false;
+    const at = (e) => { const b = cv.getBoundingClientRect(); return [(e.clientX - b.left) * dpr, (e.clientY - b.top) * dpr]; };
+    const dig = (e) => {
+      const [x, y] = at(e);
+      g.beginPath(); g.arc(x, y, 24 * dpr, 0, 6.283); g.fill();
+      if (++moves % 12 === 0 && !done) {
+        const d = g.getImageData(0, 0, cv.width, cv.height).data;
+        let clear = 0, all = 0;
+        for (let i = 3; i < d.length; i += 4 * 40) { all++; if (d[i] === 0) clear++; }
+        if (clear / all > 0.45) { done = true; cv.style.transition = 'opacity .6s'; cv.style.opacity = '0'; boom(cv); }
+      }
+    };
+    cv.addEventListener('pointerdown', (e) => { down = true; cv.setPointerCapture(e.pointerId); JTS.music.start(); dig(e); });
+    cv.addEventListener('pointermove', (e) => { if (down) dig(e); });
+    cv.addEventListener('pointerup', () => { down = false; });
+  }
+  function smoke() {
+    if (reduce) return;
+    const s = document.createElement('div');
+    s.className = 'smoke';
+    s.innerHTML = Array.from({ length: 9 }, (_, i) => {
+      const a = i / 9 * 6.283, d = 6 + (i % 3) * 5;
+      return '<i style="--c:' + COL[i % 2 ? 1 : 0] + ';--x:' + (Math.cos(a) * d).toFixed(1) + 'vmax;--y:' + (Math.sin(a) * d - 4).toFixed(1) + 'vmax;--d:' + (i * 0.06).toFixed(2) + 's"></i>';
+    }).join('');
+    document.body.appendChild(s);
+    setTimeout(() => s.remove(), 3600);
+  }
+  function boom(el) {
+    const r = el.getBoundingClientRect();
+    smoke();
+    JTS.fx.burst(r.left + r.width / 2, r.top + r.height / 2, { n: 180, colors: COL, speed: 12, shapes: ['rect', 'heart', 'dot'] });
+    setTimeout(result, reduce ? 0 : 1300);
+  }
+
+  // ---- 答案 ----
+  const c1 = girl ? '#ff9cc6' : '#89c4ff', c2 = girl ? '#ffc4dc' : '#b5dcff', c3 = girl ? '#ff7eb3' : '#4fa8ff';
+  $('bunch').innerHTML = '<path d="M60 110 Q 90 160 110 206 M110 96 Q 110 150 110 206 M160 110 Q 130 160 110 206" stroke="#9a93ab" stroke-width="1.5" fill="none"/>' +
+    balloon(60, 66, 42, 50, c2, 'r1') + balloon(160, 66, 42, 50, c2, 'r3') + balloon(110, 50, 46, 54, c3, 'r2') + balloon(110, 50, 0.1, 0.1, c1, 'r0');
+  $('resEyebrow').textContent = Lf('{a} & {b} 的宝宝', "{a} & {b}'s baby", { a: A, b: B });
+  $('resTitle').textContent = F.title || (girl ? L('是女孩！', "It's a girl!") : L('是男孩！', "It's a boy!"));
+  $('babyName').textContent = F.babyName ? Lf('名字叫 {name}', 'Say hello to {name}', { name: F.babyName }) : '';
+  if (F.photo) { $('media').innerHTML = JTS.media(F.photo); $('media').hidden = false; JTS.hydrateMedia($('media')); }
+  $('msg').innerHTML = JTS.rich(F.message || '');
+  $('sign').textContent = '♥ ' + A + ' & ' + B;
+  $('again').textContent = L('再看一次', 'Watch again');
+  $('again').addEventListener('click', () => location.reload());
+  async function result() {
+    stage('result');
+    $('result').scrollTop = 0;
+    if (!P) JTS.fx.rain({ colors: COL, ms: 3500, rate: 6, shapes: ['rect', 'heart'] });
+    if (!tally) tally = await JTS.tally().catch(() => null);
+    if (!tally || !(tally.a + tally.b)) return;
+    const n = tally.a + tally.b, pb = Math.round(tally.a / n * 100), pg = 100 - pb;
+    $('tally').hidden = false;
+    $('tallyTitle').textContent = n === 1 ? L('1 位亲友猜了', '1 friend guessed') : Lf('{n} 位亲友猜了', '{n} friends guessed', { n });
+    $('barB').style.width = '50%'; $('barG').style.width = '50%';
+    requestAnimationFrame(() => setTimeout(() => {
+      $('barB').style.width = Math.max(pb, pb ? 12 : 0) + '%'; $('barG').style.width = Math.max(pg, pg ? 12 : 0) + '%';
+      $('barB').textContent = pb ? '👦 ' + pb + '%' : ''; $('barG').textContent = pg ? '👧 ' + pg + '%' : '';
+    }, 200));
+    const right = myPick && (myPick === 'b') === girl;
+    $('tallyNote').textContent = myPick ? (right ? L('你猜对了！🎉', 'You guessed right! 🎉') : L('这次没猜中，没关系 😄', 'Not this time 😄')) : '';
+  }
+
+  JTS.music.init(JTS.musicCfg);
+  $('start').addEventListener('click', () => { JTS.music.start(); stage('guess'); });
+
+  if (P && P.step === 'guess') stage('guess');
+  else if (P && P.step === 'reveal') toReveal();
+  else if (P && P.step === 'result') result();
+})();
+</script>
+</body>
+</html>

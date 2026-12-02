@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Spin the wheel</title>
+<meta name="theme-color" content="#fff4ec">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='17' fill='%23ffd166'/%3E%3Cpath d='M20 20 L20 3 A17 17 0 0 1 34.7 11.5 Z' fill='%23ff6b8b'/%3E%3Cpath d='M20 20 L34.7 28.5 A17 17 0 0 1 5.3 28.5 Z' fill='%234cc9a0'/%3E%3Ccircle cx='20' cy='20' r='4' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Noto+Sans+SC:wght@500;900&display=swap">
+<link rel="stylesheet" href="../../shared/runtime.css">
+<style>
+  :root {
+    --bg: #fff4ec; --bg2: #ffe0e6; --ink: #2b1d33; --soft: #75667d; --accent: #ff6b8b;
+    --c1: #ff6b8b; --c2: #ffd166; --c3: #4cc9a0; --c4: #6aa8ff; --c5: #b48cff; --c6: #ff9f5a;
+    --head: "Fredoka", "Noto Sans SC", sans-serif; --body: "Fredoka", "Noto Sans SC", sans-serif;
+    --music-fg: #2b1d33; --music-bg: rgba(255,255,255,.7); --music-line: rgba(43,29,51,.25);
+  }
+  :root:not([data-lang="en"]) { --head: "Noto Sans SC", "Fredoka", sans-serif; --body: "Noto Sans SC", "Fredoka", sans-serif; }
+  * { box-sizing: border-box; }
+  html, body { min-height: 100%; }
+  body { margin: 0; color: var(--ink); font-family: var(--body); -webkit-tap-highlight-color: transparent; overflow-x: hidden;
+    background: radial-gradient(120% 80% at 50% 0%, var(--bg), var(--bg2)); background-attachment: fixed; }
+  .layer { display: none; min-height: 100vh; padding: calc(60px + env(safe-area-inset-top, 0px)) 18px calc(40px + env(safe-area-inset-bottom, 0px)); text-align: center; }
+  .st-cover #cover, .st-spin #spinner, .st-end #end { display: grid; place-items: center; }
+  .to { color: var(--soft); font-size: 14px; letter-spacing: .12em; margin-bottom: 10px; }
+  .to b { color: var(--ink); }
+  h1 { margin: 0 0 22px; font-family: var(--head); font-weight: 700; font-size: clamp(34px, 10vw, 52px); line-height: 1.08; overflow-wrap: anywhere; text-wrap: balance; }
+  :root:not([data-lang="en"]) h1 { font-weight: 900; }
+
+  /* ---- 转盘 ---- */
+  .wheelBox { position: relative; width: min(86vw, 400px); aspect-ratio: 1; margin: 0 auto; }
+  .wheelBox::before { content: ""; position: absolute; inset: -12px; border-radius: 50%; background: var(--ink); box-shadow: 0 24px 50px -16px rgba(0,0,0,.45); }
+  .lights { position: absolute; inset: -12px; border-radius: 50%; pointer-events: none; }
+  .lights i { position: absolute; left: 50%; top: 50%; width: 8px; height: 8px; margin: -4px; border-radius: 50%; background: #fff6c8; box-shadow: 0 0 8px #ffe680; animation: blink 1s steps(2) infinite; }
+  .lights i:nth-child(even) { animation-delay: -.5s; }
+  @keyframes blink { 50% { opacity: .25; } }
+  .wheel { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(var(--rot, 0deg)); transition: transform 4.4s cubic-bezier(.12,.7,.14,1); }
+  .wheel text { font-family: var(--head); font-weight: 700; fill: var(--ink); }
+  :root:not([data-lang="en"]) .wheel text { font-weight: 900; }
+  .pointer { position: absolute; left: 50%; top: -26px; width: 40px; height: 48px; margin-left: -20px; z-index: 3; filter: drop-shadow(0 4px 4px rgba(0,0,0,.35)); }
+  .hub { position: absolute; left: 50%; top: 50%; width: 30%; aspect-ratio: 1; transform: translate(-50%, -50%); z-index: 3; border-radius: 50%; border: 5px solid var(--ink); background: #fff; color: var(--ink);
+    font: 700 clamp(17px, 5vw, 22px)/1 var(--head); letter-spacing: .04em; cursor: pointer; box-shadow: 0 6px 0 rgba(0,0,0,.25); transition: transform .15s; }
+  .hub:active { transform: translate(-50%, -50%) scale(.94); }
+  .hub:disabled { cursor: default; }
+  .st-cover .hub { animation: nudge 1.8s ease-in-out infinite; }
+  @keyframes nudge { 50% { transform: translate(-50%, -50%) scale(1.07); } }
+  .left { margin-top: 30px; font-weight: 700; font-size: 16px; }
+  .left small { display: block; margin-top: 4px; font-weight: 500; font-size: 13px; color: var(--soft); }
+  .coverHint { margin-top: 30px; font-weight: 700; font-size: 15px; letter-spacing: .06em; }
+
+  /* ---- 赢到的券 ---- */
+  .pop { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: 20px; background: rgba(20,10,30,.5); backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); }
+  .pop[hidden] { display: none; }
+  .ticket { position: relative; width: min(100%, 380px); display: grid; grid-template-columns: 1fr auto; background: #fff; color: #2b1d33; border-radius: 16px; overflow: hidden; box-shadow: 0 30px 60px rgba(0,0,0,.35); text-align: left; }
+  .pop .ticket { animation: win .7s cubic-bezier(.2,1.5,.4,1) both; }
+  @keyframes win { from { opacity: 0; transform: scale(.5) rotate(-8deg); } }
+  .ticket .main { padding: 18px 18px 16px; border-right: 3px dashed rgba(0,0,0,.15); background: color-mix(in srgb, var(--tc, #ffd166) 18%, #fff); }
+  .ticket .k { font-size: 11px; letter-spacing: .2em; font-weight: 700; color: color-mix(in srgb, var(--tc, #ffd166) 70%, #000); }
+  .ticket .p { margin: 6px 0 8px; font: 700 clamp(22px, 6.4vw, 28px)/1.15 var(--head); overflow-wrap: anywhere; }
+  :root:not([data-lang="en"]) .ticket .p { font-weight: 900; }
+  .ticket .v { font-size: 12px; color: #75667d; }
+  .ticket .stub { width: 74px; display: grid; place-items: center; background: var(--tc, #ffd166); color: #2b1d33; font: 700 13px/1.2 var(--head); writing-mode: vertical-rl; letter-spacing: .14em; padding: 10px 0; }
+  .ticket::before, .ticket::after { content: ""; position: absolute; right: 64px; width: 20px; height: 20px; border-radius: 50%; background: var(--bg2); }
+  .ticket::before { top: -10px; } .ticket::after { bottom: -10px; }
+  .pop .ticket::before, .pop .ticket::after { background: #5a4a63; }
+  .won { font: 700 clamp(26px, 8vw, 34px)/1.1 var(--head); color: #fff; margin-bottom: 16px; text-shadow: 0 2px 10px rgba(0,0,0,.3); }
+  .btn { margin-top: 20px; font: 700 16px var(--head); color: #fff; background: var(--accent); border: 0; border-radius: 999px; padding: 14px 26px; cursor: pointer; box-shadow: 0 6px 0 rgba(0,0,0,.2); }
+  .btn:active { transform: translateY(3px); box-shadow: 0 3px 0 rgba(0,0,0,.2); }
+
+  /* ---- 结尾 ---- */
+  .endBox { width: min(100%, 420px); }
+  .endBox h2 { margin: 0 0 18px; font: 700 clamp(32px, 9vw, 46px)/1.1 var(--head); overflow-wrap: anywhere; }
+  :root:not([data-lang="en"]) .endBox h2 { font-weight: 900; }
+  .tickets { display: grid; gap: 14px; margin-bottom: 22px; }
+  .tickets .ticket { box-shadow: 0 10px 24px -10px rgba(0,0,0,.35); transform: rotate(var(--r)); }
+  .endBox p { margin: 0 0 12px; font-size: 16px; line-height: 1.8; overflow-wrap: anywhere; }
+  .sign { font: 700 20px var(--head); }
+  .again { margin-top: 16px; font: inherit; font-size: 13px; color: var(--soft); background: none; border: none; text-decoration: underline dotted; cursor: pointer; }
+  @media (prefers-reduced-motion: reduce) { .wheel { transition: none; } .lights i, .st-cover .hub, .pop .ticket { animation: none; } }
+</style>
+</head>
+<body class="st-cover">
+<section class="layer" id="cover" role="button" tabindex="0">
+  <div>
+    <div class="to" id="toLine"></div>
+    <h1 id="title"></h1>
+    <div class="wheelBox" id="coverWheel"></div>
+    <div class="coverHint" id="coverHint"></div>
+  </div>
+</section>
+<section class="layer" id="spinner">
+  <div>
+    <div class="wheelBox" id="box">
+      <div class="lights" id="lights" aria-hidden="true"></div>
+      <svg class="pointer" viewBox="0 0 40 48" aria-hidden="true"><path d="M20 46 L4 10 A18 18 0 1 1 36 10 Z" fill="var(--accent)" stroke="var(--ink)" stroke-width="3"/><circle cx="20" cy="16" r="5" fill="#fff"/></svg>
+      <svg class="wheel" id="wheel" viewBox="-100 -100 200 200" aria-hidden="true"></svg>
+      <button class="hub" id="spin" type="button"></button>
+    </div>
+    <div class="left" id="left"></div>
+  </div>
+</section>
+<section class="layer" id="end">
+  <div class="endBox">
+    <h2 id="endTitle"></h2>
+    <div class="tickets" id="tickets"></div>
+    <p id="endText"></p>
+    <div class="sign" id="sign"></div>
+    <button class="again" id="again" type="button"></button>
+  </div>
+</section>
+<div class="pop" id="pop" hidden role="dialog" aria-modal="true" aria-live="polite">
+  <div><div class="won" id="wonTitle"></div><div id="wonTicket"></div><button class="btn" id="more" type="button"></button></div>
+</div>
+
+<!-- JTS:DATA -->
+<script src="../../shared/runtime.js"></script>
+<script src="schema.js"></script>
+<script>
+(function () {
+  const F = JTS.load(), L = JTS.L, esc = JTS.esc, $ = (id) => document.getElementById(id);
+  const P = JTS.preview, reduce = JTS.reduce, body = document.body;
+  const stage = (n) => { body.className = body.className.replace(/\bst-\w+/g, '').trim() + ' st-' + n; window.scrollTo(0, 0); };
+  const css = (k) => getComputedStyle(document.documentElement).getPropertyValue(k).trim();
+  let prizes = (F.prizes || []).map((s) => String(s).trim()).filter(Boolean).slice(0, 10);
+  if (prizes.length < 2) prizes = prizes.concat([L('一个抱抱', 'A big hug'), L('一个亲亲', 'A kiss')]).slice(0, 2);
+  const n = prizes.length, seg = 360 / n;
+  const spins = Math.max(1, Math.min(+F.spins || 3, n));
+  const COLORS = ['--c1', '--c2', '--c3', '--c4', '--c5', '--c6'].map(css);
+  const colorOf = (i) => COLORS[(n % COLORS.length === 1 && i === n - 1) ? 1 : i % COLORS.length];   // 最后一格别跟第一格同色
+  document.querySelector('meta[name="theme-color"]').setAttribute('content', css('--bg') || '#fff4ec');
+
+  // ---- 画转盘：一格一格扇形，字沿着半径往外写 ----
+  const pt = (a, r) => [(Math.sin(a * Math.PI / 180) * r).toFixed(2), (-Math.cos(a * Math.PI / 180) * r).toFixed(2)];
+  function label(s) {
+    const cjk = /[　-鿿]/.test(s), max = cjk ? 7 : 14;
+    if (s.length <= max) return [s];
+    let cut = Math.ceil(s.length / 2);
+    if (!cjk) { const sp = s.lastIndexOf(' ', cut + 3); if (sp > 2) cut = sp; }
+    const a = s.slice(0, cut).trim(), b = s.slice(cut).trim();
+    return [a, b.length > max + 2 ? b.slice(0, max) + '…' : b];
+  }
+  function wheelSvg() {
+    let h = '';
+    prizes.forEach((p, i) => {
+      const a0 = i * seg, a1 = (i + 1) * seg, [x0, y0] = pt(a0, 98), [x1, y1] = pt(a1, 98);
+      h += '<path d="M0 0 L' + x0 + ' ' + y0 + ' A98 98 0 ' + (seg > 180 ? 1 : 0) + ' 1 ' + x1 + ' ' + y1 + ' Z" fill="' + colorOf(i) + '" stroke="rgba(0,0,0,.18)" stroke-width=".8"/>';
+      const lines = label(p), len = Math.max(...lines.map((x) => x.length * (/[　-鿿]/.test(x) ? 1.9 : 1)));
+      const fs = Math.max(5.5, Math.min(n > 7 ? 8 : 10, 120 / len)).toFixed(1);
+      // 左半边的字转 180 度，才不会倒着读
+      const c = a0 + seg / 2, flip = c > 180, x = flip ? -90 : 90;
+      h += '<g transform="rotate(' + (flip ? c + 90 : c - 90) + ')"><text x="' + x + '" text-anchor="' + (flip ? 'start' : 'end') + '" font-size="' + fs + '">' +
+        lines.map((ln, k) => '<tspan x="' + x + '" dy="' + (k === 0 ? (lines.length > 1 ? -fs * 0.25 : fs * 0.35) : fs * 1.1) + '">' + esc(ln) + '</tspan>').join('') + '</text></g>';
+    });
+    return h + '<circle r="98" fill="none" stroke="rgba(255,255,255,.5)" stroke-width="1.5"/>';
+  }
+  $('wheel').innerHTML = wheelSvg();
+  // 外圈 16 个灯泡，用百分比摆成一圈
+  $('lights').innerHTML = Array.from({ length: 16 }, (_, i) => { const a = i * 22.5 * Math.PI / 180;
+    return '<i style="left:' + (50 + Math.sin(a) * 48.5).toFixed(2) + '%;top:' + (50 - Math.cos(a) * 48.5).toFixed(2) + '%"></i>'; }).join('');
+  // 封面：同一个转盘，不能转，点哪里都开始
+  $('coverWheel').innerHTML = $('box').innerHTML.replace('id="wheel"', '').replace('id="lights"', '').replace('id="spin"', 'tabindex="-1"');
+
+  // ---- 文字 ----
+  document.title = F.title;
+  $('toLine').innerHTML = esc(L('给 ', 'For ')) + '<b>' + esc(F.to) + '</b>' + esc(L('，来自 ', ', from ')) + '<b>' + esc(F.from) + '</b>';
+  $('title').textContent = F.title;
+  $('coverHint').textContent = JTS.Lf('你有 {n} 次机会 · 点一下开始', 'You get {n} spins · tap to start', { n: spins });
+  $('spin').textContent = L('转！', 'SPIN');
+  $('coverWheel').querySelector('.hub').textContent = L('转！', 'SPIN');
+  $('endTitle').textContent = F.endTitle;
+  $('endText').innerHTML = JTS.rich(F.endText);
+  $('sign').textContent = '— ' + F.from;
+  $('again').textContent = L('重新再转', 'Spin again from the start');
+
+  const ticket = (i, k, r) => '<div class="ticket" style="--tc:' + colorOf(i) + (r != null ? ';--r:' + r + 'deg' : '') + '"><div class="main"><div class="k">' + esc(L('礼物券', 'COUPON')) + ' · ' + esc(F.from) +
+    '</div><div class="p">' + esc(prizes[i]) + '</div><div class="v">' + esc(F.valid) + '</div></div><div class="stub">No. ' + (k + 1) + ' / ' + spins + '</div></div>';
+
+  // ---- 转：每次停在还没赢过的一格 ----
+  let rot = 0, won = [], busy = false;
+  function paintLeft() {
+    const k = spins - won.length;
+    $('left').innerHTML = JTS.Lf('还可以转 {n} 次', '{n} spins left', { n: k }) + (won.length ? '<small>' + JTS.Lf('已经赢到 {k} 张券', '{k} coupons won so far', { k: won.length }) + '</small>' : '');
+    $('spin').disabled = k <= 0;
+  }
+  function spin() {
+    if (busy || won.length >= spins) return;
+    busy = true; $('spin').disabled = true;
+    const pool = prizes.map((_, i) => i).filter((i) => !won.includes(i));
+    const t = pool[Math.floor(Math.random() * pool.length)];
+    const centre = t * seg + seg / 2, jitter = (Math.random() - 0.5) * seg * 0.6;
+    const need = ((360 - centre - jitter - (rot % 360)) % 360 + 360) % 360;
+    rot += 360 * 5 + need;
+    $('wheel').style.setProperty('--rot', rot + 'deg');
+    setTimeout(() => land(t), reduce ? 50 : 4500);
+  }
+  function land(t) {
+    won.push(t);
+    busy = false;
+    $('wonTitle').textContent = L('🎉 你赢到了', '🎉 You won');
+    $('wonTicket').innerHTML = ticket(t, won.length - 1);
+    const k = spins - won.length;
+    $('more').textContent = k > 0 ? JTS.Lf('再转一次（还有 {n} 次）', 'Spin again ({n} left)', { n: k }) : L('看看我所有的券 →', 'See all my coupons →');
+    $('pop').hidden = false;
+    $('more').focus({ preventScroll: true });
+    if (!P) { const r = $('box').getBoundingClientRect(); JTS.fx.burst(r.left + r.width / 2, r.top + r.height / 2, { n: 70, colors: COLORS, shapes: ['rect', 'star'] }); }
+    paintLeft();
+  }
+  function more() {
+    $('pop').hidden = true;
+    if (won.length >= spins) end(); else $('spin').focus({ preventScroll: true });
+  }
+  function end() {
+    $('tickets').innerHTML = won.map((i, k) => ticket(i, k, [-1.5, 1, -0.5, 1.5][k % 4])).join('');
+    stage('end');
+    if (!P) JTS.fx.rain({ ms: 2600, rate: 4, colors: COLORS, shapes: ['rect', 'star'] });
+    JTS.answer();
+  }
+  $('spin').addEventListener('click', spin);
+  $('more').addEventListener('click', more);
+  $('again').addEventListener('click', () => { won = []; paintLeft(); stage('spin'); });
+
+  JTS.music.init(JTS.musicCfg);
+  function begin() { JTS.music.start(); stage('spin'); paintLeft(); }
+  $('cover').addEventListener('click', begin);
+  $('cover').addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); begin(); } });
+
+  if (P && P.step === 'spin') { stage('spin'); paintLeft(); }
+  else if (P && P.step === 'end') { won = prizes.slice(0, spins).map((_, i) => i); end(); }
+})();
+</script>
+</body>
+</html>

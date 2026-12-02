@@ -1,0 +1,16 @@
+# Cloudflare Pages / Netlify 都认这个文件：客人的私人页面不给搜索引擎收录
+/p/*
+  X-Robots-Tag: noindex, nofollow
+/editor.html
+  X-Robots-Tag: noindex
+# 店主后台：不给搜索引擎收录、不缓存、不能被别的网站嵌进去
+/admin
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: no-store
+  X-Frame-Options: DENY
+  Referrer-Policy: no-referrer
+/admin.html
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: no-store
+  X-Frame-Options: DENY
+  Referrer-Policy: no-referrer

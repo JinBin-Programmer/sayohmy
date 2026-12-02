@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A card from all of us</title>
+<meta name="theme-color" content="#fff5ef">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect x='6' y='5' width='28' height='30' rx='3' fill='%23ff6b8b'/%3E%3Cpath d='M12 14h16M12 20h12M12 26h14' stroke='%23fff' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Gloria+Hallelujah&family=Patrick+Hand&family=Fredoka:wght@500;700&family=Ma+Shan+Zheng&family=ZCOOL+KuaiLe&family=Noto+Sans+SC:wght@500;900&display=swap">
+<link rel="stylesheet" href="../../shared/runtime.css">
+<style>
+  /* 场合换封面颜色和小图案 */
+  :root, :root[data-occasion="birthday"] { --cover: #ff6b8b; --cover2: #ffd166; --cover-ink: #fff; }
+  :root[data-occasion="farewell"] { --cover: #3d7dd8; --cover2: #ffd166; --cover-ink: #fff; }
+  :root[data-occasion="thanks"] { --cover: #f2a93b; --cover2: #ff8fab; --cover-ink: #3b2412; }
+  :root[data-occasion="congrats"] { --cover: #7b5cff; --cover2: #5ef0c2; --cover-ink: #fff; }
+  :root[data-occasion="getwell"] { --cover: #2bb08f; --cover2: #ffe066; --cover-ink: #fff; }
+  :root {
+    --bg: #fff5ef; --bg2: #ffe4dc; --paper: #fffdf7; --ink: #2d2230; --soft: #7a6c78;
+    --head: "Fredoka", "Noto Sans SC", sans-serif; --body: "Fredoka", "Noto Sans SC", sans-serif;
+    --music-fg: #2d2230; --music-bg: rgba(255,255,255,.7); --music-line: rgba(45,34,48,.25);
+    --pen-ink: #2d2230; --pen-berry: #c2185b; --pen-blue: #1f5fbf; --pen-green: #1b8a5a; --pen-orange: #d9620f; --pen-purple: #6a3fc8;
+  }
+  :root:not([data-lang="en"]) { --head: "Noto Sans SC", "Fredoka", sans-serif; --body: "Noto Sans SC", "Fredoka", sans-serif; }
+  * { box-sizing: border-box; }
+  html, body { min-height: 100%; }
+  body { margin: 0; color: var(--ink); font-family: var(--body); -webkit-tap-highlight-color: transparent; overflow-x: hidden;
+    background: radial-gradient(120% 80% at 50% 0%, var(--bg), var(--bg2)); background-attachment: fixed; }
+  .layer { display: none; min-height: 100vh; padding: calc(60px + env(safe-area-inset-top, 0px)) 16px calc(40px + env(safe-area-inset-bottom, 0px)); }
+  .st-cover #cover, .st-sign #sign { display: grid; place-items: center; }
+  .st-inside #inside { display: block; }
+
+  /* ================= 封面：一张大卡片 ================= */
+  #cover { text-align: center; }
+  .front { position: relative; width: min(80vw, 340px); aspect-ratio: 3 / 4; margin: 0 auto; border-radius: 10px 18px 18px 10px; background: var(--cover); color: var(--cover-ink); overflow: hidden; cursor: pointer;
+    box-shadow: 0 30px 60px -22px rgba(0,0,0,.5), inset 10px 0 0 rgba(0,0,0,.08); transform-origin: 0 50%; transition: transform .9s cubic-bezier(.4,0,.2,1); display: grid; align-content: center; padding: 26px 22px; }
+  .front svg.deco { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .front .em { position: relative; font-size: 56px; line-height: 1; margin-bottom: 10px; }
+  .front h1 { position: relative; margin: 0; font: 700 clamp(36px, 11vw, 52px)/1.02 var(--head); overflow-wrap: anywhere; text-wrap: balance; }
+  :root:not([data-lang="en"]) .front h1 { font-weight: 900; }
+  .front .for { position: relative; margin-top: 14px; font: 700 26px/1.1 "Caveat", "Ma Shan Zheng", cursive; }
+  .front .count { position: absolute; right: 14px; bottom: 14px; background: #fff; color: var(--ink); border-radius: 999px; padding: 6px 12px; font-size: 13px; font-weight: 700; transform: rotate(-4deg); box-shadow: 0 4px 10px rgba(0,0,0,.18); }
+  .front .count[hidden] { display: none; }
+  .st-cover .front { animation: tilt 3.4s ease-in-out infinite; }
+  @keyframes tilt { 50% { transform: rotate(-1.5deg) translateY(-6px); } }
+  .opening .front { animation: none; transform: perspective(1200px) rotateY(-100deg); }
+  .from { margin-bottom: 14px; color: var(--soft); font-size: 14px; letter-spacing: .1em; }
+  .from b { color: var(--ink); }
+  .hint { margin-top: 26px; font-weight: 700; font-size: 15px; letter-spacing: .06em; animation: pulse 1.8s ease-in-out infinite; }
+  @keyframes pulse { 50% { opacity: .5; } }
+
+  /* ================= 卡里面：满满的签名 ================= */
+  .sheet { max-width: 980px; margin: 0 auto; background: var(--paper); border-radius: 18px; padding: 26px 18px 30px; box-shadow: 0 30px 60px -30px rgba(0,0,0,.4);
+    background-image: radial-gradient(rgba(0,0,0,.05) 1px, transparent 1px); background-size: 16px 16px; }
+  .top { text-align: center; max-width: 560px; margin: 0 auto 22px; }
+  .top .em { font-size: 34px; }
+  .top h2 { margin: 4px 0 10px; font: 700 clamp(30px, 8.6vw, 44px)/1.08 var(--head); color: var(--cover); overflow-wrap: anywhere; text-wrap: balance; }
+  :root:not([data-lang="en"]) .top h2 { font-weight: 900; }
+  .top p { margin: 0; font: 600 clamp(22px, 6vw, 26px)/1.35 "Caveat", "Ma Shan Zheng", cursive; overflow-wrap: anywhere; }
+  .top .by { margin-top: 8px; color: var(--soft); font-size: 14px; }
+  .notes { columns: 2 130px; column-gap: 12px; }
+  .note { break-inside: avoid; margin: 0 0 14px; padding: 12px 12px 10px; border-radius: 12px; background: var(--tint, #fff); transform: rotate(var(--r)); box-shadow: 0 6px 14px -8px rgba(0,0,0,.3); color: var(--pen); }
+  .note .ph { margin: -4px -4px 10px; background: #fff; padding: 6px 6px 14px; border-radius: 4px; box-shadow: 0 3px 8px rgba(0,0,0,.15); transform: rotate(calc(var(--r) * -1.5)); }
+  .note .ph img { width: 100%; display: block; aspect-ratio: 1; object-fit: cover; border-radius: 2px; }
+  .note p { margin: 0; font-family: var(--hand); font-size: var(--fs); line-height: 1.3; overflow-wrap: anywhere; white-space: pre-line; }
+  .note .who { margin-top: 8px; font-family: var(--hand); font-size: calc(var(--fs) * .85); text-align: right; opacity: .85; }
+  .note.new { animation: pop .6s cubic-bezier(.2,1.5,.4,1) both; }
+  @keyframes pop { from { opacity: 0; transform: scale(.6) rotate(var(--r)); } }
+  .foot { text-align: center; margin-top: 18px; color: var(--soft); font-size: 14px; }
+  .empty { text-align: center; color: var(--soft); padding: 20px 0; }
+  .again { display: block; margin: 14px auto 0; font: inherit; font-size: 13px; color: var(--soft); background: none; border: none; text-decoration: underline dotted; cursor: pointer; }
+
+  /* ================= 朋友签名的页面 ================= */
+  .signBox { width: min(100%, 440px); }
+  .mini { display: flex; gap: 14px; align-items: center; margin-bottom: 16px; }
+  .mini .card { flex: none; width: 74px; aspect-ratio: 3 / 4; border-radius: 6px 10px 10px 6px; background: var(--cover); color: var(--cover-ink); display: grid; place-items: center; font-size: 30px; box-shadow: 0 10px 20px -10px rgba(0,0,0,.5); transform: rotate(-4deg); }
+  .mini h2 { margin: 0; font: 700 clamp(24px, 7vw, 30px)/1.15 var(--head); overflow-wrap: anywhere; }
+  :root:not([data-lang="en"]) .mini h2 { font-weight: 900; }
+  .mini small { display: block; margin-top: 4px; color: var(--soft); font-size: 13px; }
+  .note-hint { background: #fff; border-radius: 14px; padding: 12px 14px; margin-bottom: 16px; font-size: 15px; line-height: 1.6; white-space: pre-line; box-shadow: 0 6px 16px -10px rgba(0,0,0,.3); }
+  .form { background: var(--paper); border-radius: 18px; padding: 16px; box-shadow: 0 20px 40px -24px rgba(0,0,0,.4); }
+  .form label { display: block; font-size: 13px; font-weight: 700; color: var(--soft); margin: 12px 0 6px; }
+  .form label:first-child { margin-top: 0; }
+  .form input[type="text"], .form textarea { width: 100%; font: inherit; font-size: 16px; color: var(--ink); background: #fff; border: 2px solid #ece4e8; border-radius: 12px; padding: 10px 12px; }
+  .form textarea { min-height: 120px; resize: vertical; font-family: var(--hand-pick, "Caveat"), "Ma Shan Zheng", cursive; font-size: 22px; line-height: 1.3; color: var(--pen-pick, var(--ink)); }
+  .form input:focus, .form textarea:focus { outline: none; border-color: var(--cover); }
+  .left { text-align: right; font-size: 12px; color: var(--soft); margin-top: 4px; }
+  .pens { display: flex; gap: 10px; flex-wrap: wrap; }
+  .pens button { width: 38px; height: 38px; border-radius: 50%; border: 3px solid #fff; background: var(--c); box-shadow: 0 0 0 2px #e6dde2; cursor: pointer; }
+  .pens button.on { box-shadow: 0 0 0 3px var(--ink); }
+  .photoRow { display: flex; gap: 10px; align-items: center; }
+  .photoRow img { width: 56px; height: 56px; object-fit: cover; border-radius: 8px; }
+  .photoRow img[hidden], .photoRow .rm[hidden] { display: none; }
+  .ghost { font: inherit; font-size: 14px; font-weight: 700; color: var(--ink); background: #fff; border: 2px solid #ece4e8; border-radius: 999px; padding: 9px 16px; cursor: pointer; }
+  .send { display: block; width: 100%; margin-top: 18px; font: 700 17px var(--head); color: #fff; background: var(--cover); border: 0; border-radius: 999px; padding: 15px; cursor: pointer; box-shadow: 0 6px 0 rgba(0,0,0,.18); }
+  .send:disabled { opacity: .55; cursor: default; }
+  .msgLine { min-height: 22px; margin-top: 10px; text-align: center; font-size: 14px; color: var(--soft); }
+  .msgLine.err { color: #c2185b; }
+  .done { text-align: center; background: var(--paper); border-radius: 18px; padding: 26px 18px; box-shadow: 0 20px 40px -24px rgba(0,0,0,.4); }
+  .done[hidden], .form[hidden] { display: none; }
+  .done .big { font-size: 46px; }
+  .done h3 { margin: 6px 0 8px; font: 700 26px/1.2 var(--head); }
+  .done p { margin: 0 0 16px; color: var(--soft); }
+  .done .row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+  @media (prefers-reduced-motion: reduce) { .st-cover .front, .hint, .note.new { animation: none; } .front { transition: none; } }
+</style>
+</head>
+<body class="st-cover">
+<section class="layer" id="cover">
+  <div>
+    <div class="from" id="fromLine"></div>
+    <div class="front" id="front" role="button" tabindex="0">
+      <svg class="deco" id="deco" aria-hidden="true"></svg>
+      <div class="em" id="frontEm"></div>
+      <h1 id="headline"></h1>
+      <div class="for" id="forLine"></div>
+      <div class="count" id="count" hidden></div>
+    </div>
+    <div class="hint" id="hint"></div>
+  </div>
+</section>
+<section class="layer" id="inside">
+  <div class="sheet">
+    <div class="top"><div class="em" id="topEm"></div><h2 id="topTitle"></h2><p id="message"></p><div class="by" id="by"></div></div>
+    <div class="notes" id="notes"></div>
+    <div class="foot" id="foot"></div>
+    <button class="again" id="again" type="button"></button>
+  </div>
+</section>
+<section class="layer" id="sign">
+  <div class="signBox">
+    <div class="mini"><div class="card" id="miniEm"></div><div><h2 id="signTitle"></h2><small id="signSub"></small></div></div>
+    <div class="note-hint" id="signHint"></div>
+    <div class="form" id="form">
+      <label for="sName" id="lName"></label>
+      <input type="text" id="sName" maxlength="30" autocomplete="name">
+      <label for="sMsg" id="lMsg"></label>
+      <textarea id="sMsg" maxlength="300"></textarea>
+      <div class="left" id="sLeft"></div>
+      <label id="lPen"></label>
+      <div class="pens" id="pens"></div>
+      <label id="lPhoto"></label>
+      <div class="photoRow"><button class="ghost" id="sPhotoBtn" type="button"></button><img id="sPhotoImg" alt="" hidden><button class="ghost rm" id="sPhotoRm" type="button" hidden>✕</button><input type="file" id="sPhoto" accept="image/*" hidden></div>
+      <button class="send" id="sSend" type="button"></button>
+      <div class="msgLine" id="sMsgLine" aria-live="polite"></div>
+    </div>
+    <div class="done" id="done" hidden>
+      <div class="big">💌</div><h3 id="doneTitle"></h3><p id="doneText"></p>
+      <div class="row"><button class="ghost" id="seeCard" type="button"></button><button class="ghost" id="signMore" type="button"></button></div>
+    </div>
+  </div>
+</section>
+
+<!-- JTS:DATA -->
+<script src="../../shared/runtime.js"></script>
+<script src="schema.js"></script>
+<script>
+(function () {
+  const F = JTS.load(), L = JTS.L, esc = JTS.esc, $ = (id) => document.getElementById(id);
+  const P = JTS.preview, body = document.body;
+  const stage = (n) => { body.className = body.className.replace(/\bst-\w+/g, '').trim() + ' st-' + n; window.scrollTo(0, 0); };
+  const css = (k) => getComputedStyle(document.documentElement).getPropertyValue(k).trim();
+  const occ = F.occasion || 'birthday';
+  const O = {
+    birthday: { em: '🎂', title: L('生日快乐！', 'Happy Birthday!') },
+    farewell: { em: '👋', title: L('我们会想你的！', "We'll miss you!") },
+    thanks: { em: '💐', title: L('谢谢你！', 'Thank you!') },
+    congrats: { em: '🎉', title: L('恭喜恭喜！', 'Congratulations!') },
+    getwell: { em: '🌷', title: L('早日康复', 'Get well soon') },
+  }[occ] || { em: '💌', title: L('给你的卡', 'A card for you') };
+  const headline = F.headline || O.title;
+  const signing = !!(JTS.signKey && JTS.hosted) || (P && P.step === 'sign');
+  document.title = headline;
+
+  // ---- 笔迹：每个人一种字体、一种颜色（没选颜色的按名字分一个，同一个人每次都一样） ----
+  const PENS = ['ink', 'berry', 'blue', 'green', 'orange', 'purple'];
+  const TINTS = ['#fff', '#fff8e1', '#fdeef3', '#eef5ff', '#effaf3', '#f5f0ff'];
+  // 字体名放在 style="" 里面，所以不能带双引号（这几个名字不加引号也可以）
+  const HANDS = JTS.locale === 'en' ? ['Caveat', 'Gloria Hallelujah', 'Patrick Hand'] : ['Ma Shan Zheng', 'ZCOOL KuaiLe', 'Caveat'];
+  const SIZE = { Caveat: 25, 'Gloria Hallelujah': 16, 'Patrick Hand': 20, 'Ma Shan Zheng': 22, 'ZCOOL KuaiLe': 18 };
+  const hash = (s) => Array.from(String(s || '')).reduce((h, c) => (h * 31 + c.codePointAt(0)) >>> 0, 7);
+  function noteHtml(x, i, isNew) {
+    const h = hash(x.name + i), hand = /[　-鿿]/.test(x.text) ? ['Ma Shan Zheng', 'ZCOOL KuaiLe'][h % 2] : HANDS[h % HANDS.length];
+    const pen = PENS.includes(x.pen) ? x.pen : PENS[h % PENS.length];
+    const st = '--r:' + ((h % 7) - 3) * 0.6 + 'deg;--pen:var(--pen-' + pen + ');--tint:' + TINTS[(h >> 3) % TINTS.length] + ';--hand:' + hand + ', Ma Shan Zheng, cursive;--fs:' + (SIZE[hand] || 22) + 'px';
+    return '<div class="note' + (isNew ? ' new' : '') + '" style="' + st + '">' + (x.photo ? '<div class="ph"><img alt="" src="' + esc(x.photo) + '"></div>' : '') +
+      '<p>' + esc(x.text) + '</p><div class="who">— ' + esc(x.name) + '</div></div>';
+  }
+
+  // ---- 封面上的小图案（跟着场合） ----
+  const rnd = (() => { let s = hash(F.to + occ); return () => ((s = (s * 1103515245 + 12345) >>> 0) / 4294967296); })();
+  const SHAPE = {
+    birthday: (x, y, c) => '<rect x="' + x + '" y="' + y + '" width="8" height="14" rx="2" fill="' + c + '" transform="rotate(' + (rnd() * 90 - 45).toFixed(0) + ' ' + x + ' ' + y + ')"/>',
+    farewell: (x, y, c) => '<path d="M' + x + ' ' + y + ' l10 -6 l-2 12 z" fill="' + c + '"/>',
+    thanks: (x, y, c) => '<circle cx="' + x + '" cy="' + y + '" r="6" fill="' + c + '"/><circle cx="' + x + '" cy="' + y + '" r="2.4" fill="#fff"/>',
+    congrats: (x, y, c) => '<path d="M' + x + ' ' + (y - 8) + ' l2.4 5.6 6 .4 -4.6 3.8 1.6 6 -5.4 -3.4 -5.4 3.4 1.6 -6 -4.6 -3.8 6 -.4z" fill="' + c + '"/>',
+    getwell: (x, y, c) => '<ellipse cx="' + x + '" cy="' + y + '" rx="5" ry="9" fill="' + c + '" transform="rotate(' + (rnd() * 60 - 30).toFixed(0) + ' ' + x + ' ' + y + ')"/>',
+  }[occ] || (() => '');
+  const cols = [css('--cover2'), '#ffffff', 'rgba(255,255,255,.55)'];
+  $('deco').setAttribute('viewBox', '0 0 300 400');
+  $('deco').innerHTML = Array.from({ length: 34 }, (_, i) => { const x = (rnd() * 300).toFixed(0), y = (rnd() * 400).toFixed(0); return (y > 110 && y < 300 && x > 30 && x < 270) ? '' : SHAPE(+x, +y, cols[i % 3]); }).join('');
+
+  // ---- 文字 ----
+  $('fromLine').innerHTML = esc(L('来自 ', 'From ')) + '<b>' + esc(F.from) + '</b>';
+  $('frontEm').textContent = O.em; $('topEm').textContent = O.em; $('miniEm').textContent = O.em;
+  $('headline').textContent = headline;
+  $('forLine').textContent = L('给 ', 'for ') + F.to;
+  $('hint').textContent = L('点一下，打开卡片', 'Tap to open the card');
+  $('front').setAttribute('aria-label', L('打开卡片', 'Open the card'));
+  $('topTitle').textContent = headline.replace(/[!！]$/, '') + (/[　-鿿]/.test(headline) ? '，' : ', ') + F.to + (/[!！]$/.test(headline) ? (/[　-鿿]/.test(headline) ? '！' : '!') : '');
+  $('message').innerHTML = JTS.rich(F.message);
+  $('by').textContent = '— ' + F.from;
+  $('again').textContent = L('合上卡片', 'Close the card');
+
+  // ---- 签名：自己填的 + 朋友签的（放上网、买了一起签才有） ----
+  const mineNotes = (F.notes || []).filter((x) => x && (x.name || x.text)).map((x) => ({ name: x.name || '', text: x.text || '', photo: x.photo || '' }));
+  let remote = [];
+  const all = () => mineNotes.concat(remote);
+  function paintCount() {
+    const n = all().length;
+    $('count').hidden = !n;
+    $('count').textContent = JTS.Lf('{n} 个人签了名', 'Signed by {n}', { n });
+    $('foot').textContent = n ? JTS.Lf('一共 {n} 个人签了这张卡 ♥', 'Signed with love by {n} ♥', { n }) : '';
+    $('signSub').textContent = n ? JTS.Lf('已经有 {n} 个人签了', 'Signed by {n} so far', { n }) : L('你是第一个签的人！', "You're the first to sign!");
+  }
+  function paintNotes(freshFrom) {
+    const list = all();
+    $('notes').innerHTML = list.length ? list.map((x, i) => noteHtml(x, i, freshFrom != null && i >= freshFrom)).join('') : '<div class="empty">' + esc(L('还没有人签名', 'No one has signed yet')) + '</div>';
+    paintCount();
+  }
+  paintNotes();
+  if (JTS.hosted && !P) JTS.signs().then((j) => {
+    remote = (j.signs || []).map((s) => ({ name: s.n, text: s.m, pen: s.c, photo: s.img }));
+    paintNotes(remote.length ? mineNotes.length : null);
+  }).catch(() => {});
+
+  // ---- 打开卡片 ----
+  JTS.music.init(JTS.musicCfg);
+  let opened = false;
+  function open() {
+    if (opened) return;
+    opened = true;
+    JTS.music.start();
+    body.classList.add('opening');
+    setTimeout(() => {
+      body.classList.remove('opening');
+      stage('inside');
+      if (!P) JTS.fx.rain({ ms: 2600, rate: 4, colors: [css('--cover'), css('--cover2'), '#ffffff'], shapes: ['rect', 'heart', 'star'] });
+      JTS.answer();
+    }, JTS.reduce || P ? 0 : 750);
+  }
+  $('front').addEventListener('click', open);
+  $('front').addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
+  $('again').addEventListener('click', () => { opened = false; stage(signing ? 'sign' : 'cover'); });
+
+  // ================= 朋友签名的页面（?sign=钥匙） =================
+  $('signTitle').textContent = JTS.Lf('给 {to} 签名', "Sign {to}'s card", { to: F.to });
+  $('signHint').textContent = F.signHint;
+  $('lName').textContent = L('你的名字', 'Your name');
+  $('lMsg').textContent = JTS.Lf('想对 {to} 说的话', 'Your message for {to}', { to: F.to });
+  $('sMsg').placeholder = L('写点什么吧…', 'Write something nice…');
+  $('lPen').textContent = L('笔的颜色', 'Pen colour');
+  $('lPhoto').textContent = L('放一张照片（可不放）', 'Add a photo (optional)');
+  $('sPhotoBtn').textContent = L('📷 选照片', '📷 Choose photo');
+  $('sSend').textContent = L('签上去 ✍️', 'Add my message ✍️');
+  $('seeCard').textContent = L('看看整张卡', 'See the whole card');
+  $('signMore').textContent = L('再写一句', 'Write another');
+  let pen = 'ink', photo = '';
+  $('pens').innerHTML = PENS.map((p) => '<button type="button" data-pen="' + p + '" style="--c:var(--pen-' + p + ')" aria-label="' + p + '"></button>').join('');
+  function setPen(p) {
+    pen = p;
+    $('pens').querySelectorAll('button').forEach((b) => b.classList.toggle('on', b.dataset.pen === p));
+    $('sMsg').style.setProperty('--pen-pick', 'var(--pen-' + p + ')');
+  }
+  setPen('ink');
+  $('pens').addEventListener('click', (e) => { const b = e.target.closest('[data-pen]'); if (b) setPen(b.dataset.pen); });
+  const left = () => { $('sLeft').textContent = (300 - Array.from($('sMsg').value).length) + ''; };
+  $('sMsg').addEventListener('input', left); left();
+  try { $('sName').value = localStorage.getItem('jts-signer') || ''; } catch (e) {}
+  // 照片：缩成 480px 的 jpeg（几十 KB）才送上去
+  $('sPhotoBtn').addEventListener('click', () => $('sPhoto').click());
+  $('sPhoto').addEventListener('change', () => {
+    const f = $('sPhoto').files[0];
+    if (!f) return;
+    const url = URL.createObjectURL(f), img = new Image();
+    img.onload = () => {
+      const s = Math.min(img.naturalWidth, img.naturalHeight), S = Math.min(480, s), c = document.createElement('canvas');
+      c.width = c.height = S;
+      c.getContext('2d').drawImage(img, (img.naturalWidth - s) / 2, (img.naturalHeight - s) / 2, s, s, 0, 0, S, S);
+      let q = 0.75; photo = c.toDataURL('image/jpeg', q);
+      while (photo.length > 150 * 1024 && q > 0.35) { q -= 0.1; photo = c.toDataURL('image/jpeg', q); }
+      $('sPhotoImg').src = photo; $('sPhotoImg').hidden = false; $('sPhotoRm').hidden = false;
+      URL.revokeObjectURL(url);
+    };
+    img.onerror = () => { $('sMsgLine').textContent = L('这张照片打不开，换一张试试', "Couldn't open that photo, try another"); };
+    img.src = url;
+  });
+  $('sPhotoRm').addEventListener('click', () => { photo = ''; $('sPhoto').value = ''; $('sPhotoImg').hidden = true; $('sPhotoRm').hidden = true; });
+
+  const ERR = {
+    denied: L('这条签名链接不能用了，请跟发链接的人拿新的', 'This signing link no longer works. Ask the organiser for a new one'),
+    no_group: L('这张卡还没开放签名', "This card isn't open for signing"),
+    full: L('卡片签满了！', 'The card is full!'),
+    offline: L('这是朋友会看到的签名页。网页放上网以后，朋友用签名链接就可以签', 'This is what your friends will see. Once the page is online, they sign with the signing link'),
+  };
+  $('sSend').addEventListener('click', async () => {
+    const name = $('sName').value.trim(), msg = $('sMsg').value.trim();
+    $('sMsgLine').classList.remove('err');
+    if (!name) { $('sName').focus(); $('sMsgLine').textContent = L('先写上你的名字', 'Add your name first'); return; }
+    if (!msg) { $('sMsg').focus(); $('sMsgLine').textContent = L('写一句话再签', 'Write a message first'); return; }
+    $('sSend').disabled = true; $('sMsgLine').textContent = L('签名中…', 'Signing…');
+    try {
+      await JTS.sign({ n: name, m: msg, c: pen, img: photo });
+      try { localStorage.setItem('jts-signer', name); } catch (e) {}
+      remote.push({ name, text: msg, pen, photo });
+      paintNotes(all().length - 1);
+      $('doneTitle').textContent = JTS.Lf('谢谢你，{name}！', 'Thank you, {name}!', { name });
+      $('doneText').textContent = JTS.Lf('你的话已经在 {to} 的卡上了 ✍️', "Your message is on {to}'s card ✍️", { to: F.to });
+      $('form').hidden = true; $('done').hidden = false; $('sMsgLine').textContent = '';
+      $('sMsg').value = ''; left(); $('sPhotoRm').click();
+      if (!P) JTS.fx.burst(innerWidth / 2, innerHeight * 0.35, { n: 60, colors: [css('--cover'), css('--cover2'), '#ffffff'], shapes: ['heart', 'star'] });
+    } catch (e) {
+      $('sMsgLine').textContent = ERR[e.code] || (e.message === 'offline' ? ERR.offline : L('暂时签不上去，等一下再试', "Couldn't sign right now, please try again"));
+      $('sMsgLine').classList.toggle('err', e.message !== 'offline');
+    } finally { $('sSend').disabled = false; }
+  });
+  $('seeCard').addEventListener('click', () => { opened = true; stage('inside'); });
+  $('signMore').addEventListener('click', () => { $('done').hidden = true; $('form').hidden = false; $('sMsg').focus(); });
+
+  if (signing) stage('sign');
+  else if (P && P.step === 'inside') { opened = true; stage('inside'); }
+})();
+</script>
+</body>
+</html>

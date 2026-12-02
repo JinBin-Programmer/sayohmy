@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sorry</title>
+<meta name="theme-color" content="#b8c6d9">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath fill='%239fb0c6' d='M10 28a7 7 0 0 1 1-14 9 9 0 0 1 17-1 7 7 0 0 1 2 15z'/%3E%3Cpath d='M14 32v4M20 32v4M26 32v4' stroke='%237aa6d8' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700&family=Noto+Sans+SC:wght@400;500;700&family=Quicksand:wght@500;600&family=ZCOOL+QingKe+HuangYou&display=swap">
+<link rel="stylesheet" href="../../shared/runtime.css">
+<style>
+  :root {
+    --ink: #3f4a5c; --ink-soft: #7d889b; --paper: #fdfcf9; --blue: #7aa6d8; --pink: #ff9eb5; --sun: #ffcf5c;
+    --display: "ZCOOL QingKe HuangYou", "Baloo 2", "PingFang SC", sans-serif;
+    --body: "Noto Sans SC", "Quicksand", "PingFang SC", sans-serif;
+    --rain: 1;   /* 1 = 大雨，0 = 雨停 */
+    --music-fg: #3f4a5c; --music-bg: rgba(255,255,255,.6); --music-line: rgba(63, 74, 92, .2);
+  }
+  :root[data-lang="en"] { --display: "Baloo 2", "ZCOOL QingKe HuangYou", sans-serif; --body: "Quicksand", "Noto Sans SC", sans-serif; }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body { margin: 0; color: var(--ink); font-family: var(--body); overflow: hidden; -webkit-tap-highlight-color: transparent;
+    background: linear-gradient(180deg, #9aaabf 0%, #c4cfdd 50%, #e3e8ef 100%); }
+  .st-forgiven { overflow-y: auto; }
+  .sunny { position: fixed; inset: 0; opacity: 0; transition: opacity 3s ease; background: var(--sunny, linear-gradient(180deg, #8fd0f5 0%, #c9ecff 45%, #fff2df 85%, #ffe0ea 100%)); }
+  .st-forgiven .sunny { opacity: 1; }
+  .sky { position: fixed; inset: 0; pointer-events: none; }
+
+  /* ================= 小乌云 ================= */
+  .cloudWrap { position: fixed; z-index: 3; left: 50%; top: calc(7vh + env(safe-area-inset-top, 0px)); width: min(56vw, 230px); transform: translateX(-50%); cursor: pointer;
+    transition: top 1.2s cubic-bezier(.4,0,.2,1), width 1.2s cubic-bezier(.4,0,.2,1); }
+  .st-cover .cloudWrap { top: 26vh; width: min(66vw, 270px); }
+  .cloudWrap svg { width: 100%; display: block; overflow: visible; animation: bob 3.2s ease-in-out infinite; }
+  @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+  .cloudWrap.sob svg { animation: sob .25s linear 6; }
+  @keyframes sob { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-4px) rotate(-2deg); } 75% { transform: translateX(4px) rotate(2deg); } }
+  .puff { fill: var(--puff, #a9b8cc); transition: fill 2s ease; }
+  .st-forgiven .puff { fill: var(--puff-happy, #fff); }
+  .face .sad, .face .tears { transition: opacity .5s; }
+  .face .happy { opacity: 0; transition: opacity .5s .8s; }
+  .st-forgiven .face .sad, .st-forgiven .face .tears { opacity: 0; }
+  .st-forgiven .face .happy { opacity: 1; }
+  .tears path { animation: tear 1.2s ease-in infinite; transform-box: fill-box; }
+  .tears path:nth-child(2) { animation-delay: .6s; }
+  @keyframes tear { 0% { transform: translateY(0); opacity: 1; } 100% { transform: translateY(14px); opacity: 0; } }
+  .drops { position: absolute; left: 12%; right: 12%; top: 78%; height: 44vh; pointer-events: none; overflow: hidden; transition: opacity 1.2s; opacity: calc(.25 + var(--rain) * .75); }
+  .st-forgiven .drops { opacity: 0; }
+  .drops i { position: absolute; top: -20px; width: 3px; height: 16px; border-radius: 3px; background: linear-gradient(transparent, #6f95c4); animation: fall linear infinite; }
+  @keyframes fall { to { transform: translateY(46vh); } }
+  .sun { position: absolute; z-index: -1; left: 50%; top: 10%; width: 92px; height: 92px; border-radius: 50%; background: radial-gradient(circle, #fff7d6 0 30%, var(--sun) 70%);
+    box-shadow: 0 0 40px 14px rgba(255, 207, 92, .55); transform: translate(-50%, 0) scale(.4); opacity: 0; transition: transform 2s cubic-bezier(.2,1.2,.4,1) .6s, opacity 1s .6s; }
+  .st-forgiven .sun { transform: translate(40%, -40%) scale(1); opacity: 1; }
+  .sun::before { content: ""; position: absolute; inset: -26px; border-radius: 50%;
+    background: repeating-conic-gradient(rgba(255, 207, 92, .55) 0 8deg, transparent 8deg 30deg); -webkit-mask: radial-gradient(circle, transparent 54%, #000 56%); mask: radial-gradient(circle, transparent 54%, #000 56%); animation: spin 14s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .rainbow { opacity: 0; transition: opacity .3s; position: fixed; z-index: 1; left: 50%; top: calc(4vh + env(safe-area-inset-top, 0px)); width: min(110vw, 560px); transform: translateX(-50%); pointer-events: none; }
+  .rainbow path { fill: none; stroke-width: 10; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
+  .st-forgiven .rainbow { opacity: 1; }
+  .st-forgiven .rainbow path { animation: draw 2.2s ease forwards; }
+  .rainbow path:nth-child(2) { animation-delay: .15s !important; } .rainbow path:nth-child(3) { animation-delay: .3s !important; } .rainbow path:nth-child(4) { animation-delay: .45s !important; } .rainbow path:nth-child(5) { animation-delay: .6s !important; }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  .say { position: absolute; left: 50%; bottom: calc(100% + 4px); transform: translateX(-50%); width: max-content; max-width: 70vw; padding: 9px 14px; border-radius: 16px; background: #fff;
+    font-size: 15px; box-shadow: 0 8px 20px rgba(63, 74, 92, .15); transition: opacity .5s; }
+  .say::after { content: ""; position: absolute; left: 50%; top: 100%; border: 8px solid transparent; border-top-color: #fff; transform: translateX(-50%); }
+  body:not(.st-cover) .say { opacity: 0; pointer-events: none; }
+  .tapHint { position: fixed; z-index: 3; left: 0; right: 0; bottom: calc(14vh + env(safe-area-inset-bottom, 0px)); text-align: center; font-size: 14px; color: var(--ink-soft); letter-spacing: .2em; animation: blink 2.2s ease-in-out infinite; }
+  body:not(.st-cover) .tapHint { display: none; }
+  @keyframes blink { 0%, 100% { opacity: .4; } 50% { opacity: 1; } }
+
+  /* ================= 卡片 ================= */
+  .panel { position: relative; z-index: 4; min-height: 100%; display: grid; align-content: end; justify-items: center; padding: 0 16px calc(24px + env(safe-area-inset-bottom, 0px));
+    pointer-events: none; }   /* 整个画面那么大，盖在小乌云上面：空的地方让手指穿过去点到云；里面的卡片自己接 */
+  .panel > * { pointer-events: auto; }
+  .card { grid-area: 1 / 1; align-self: end; width: min(100%, 440px); background: var(--paper); border-radius: 22px; padding: 22px 22px 20px; box-shadow: 0 18px 40px rgba(63, 74, 92, .2);
+    opacity: 0; visibility: hidden; transform: translateY(24px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,1.2,.4,1), visibility 0s .7s; }
+  .st-sorry #sorry, .st-promises #promises, .st-ask #ask, .st-forgiven #forgiven { opacity: 1; visibility: visible; transform: none; transition: opacity .7s ease .2s, transform .7s cubic-bezier(.2,1.2,.4,1) .2s, visibility 0s; }
+  .st-forgiven .panel { padding-top: 42vh; }
+  .card h2 { margin: 0 0 12px; font-family: var(--display); font-weight: 400; font-size: 26px; line-height: 1.3; overflow-wrap: anywhere; }
+  :root[data-lang="en"] .card h2 { font-weight: 700; font-size: 30px; }
+  .card p { margin: 0; font-size: 15.5px; line-height: 1.95; overflow-wrap: anywhere; }
+  :root[data-lang="en"] .card p { font-size: 17px; line-height: 1.6; }
+  .next { display: block; margin: 18px 0 0 auto; font: inherit; font-weight: 700; color: #fff; background: var(--blue); border: none; border-radius: 999px; padding: 10px 20px; cursor: pointer; }
+  .plist { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  .plist button { width: 100%; display: flex; gap: 12px; align-items: center; text-align: left; font: inherit; font-size: 15.5px; color: var(--ink); background: #f3f6fa; border: 1.5px dashed #c9d4e3; border-radius: 14px; padding: 12px 14px; cursor: pointer; transition: background .3s, border-color .3s; }
+  .plist button::before { content: ""; flex: none; width: 22px; height: 22px; border-radius: 50%; border: 2px solid #b5c3d6; background: #fff; display: grid; place-items: center; font-size: 13px; color: #fff; transition: all .3s cubic-bezier(.2,1.6,.4,1); }
+  .plist button.done { background: #fff4f7; border-color: var(--pink); border-style: solid; }
+  .plist button.done::before { content: "✓"; background: var(--pink); border-color: var(--pink); transform: scale(1.15); }
+  .hintline { margin: 0 0 12px; font-size: 13px; color: var(--ink-soft); }
+  .ask { text-align: center; }
+  .ask h2 { font-size: clamp(28px, 8vw, 36px); }
+  .coax { min-height: 1.8em; margin: 4px 0 16px !important; color: var(--ink-soft); }
+  .coax.swap { animation: pop .5s ease; }
+  @keyframes pop { from { opacity: 0; transform: translateY(6px); } }
+  .row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .btn { font-family: var(--display); font-size: 20px; padding: 11px 26px; border-radius: 999px; cursor: pointer; border: 2px solid transparent; transition: transform .25s cubic-bezier(.2,1.6,.4,1); }
+  :root[data-lang="en"] .btn { font-weight: 700; }
+  .btn:active { transform: scale(.94); }
+  .btn.yes { color: #fff; background: linear-gradient(180deg, #ffb3c4, var(--pink)); box-shadow: 0 8px 20px rgba(255, 158, 181, .5); }
+  .btn.no { color: var(--ink-soft); background: #fff; border-color: #d5dde8; }
+  .btn.no.yes { color: #fff; border-color: transparent; }
+  .forgiven { text-align: center; }
+  .coupon { position: relative; margin: 20px auto 6px; max-width: 340px; padding: 16px 20px; border-radius: 14px; background: #fff7e6; border: 2px dashed #f2b84b; text-align: left; }
+  .coupon::before, .coupon::after { content: ""; position: absolute; top: 50%; width: 20px; height: 20px; border-radius: 50%; background: var(--paper); transform: translateY(-50%); }
+  .coupon::before { left: -11px; } .coupon::after { right: -11px; }
+  .coupon small { display: block; font-size: 11px; letter-spacing: .3em; color: #c48a1c; }
+  .coupon b { display: block; margin: 6px 0 4px; font-family: var(--display); font-weight: 400; font-size: 20px; overflow-wrap: anywhere; }
+  :root[data-lang="en"] .coupon b { font-weight: 700; }
+  .coupon span { font-size: 12px; color: var(--ink-soft); }
+  .coupon .ok { position: absolute; right: 14px; top: 10px; padding: 3px 9px; border: 2px solid #e2678a; border-radius: 6px; color: #e2678a; font-size: 13px; font-weight: 700; transform: rotate(12deg) scale(0); }
+  .st-forgiven .coupon .ok { animation: stampIn .5s cubic-bezier(.2,1.8,.4,1) 1.6s forwards; }
+  @keyframes stampIn { from { transform: rotate(30deg) scale(2.5); opacity: 0; } to { transform: rotate(12deg) scale(1); opacity: 1; } }
+  .sign { margin-top: 12px; font-family: var(--display); font-size: 18px; color: var(--ink-soft); }
+  .again { margin-top: 8px; font: inherit; font-size: 12px; color: var(--ink-soft); background: none; border: none; text-decoration: underline dotted; cursor: pointer; }
+  @media (prefers-reduced-motion: reduce) { .cloudWrap svg, .tears path, .drops i, .sun::before, .tapHint { animation: none !important; } .rainbow path { stroke-dashoffset: 0; } }
+</style>
+</head>
+<body class="st-cover">
+<div class="sunny" aria-hidden="true"></div>
+<svg class="rainbow" viewBox="0 0 400 210" aria-hidden="true">
+  <path pathLength="1" d="M20 205 A180 180 0 0 1 380 205" stroke="#ff9eb5"/>
+  <path pathLength="1" d="M34 205 A166 166 0 0 1 366 205" stroke="#ffcf5c"/>
+  <path pathLength="1" d="M48 205 A152 152 0 0 1 352 205" stroke="#b6e3a8"/>
+  <path pathLength="1" d="M62 205 A138 138 0 0 1 338 205" stroke="#8ec9f0"/>
+  <path pathLength="1" d="M76 205 A124 124 0 0 1 324 205" stroke="#c7b3f0"/>
+</svg>
+
+<div class="cloudWrap" id="cloud" role="button" tabindex="0">
+  <div class="say" id="say"></div>
+  <div class="sun"></div>
+  <svg viewBox="0 0 200 130" aria-hidden="true">
+    <g class="puff">
+      <circle cx="60" cy="72" r="38"/><circle cx="100" cy="52" r="46"/><circle cx="145" cy="74" r="36"/><rect x="30" y="70" width="146" height="44" rx="22"/>
+    </g>
+    <g class="face">
+      <g class="sad" stroke="#3f4a5c" stroke-width="3.2" fill="none" stroke-linecap="round">
+        <path d="M74 76 q8 5 14 -2"/><path d="M112 74 q6 7 14 2"/><path d="M92 98 q8 -7 16 0"/>
+      </g>
+      <g class="tears" fill="#7aa6d8"><path d="M78 84 q-4 7 0 11 q4 -4 0 -11z"/><path d="M122 84 q-4 7 0 11 q4 -4 0 -11z"/></g>
+      <g class="happy">
+        <path d="M74 78 q7 -8 14 0 M112 78 q7 -8 14 0" stroke="#3f4a5c" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+        <path d="M90 92 q10 12 20 0" stroke="#3f4a5c" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+        <ellipse cx="66" cy="90" rx="8" ry="4.5" fill="#ff9eb5" opacity=".7"/><ellipse cx="134" cy="90" rx="8" ry="4.5" fill="#ff9eb5" opacity=".7"/>
+      </g>
+    </g>
+  </svg>
+  <div class="drops" id="drops"></div>
+</div>
+<div class="tapHint" id="tapHint"></div>
+
+<main class="panel">
+  <section class="card" id="sorry">
+    <h2 id="sorryTitle"></h2>
+    <p id="sorryText"></p>
+    <button class="next" id="toPromises" type="button"></button>
+  </section>
+  <section class="card" id="promises">
+    <h2 id="promiseTitle"></h2>
+    <p class="hintline" id="promiseHint"></p>
+    <ul class="plist" id="plist"></ul>
+  </section>
+  <section class="card ask" id="ask">
+    <h2 id="question"></h2>
+    <p class="coax" id="coax"></p>
+    <div class="row"><button class="btn yes" id="yesBtn" type="button"></button><button class="btn no" id="noBtn" type="button"></button></div>
+  </section>
+  <section class="card forgiven" id="forgiven">
+    <h2 id="thanksTitle"></h2>
+    <p id="thanksText"></p>
+    <div class="coupon"><small id="couponKicker"></small><b id="couponText"></b><span id="couponMeta"></span><div class="ok" id="couponOk"></div></div>
+    <div class="sign" id="sign"></div>
+    <button class="again" id="again" type="button"></button>
+  </section>
+</main>
+
+<!-- JTS:DATA -->
+<script src="../../shared/runtime.js"></script>
+<script src="schema.js"></script>
+<script>
+(function () {
+  const F = JTS.load(), L = JTS.L, esc = JTS.esc, $ = (id) => document.getElementById(id);
+  const P = JTS.preview, body = document.body, root = document.documentElement;
+  const stage = (n) => { body.className = body.className.replace(/\bst-\w+/g, '').trim() + ' st-' + n; };
+  const KEY = 'jts-apology:' + F.boy + ':' + F.girl;
+
+  document.title = L('对不起，', 'Sorry, ') + F.to;
+  $('say').textContent = F.opener;
+  $('tapHint').textContent = L('轻触小乌云', 'Tap the little cloud');
+  $('sorryTitle').textContent = L('对不起', "I'm sorry");
+  $('sorryText').innerHTML = JTS.rich(F.sorryText);
+  $('toPromises').textContent = L('还有… ›', "There's more ›");
+  $('promiseTitle').textContent = L('我保证', 'I promise');
+  $('promiseHint').textContent = L('点一下，就算你收下了', 'Tap each one to accept it');
+  const promises = (F.promises || []).filter(Boolean);
+  $('plist').innerHTML = promises.map((p) => '<li><button type="button">' + esc(p) + '</button></li>').join('');
+  $('question').textContent = F.question;
+  $('yesBtn').textContent = F.yesLabel;
+  $('noBtn').textContent = F.noLabel;
+  $('thanksTitle').textContent = F.thanksTitle;
+  $('thanksText').innerHTML = JTS.rich(F.thanksText);
+  $('couponKicker').textContent = L('和 好 券', 'MAKE-UP COUPON');
+  $('couponText').textContent = F.coupon;
+  $('couponOk').textContent = L('已生效', 'VALID');
+  $('sign').textContent = '—— ' + F.from;
+  $('again').textContent = L('再看一次', 'Watch again');
+
+  // 雨滴：先全部造好，用 --rain 控制看得见几颗
+  const DROPS = 28;
+  $('drops').innerHTML = Array.from({ length: DROPS }, (_, i) => '<i style="left:' + ((i * 37) % 100) + '%;animation-duration:' + (0.7 + Math.random() * 0.5).toFixed(2) + 's;animation-delay:-' + (Math.random()).toFixed(2) + 's"></i>').join('');
+  const drops = $('drops').querySelectorAll('i');
+  let rain = 0.7;
+  function setRain(v) {
+    rain = Math.max(0, Math.min(1, v));
+    root.style.setProperty('--rain', rain.toFixed(2));
+    const n = Math.round(4 + rain * (DROPS - 4));
+    drops.forEach((d, i) => { d.style.display = i < n ? '' : 'none'; });
+  }
+  setRain(rain);
+  function sob() { const c = $('cloud'); c.classList.remove('sob'); void c.offsetWidth; c.classList.add('sob'); }
+
+  JTS.music.init(JTS.musicCfg);
+  $('cloud').addEventListener('click', () => {
+    if (!body.classList.contains('st-cover')) { sob(); return; }
+    JTS.music.start();
+    if (JTS.store.get(KEY) && location.hash !== '#again') { forgive(true); return; }
+    stage('sorry');
+  });
+  $('toPromises').addEventListener('click', () => { stage('promises'); if (!promises.length) setTimeout(() => stage('ask'), 600); });
+  $('plist').addEventListener('click', (e) => {
+    const b = e.target.closest('button');
+    if (!b || b.classList.contains('done')) return;
+    b.classList.add('done');
+    setRain(rain - 0.6 / Math.max(1, promises.length));
+    const r = b.getBoundingClientRect();
+    JTS.fx.burst(r.left + 24, r.top + r.height / 2, { n: 12, speed: 3, colors: ['#ff9eb5', '#ffcf5c'], shapes: ['heart'], size: 10 });
+    if (!$('plist').querySelector('button:not(.done)')) setTimeout(() => stage('ask'), 900);
+  });
+
+  const coax = (F.coax || []).filter(Boolean);
+  let presses = 0;
+  $('noBtn').addEventListener('click', () => {
+    const no = $('noBtn');
+    if (no.classList.contains('yes')) { forgive(false); return; }
+    presses += 1;
+    setRain(rain + 0.25);
+    sob();
+    const c = $('coax');
+    c.textContent = coax[presses - 1] || '';
+    c.classList.remove('swap'); void c.offsetWidth; c.classList.add('swap');
+    if (presses >= coax.length) { no.textContent = F.yesLabel; no.classList.add('yes'); }
+  });
+  $('yesBtn').addEventListener('click', () => forgive(false));
+
+  function forgive(restored) {
+    const saved = JTS.store.get(KEY), date = (saved && saved.date) || JTS.today();
+    if (!saved) JTS.store.set(KEY, { date });
+    $('couponMeta').textContent = L('签发：', 'Issued by ') + F.from + ' · ' + date;
+    setRain(0);
+    stage('forgiven');
+    if (!restored) JTS.answer();
+    document.querySelector('meta[name="theme-color"]').setAttribute('content', '#8fd0f5');
+    if (!P) setTimeout(() => JTS.fx.rain({ colors: ['#ff9eb5', '#ffcf5c', '#b6e3a8', '#8ec9f0', '#c7b3f0'], shapes: ['heart', 'dot'], ms: restored ? 1200 : 2600 }), 900);
+  }
+  $('again').addEventListener('click', () => { location.hash = 'again'; location.reload(); });
+  if (location.hash === '#again') history.replaceState(null, '', location.pathname + location.search);
+
+  if (P && P.step && P.step !== 'cover') {
+    if (P.step === 'ask') setRain(0.3);
+    if (P.step === 'forgiven') forgive(true); else stage(P.step);
+  }
+})();
+</script>
+</body>
+</html>

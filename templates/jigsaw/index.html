@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A puzzle for you</title>
+<meta name="theme-color" content="#fff1eb">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect x='4' y='4' width='15' height='15' rx='3' fill='%23ff9a8b'/%3E%3Crect x='21' y='4' width='15' height='15' rx='3' fill='%23a18cd1'/%3E%3Crect x='4' y='21' width='15' height='15' rx='3' fill='%23ffd3a5'/%3E%3Crect x='21' y='21' width='15' height='15' rx='3' fill='%23fbc2eb'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Noto+Sans+SC:wght@500;900&family=Caveat:wght@700&display=swap">
+<link rel="stylesheet" href="../../shared/runtime.css">
+<style>
+  :root {
+    --bg: #fff3ee; --bg2: #ffd9cc; --ink: #3a2230; --soft: #84646f; --accent: #ff6f61; --card: rgba(255,255,255,.75);
+    --head: "Fredoka", "Noto Sans SC", sans-serif; --body: "Fredoka", "Noto Sans SC", sans-serif;
+    --music-fg: #3a2230; --music-bg: rgba(255,255,255,.7); --music-line: rgba(58,34,48,.25);
+  }
+  :root:not([data-lang="en"]) { --head: "Noto Sans SC", "Fredoka", sans-serif; --body: "Noto Sans SC", "Fredoka", sans-serif; }
+  * { box-sizing: border-box; }
+  html, body { min-height: 100%; }
+  body { margin: 0; color: var(--ink); font-family: var(--body); -webkit-tap-highlight-color: transparent; overflow-x: hidden;
+    background: radial-gradient(120% 80% at 50% 0%, var(--bg), var(--bg2)); background-attachment: fixed; }
+  .layer { display: none; min-height: 100vh; padding: calc(60px + env(safe-area-inset-top, 0px)) 18px calc(40px + env(safe-area-inset-bottom, 0px)); text-align: center; }
+  .st-cover #cover, .st-puzzle #puzzle, .st-end #puzzle { display: grid; place-items: center; }
+  .to { color: var(--soft); font-size: 14px; letter-spacing: .12em; margin-bottom: 10px; }
+  .to b { color: var(--ink); }
+  h1 { margin: 0 0 22px; font: 700 clamp(32px, 9.5vw, 50px)/1.08 var(--head); overflow-wrap: anywhere; text-wrap: balance; }
+  :root:not([data-lang="en"]) h1 { font-weight: 900; }
+
+  /* ---- 封面：几块散开的拼图 ---- */
+  #cover { cursor: pointer; }
+  .scatter { position: relative; width: min(78vw, 320px); aspect-ratio: 1; margin: 0 auto; }
+  .scatter i { position: absolute; background-image: var(--img); width: 33.4%; aspect-ratio: 1; border-radius: 10px; background-size: 300% 300%; box-shadow: 0 10px 20px -8px rgba(0,0,0,.4), inset 0 0 0 3px rgba(255,255,255,.7);
+    transform: translate(var(--x), var(--y)) rotate(var(--r)); animation: drift 3.4s ease-in-out infinite alternate; animation-delay: var(--d); }
+  @keyframes drift { to { transform: translate(calc(var(--x) * .85), calc(var(--y) * .85 - 6px)) rotate(calc(var(--r) * -.6)); } }
+  .hint { margin-top: 30px; font-weight: 700; font-size: 15px; letter-spacing: .06em; animation: pulse 1.8s ease-in-out infinite; }
+  @keyframes pulse { 50% { opacity: .5; } }
+
+  /* ---- 拼图板 ---- */
+  .top { display: flex; justify-content: space-between; align-items: center; gap: 12px; width: min(90vw, 440px); margin: 0 auto 12px; font-weight: 700; font-size: 15px; }
+  .peek { font: inherit; font-size: 14px; color: var(--ink); background: var(--card); border: 2px solid rgba(0,0,0,.08); border-radius: 999px; padding: 8px 14px; cursor: pointer; user-select: none; -webkit-user-select: none; }
+  .board { position: relative; width: min(90vw, 440px); aspect-ratio: 1; margin: 0 auto; display: grid; grid-template-columns: repeat(var(--n), 1fr); gap: 4px; padding: 4px; border-radius: 18px;
+    background: rgba(255,255,255,.55); box-shadow: 0 24px 50px -18px rgba(0,0,0,.45); transition: gap .6s, padding .6s, box-shadow .6s; }
+  .tile { border: 0; background-image: var(--img); padding: 0; border-radius: 8px; background-size: calc(var(--n) * 100%) calc(var(--n) * 100%); cursor: pointer; transition: transform .2s, box-shadow .2s, border-radius .6s; box-shadow: inset 0 0 0 1px rgba(255,255,255,.4); }
+  .tile.sel { transform: scale(.9); box-shadow: 0 0 0 4px var(--accent); position: relative; z-index: 2; }
+  .tile.swap { animation: pop .3s ease; }
+  @keyframes pop { 50% { transform: scale(.85); } }
+  .tile.ok { box-shadow: none; }
+  .board .ghost { position: absolute; background-image: var(--img); inset: 4px; border-radius: 14px; background-size: cover; opacity: 0; pointer-events: none; transition: opacity .25s; }
+  .board.peeking .ghost { opacity: .92; }
+  .help { margin-top: 14px; color: var(--soft); font-size: 14px; }
+  .solved .board { gap: 0; padding: 0; box-shadow: 0 0 0 6px #fff, 0 0 60px 10px color-mix(in srgb, var(--accent) 55%, transparent); }
+  .solved .tile { border-radius: 0; cursor: default; }
+  .solved .top, .solved .help { visibility: hidden; }
+
+  /* ---- 拼好以后的话 ---- */
+  .msg { display: none; width: min(90vw, 440px); margin: 26px auto 0; background: var(--card); border-radius: 22px; padding: 22px 20px; box-shadow: 0 16px 40px -18px rgba(0,0,0,.35); }
+  .st-end .msg { display: block; animation: rise .8s cubic-bezier(.2,1.2,.4,1) both; }
+  @keyframes rise { from { opacity: 0; transform: translateY(30px); } }
+  .msg h2 { margin: 0 0 10px; font: 700 clamp(28px, 8vw, 38px)/1.12 var(--head); overflow-wrap: anywhere; }
+  :root:not([data-lang="en"]) .msg h2 { font-weight: 900; }
+  .msg p { margin: 0 0 12px; font-size: 16px; line-height: 1.8; overflow-wrap: anywhere; }
+  .msg .sign { font: 700 28px "Caveat", var(--head); color: var(--accent); }
+  .msg .moves { font-size: 13px; color: var(--soft); margin-top: 6px; }
+  .again { margin-top: 12px; font: inherit; font-size: 13px; color: var(--soft); background: none; border: none; text-decoration: underline dotted; cursor: pointer; }
+  @media (prefers-reduced-motion: reduce) { .scatter i, .hint, .st-end .msg { animation: none; } .board, .tile { transition: none; } }
+</style>
+</head>
+<body class="st-cover">
+<section class="layer" id="cover" role="button" tabindex="0">
+  <div>
+    <div class="to" id="toLine"></div>
+    <h1 id="title"></h1>
+    <div class="scatter" id="scatter" aria-hidden="true"></div>
+    <div class="hint" id="hint"></div>
+  </div>
+</section>
+<section class="layer" id="puzzle">
+  <div>
+    <div class="top"><span id="moves"></span><button class="peek" id="peek" type="button"></button></div>
+    <div class="board" id="board"></div>
+    <div class="help" id="help"></div>
+    <div class="msg" id="msg">
+      <h2 id="endTitle"></h2>
+      <p id="endText"></p>
+      <div class="sign" id="sign"></div>
+      <div class="moves" id="doneMoves"></div>
+      <button class="again" id="again" type="button"></button>
+    </div>
+  </div>
+</section>
+
+<!-- JTS:DATA -->
+<script src="../../shared/runtime.js"></script>
+<script src="schema.js"></script>
+<script>
+(function () {
+  const F = JTS.load(), L = JTS.L, esc = JTS.esc, $ = (id) => document.getElementById(id);
+  const P = JTS.preview, body = document.body;
+  const stage = (n) => { body.className = body.className.replace(/\bst-\w+/g, '').trim() + ' st-' + n; };
+  const css = (k) => getComputedStyle(document.documentElement).getPropertyValue(k).trim();
+  const N = F.size === '4' ? 4 : 3, T = N * N;
+  document.querySelector('meta[name="theme-color"]').setAttribute('content', css('--bg') || '#fff1eb');
+  $('board').style.setProperty('--n', N);
+
+  // ---- 没放照片：画一张有你们名字的图（夕阳、山、爱心热气球），拼图才有东西可以对 ----
+  function drawDefault() {
+    const S = 900, c = document.createElement('canvas'); c.width = c.height = S;
+    const g = c.getContext('2d');
+    const sky = g.createLinearGradient(0, 0, 0, S); sky.addColorStop(0, '#5b4b8a'); sky.addColorStop(.45, '#ff8a80'); sky.addColorStop(.75, '#ffd29d'); g.fillStyle = sky; g.fillRect(0, 0, S, S);
+    g.fillStyle = '#fff3c4'; g.beginPath(); g.arc(640, 560, 120, 0, 7); g.fill();
+    g.fillStyle = 'rgba(255,255,255,.85)'; [[120, 120, 3], [260, 70, 2], [780, 110, 3], [520, 160, 2], [60, 300, 2], [860, 260, 2]].forEach(([x, y, r]) => { g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); });
+    const hill = (col, base, amp, ph) => { g.fillStyle = col; g.beginPath(); g.moveTo(0, S); for (let x = 0; x <= S; x += 10) g.lineTo(x, base + Math.sin(x / 140 + ph) * amp); g.lineTo(S, S); g.fill(); };
+    hill('#c86b85', 640, 40, 0); hill('#8e4f78', 720, 50, 2); hill('#4f3466', 810, 34, 4);
+    // 爱心热气球
+    g.save(); g.translate(300, 300); g.fillStyle = '#ff4f7b';
+    g.beginPath(); g.moveTo(0, 90); g.bezierCurveTo(-150, -10, -90, -150, 0, -70); g.bezierCurveTo(90, -150, 150, -10, 0, 90); g.fill();
+    g.fillStyle = 'rgba(255,255,255,.35)'; g.beginPath(); g.ellipse(-50, -60, 22, 34, -.5, 0, 7); g.fill();
+    g.strokeStyle = '#4f3466'; g.lineWidth = 4; g.beginPath(); g.moveTo(-14, 92); g.lineTo(-20, 150); g.moveTo(14, 92); g.lineTo(20, 150); g.stroke();
+    g.fillStyle = '#8a5a3c'; g.fillRect(-28, 150, 56, 40); g.restore();
+    g.fillStyle = '#fff'; g.textAlign = 'center'; g.shadowColor = 'rgba(0,0,0,.25)'; g.shadowBlur = 12;
+    g.font = '700 92px Fredoka, "Noto Sans SC", sans-serif'; g.fillText(F.to + ' ♥ ' + F.from, S / 2, 880 - 40);
+    return c.toDataURL('image/jpeg', 0.88);
+  }
+  // 照片切成正方形（取中间），这样每块的位置才对得上
+  function squareOf(src) {
+    return new Promise((res) => {
+      const img = new Image();
+      img.onload = () => { const s = Math.min(img.naturalWidth, img.naturalHeight), S = Math.min(1000, s), c = document.createElement('canvas'); c.width = c.height = S;
+        c.getContext('2d').drawImage(img, (img.naturalWidth - s) / 2, (img.naturalHeight - s) / 2, s, s, 0, 0, S, S); res(c.toDataURL('image/jpeg', 0.9)); };
+      img.onerror = () => res(drawDefault());
+      img.src = src;
+    });
+  }
+
+  // ---- 文字 ----
+  document.title = F.title;
+  $('toLine').innerHTML = esc(L('给 ', 'For ')) + '<b>' + esc(F.to) + '</b>' + esc(L('，来自 ', ', from ')) + '<b>' + esc(F.from) + '</b>';
+  $('title').textContent = F.title;
+  $('hint').textContent = L('点一下，开始拼', 'Tap to start');
+  $('cover').setAttribute('aria-label', L('开始拼图', 'Start the puzzle'));
+  $('peek').textContent = L('👀 按住偷看', '👀 Hold to peek');
+  $('help').textContent = L('点两块，它们就会交换位置', 'Tap two pieces to swap them');
+  $('endTitle').textContent = F.endTitle;
+  $('endText').innerHTML = JTS.rich(F.endText);
+  $('sign').textContent = '— ' + F.from;
+  $('again').textContent = L('打散再拼一次', 'Scramble and play again');
+
+  let img = '', order = [], sel = -1, moves = 0, done = false;
+  const posOf = (k) => (k % N) / (N - 1) * 100 + '% ' + Math.floor(k / N) / (N - 1) * 100 + '%';
+  function shuffle() {
+    do {
+      order = Array.from({ length: T }, (_, i) => i);
+      for (let i = T - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
+    } while (order.filter((k, i) => k === i).length > T / 3);
+  }
+  function paint() {
+    $('board').innerHTML = order.map((k, p) => '<button class="tile' + (k === p ? ' ok' : '') + '" type="button" data-p="' + p + '" data-k="' + k + '" aria-label="' + (p + 1) + '" style="background-position:' + posOf(k) + '"></button>').join('') + '<div class="ghost"></div>';
+    $('moves').textContent = JTS.Lf('{n} 步', '{n} moves', { n: moves });
+  }
+  function swap(a, b) {
+    [order[a], order[b]] = [order[b], order[a]];
+    moves += 1;
+    paint();
+    [a, b].forEach((p) => $('board').children[p].classList.add('swap'));
+    if (order.every((k, i) => k === i)) solve();
+  }
+  $('board').addEventListener('click', (e) => {
+    const t = e.target.closest('.tile');
+    if (!t || done) return;
+    const p = +t.dataset.p;
+    if (sel < 0) { sel = p; t.classList.add('sel'); return; }
+    if (sel === p) { sel = -1; t.classList.remove('sel'); return; }
+    const a = sel; sel = -1; swap(a, p);
+  });
+  // 按住偷看完整的图
+  const peekOn = (e) => { e.preventDefault(); $('board').classList.add('peeking'); }, peekOff = () => $('board').classList.remove('peeking');
+  $('peek').addEventListener('pointerdown', peekOn);
+  ['pointerup', 'pointerleave', 'pointercancel'].forEach((ev) => $('peek').addEventListener(ev, peekOff));
+  $('peek').addEventListener('keydown', (e) => { if (e.key === ' ' || e.key === 'Enter') $('board').classList.add('peeking'); });
+  $('peek').addEventListener('keyup', peekOff);
+
+  function solve() {
+    done = true;
+    body.classList.add('solved');
+    $('doneMoves').textContent = JTS.Lf('用了 {n} 步拼好', 'Solved in {n} moves', { n: moves });
+    if (!P) { const r = $('board').getBoundingClientRect(); JTS.fx.burst(r.left + r.width / 2, r.top + r.height / 2, { n: 90, colors: [css('--accent'), '#ffd166', '#ffffff', '#a18cd1'], shapes: ['heart', 'star', 'dot'] }); }
+    setTimeout(() => { stage('end'); if (!P) $('msg').scrollIntoView({ behavior: JTS.reduce ? 'auto' : 'smooth', block: 'center' }); }, P ? 0 : 900);
+    JTS.answer();
+  }
+  function start() { done = false; moves = 0; sel = -1; body.classList.remove('solved'); shuffle(); paint(); stage('puzzle'); window.scrollTo(0, 0); }
+  $('again').addEventListener('click', start);
+
+  JTS.music.init(JTS.musicCfg);
+  function begin() { if (!img) return; JTS.music.start(); start(); }
+  $('cover').addEventListener('click', begin);
+  $('cover').addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); begin(); } });
+
+  (F.photo ? squareOf(F.photo) : Promise.resolve(drawDefault())).then((src) => {
+    img = src;
+    document.documentElement.style.setProperty('--img', 'url(' + src + ')');
+    $('scatter').innerHTML = [[0, 1, -6], [4, 5, 5], [8, 3, -3], [2, 7, 7], [6, 4, -8]].map(([k, at, r], i) =>
+      '<i style="background-position:' + ['0% 0%', '50% 0%', '100% 0%', '0% 50%', '50% 50%', '100% 50%', '0% 100%', '50% 100%', '100% 100%'][k] +
+      ';left:' + (at % 3) * 33.3 + '%;top:' + Math.floor(at / 3) * 33.3 + '%;--x:' + [-14, 18, -6, 22, -20][i] + 'px;--y:' + [10, -12, 16, -6, 4][i] + 'px;--r:' + r + 'deg;--d:-' + i * 0.7 + 's"></i>').join('');
+    if (P && P.step === 'puzzle') start();
+    else if (P && P.step === 'end') { start(); order = order.map((_, i) => i); paint(); solve(); }
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>服务条款、退款与隐私 · Say Oh My!</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M20 8c12 0 17 9 17 17 0 7-7 10-17 10S3 32 3 25C3 17 8 8 20 8z' fill='%23fff4f6' stroke='%23f08aa8' stroke-width='2'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#faf6f1">
+<style>
+  :root { --bg: #faf6f1; --card: #fff; --ink: #2a1f2d; --ink-soft: #7d6f78; --line: #ece3dc; --rose: #e2678a; --rose-deep: #c94a72;
+    --ui: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif; }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { scroll-behavior: smooth; scroll-padding-top: 70px; }
+  body { margin: 0; font-family: var(--ui); color: var(--ink); background: var(--bg); line-height: 1.75; font-size: 16px; }
+  a { color: var(--rose-deep); }
+  .nav { position: sticky; top: 0; background: rgba(250, 246, 241, .92); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); z-index: 5; }
+  .nav div { max-width: 820px; margin: 0 auto; padding: 0 16px; height: 58px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .nav a.home { font-weight: 800; text-decoration: none; color: var(--ink); }
+  .nav nav { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+  .nav nav a { font-size: 13.5px; text-decoration: none; color: var(--ink-soft); padding: 5px 9px; border-radius: 999px; }
+  .nav nav a:hover { background: #fff; color: var(--ink); }
+  button.lang { font: inherit; font-size: 13px; background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; cursor: pointer; }
+  main { max-width: 820px; margin: 0 auto; padding: 26px 16px 70px; }
+  h1 { font-size: clamp(26px, 5vw, 34px); margin: 0 0 6px; line-height: 1.3; }
+  .meta { color: var(--ink-soft); font-size: 14px; margin: 0 0 24px; }
+  section { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 22px 22px 10px; margin-bottom: 18px; }
+  h2 { font-size: 21px; margin: 0 0 10px; }
+  h3 { font-size: 16px; margin: 18px 0 4px; }
+  p, li { color: #4a3d47; } ul { padding-left: 20px; margin: 6px 0 14px; } li { margin: 4px 0; }
+  .biz { background: #fde8ee; border-radius: 14px; padding: 12px 16px; font-size: 14.5px; margin: 0 0 18px; }
+  .biz div { margin: 2px 0; }
+</style>
+</head>
+<body>
+<header class="nav"><div>
+  <a class="home" href="index.html">🍡 Say Oh My!</a>
+  <nav><a href="#terms" data-t="nTerms"></a><a href="#refund" data-t="nRefund"></a><a href="#privacy" data-t="nPrivacy"></a><button class="lang" id="lang" type="button"></button></nav>
+</div></header>
+<main id="main"></main>
+
+<script src="shop/config.js"></script>
+<script>
+(function () {
+  const S = window.SHOP || {};
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const wa = String(S.whatsapp || '').replace(/\D/g, '');
+  const waShow = wa ? '+' + wa : '';
+  const price = S.plans && S.plans[0] ? 'RM' + S.plans[0].price.toFixed(2) : 'RM10.00';
+  const pr = (id, d) => { const p = (S.plans || []).find((x) => x.id === id); return 'RM' + (p ? p.price : d).toFixed(2); };
+  const UPDATED = '2026-11-03';
+
+  // 写给客人看的，尽量白话。改内容直接改这里（中英文两份）
+  const T = {
+    zh: {
+      title: '服务条款、退款与隐私政策', nTerms: '服务条款', nRefund: '退款政策', nPrivacy: '隐私政策', lang: 'EN',
+      updated: '最后更新：' + UPDATED,
+      biz: [['商家', 'JIN TECH SOLUTION（独资经营）'], ['SSM 注册号码', S.ssm || ''], ['品牌', 'Say Oh My!'], ['WhatsApp', waShow], ['电邮', S.email || '']],
+      body: `
+<section id="terms"><h2>服务条款</h2>
+<p>使用 Say Oh My! 的网站、编辑器或购买我们的服务，就表示你同意以下条款。</p>
+<h3>1. 我们提供什么</h3>
+<p>Say Oh My! 让你用模板做一个可以放名字、文字、照片、视频和音乐的网页（"网页"），送给你重要的人。做网页和预览是免费的，预览版带水印。付款（目前每个网页 ${price}；邀请函加出席回复名单 ${pr('rsvp', 49)}；都是净价，没有隐藏收费）后你会拿到一个订单码：一个码解锁一个网页，去掉水印、可以随时修改，并一键放上网，拿到一条专属链接。</p>
+<h3>2. 付款</h3>
+<ul><li>在线付款经由 Stripe 处理（FPX 网上银行、GrabPay、信用卡 / 借记卡、Apple Pay、Google Pay）。我们不会看到、也不会保存你的银行卡资料。</li>
+<li>你也可以扫我们的 DuitNow / Touch 'n Go 收款码付款，再把收据和订单码 WhatsApp 给我们，我们确认后就会解锁。</li>
+<li>一个订单码解锁一个网页：第一次输入时会绑上当时的模板，之后不能换到别的模板；名字、文字、照片可以随时改。</li>
+<li>你的作品会存在订单码底下，方便你换手机继续改。请保管好订单码，拿到码的人可以修改你的网页。</li></ul>
+<h3>3. 专属链接</h3>
+<ul><li>放上网的网页会保留至少 1 年，之后可能会被自动删除。请自己也保存一份（编辑器里的"保存项目"或"导出"）。</li>
+<li>链接是一串随机字母，不会被搜索引擎收录；但拿到链接的人都看得到，请只发给你想给的人。</li>
+<li>你可以随时 WhatsApp 我们，把网页拿下来。</li></ul>
+<h3>4. 你放进网页的内容</h3>
+<ul><li>你上传的照片、视频、音乐和文字，必须是你有权使用的。不要放别人的私人照片、侵犯版权的内容，或违法、骚扰、色情、仇恨的内容。</li>
+<li>内容的版权仍然是你的。你只是允许我们为了提供这个服务去储存和显示它。</li>
+<li>如果内容违反以上规定，我们可以不经通知把网页拿下来，并且不退款。</li></ul>
+<h3>5. 音乐和版权</h3>
+<ul><li>网页内置的音乐（音乐盒曲子，以及我们放进编辑器的歌）是我们原创或已取得授权的，可以放心使用。</li>
+<li>你自己上传的歌、照片和视频，你要确认自己有权使用（例如是你自己的作品，或是允许个人使用的免版税音乐）。流行歌曲的版权属于唱片公司和作者，上传的责任由你承担。</li>
+<li>你也可以贴一个 YouTube 链接：歌曲会用 YouTube 官方播放器在网页上播放（会显示一个小播放器，YouTube 可能播广告）。我们不会下载或保存那首歌；播放受 YouTube 的服务条款约束，视频被删除或限制嵌入时就播不了。</li>
+<li>版权人如果认为某个网页侵犯了他的权利，请 WhatsApp 或 email 我们并附上网页链接，我们核实后会尽快把内容拿下来。</li></ul>
+<h3>6. 责任范围</h3>
+<p>我们会尽力让网页在常见的手机和电脑上正常显示，但不能保证每一台设备、每一个浏览器都一样。网页无法打开或服务中断时，我们最多负责修好或退回你为那个网页付的钱。</p>
+<h3>7. 条款更新与适用法律</h3>
+<p>我们可能会更新这些条款，新版本会放在这一页。这些条款受马来西亚法律管辖。</p>
+</section>
+
+<section id="refund"><h2>退款政策</h2>
+<p>因为你可以<b>先免费做好、完整预览</b>才决定付款，所以在一般情况下，解锁以后就不退款。以下情况我们会全额退款：</p>
+<ul><li><b>重复付款</b>：同一个网页付了两次。</li>
+<li><b>付了钱却没有解锁</b>，而我们在 3 个工作天内也没有帮你解决。</li>
+<li><b>网页放上网后打不开</b>，而我们在 3 个工作天内修不好。</li></ul>
+<h3>怎么申请</h3>
+<p>WhatsApp ${esc(waShow)}${S.email ? ' 或电邮 ' + esc(S.email) : ''}，附上付款收据（或 Stripe 的付款编号）和订单码。我们会在 3 个工作天内回复；确认后 7 个工作天内退回原付款方式。</p>
+<p>退款以后，订单码会失效，存着的作品和网上的网页也会删除。</p>
+</section>
+
+<section id="privacy"><h2>隐私政策</h2>
+<p>我们只拿做这个服务需要的资料，不卖、不分享给广告商。</p>
+<h3>我们会拿到什么</h3>
+<ul><li><b>你做网页时：</b>名字、文字、照片、视频、音乐都只在你自己的手机或电脑里处理，存在你的浏览器里，不会上传给我们。</li>
+<li><b>解锁以后：</b>你的作品（包括照片和视频）会存在 Cloudflare 的服务器上、你的订单码底下，让你换手机、换电脑也能继续改。只有拿到订单码的人打得开。</li>
+<li><b>你按"一键放上网"时：</b>整个网页（包括里面的照片和视频）会上传，存在 Cloudflare 的服务器上，让拿到链接的人能打开。</li>
+<li><b>付款时：</b>Stripe 会处理你的付款资料，我们只收到付款编号、金额和状态，看不到你的卡号或银行账户。</li>
+<li><b>WhatsApp 联络时：</b>你的电话号码和你发给我们的讯息、收据、照片。</li>
+<li><b>网页有没有被打开：</b>放上网的网页被打开、或对方按了"答应"时，我们会记下时间，让你在编辑器里看到。我们不记录对方是谁、在哪里。</li>
+<li><b>网站访问统计：</b>我们可能使用 Cloudflare Web Analytics 看大概有多少人来过，它不用 cookie，也不追踪个人。</li></ul>
+<h3>存多久</h3>
+<ul><li>放上网的网页：最多大约 1 年（每次更新重新算），之后自动删除；你要求的话可以马上删除。</li>
+<li>存在订单码底下的作品：大约 2 年，之后自动删除；你要求的话可以马上删除。</li>
+<li>付款记录：依法需要保存的期间（会计记录）。</li></ul>
+<h3>你的权利</h3>
+<p>依照马来西亚《2010 年个人资料保护法》（PDPA），你可以要求查看、更正或删除你的资料。WhatsApp ${esc(waShow)}${S.email ? ' 或电邮 ' + esc(S.email) : ''} 就可以。</p>
+<h3>第三方服务</h3>
+<p>Cloudflare（放网页、网站服务器）、Stripe（在线付款）、Google Fonts（网页字体）、YouTube（你选了 YouTube 歌曲时的播放器）、WhatsApp（联络）。它们各自有自己的隐私政策。</p>
+</section>`,
+    },
+    en: {
+      title: 'Terms, Refunds & Privacy', nTerms: 'Terms', nRefund: 'Refunds', nPrivacy: 'Privacy', lang: '中文',
+      updated: 'Last updated: ' + UPDATED,
+      biz: [['Business', 'JIN TECH SOLUTION (sole proprietorship)'], ['SSM registration no.', S.ssm || ''], ['Brand', 'Say Oh My!'], ['WhatsApp', waShow], ['Email', S.email || '']],
+      body: `
+<section id="terms"><h2>Terms of Service</h2>
+<p>By using the Say Oh My! website, editor or services, you agree to these terms.</p>
+<h3>1. What we provide</h3>
+<p>Say Oh My! lets you build a web page from a template with names, words, photos, videos and music (the "page") to send to someone special. Making and previewing is free; previews carry a watermark. After payment (currently ${price} per page; ${pr('rsvp', 49)} for an invitation with the RSVP list; all prices are nett, with no hidden fees) you get an order code: one code unlocks one page, removes the watermark, lets you edit it any time, and puts it online at a private link in one tap.</p>
+<h3>2. Payment</h3>
+<ul><li>Online payments are processed by Stripe (FPX online banking, GrabPay, debit / credit cards, Apple Pay, Google Pay). We never see or store your card details.</li>
+<li>You can also scan our DuitNow / Touch 'n Go QR and WhatsApp us the receipt with your order code; we unlock it once confirmed.</li>
+<li>One order code unlocks one page. It locks to the template you first enter it on and can't be moved to another template; names, words and photos can be changed any time.</li>
+<li>Your work is saved with your order code so you can keep editing on another phone. Keep the code private: anyone with it can edit your page.</li></ul>
+<h3>3. Private links</h3>
+<ul><li>Hosted pages are kept for at least 1 year and may be removed automatically after that. Please keep your own copy ("Save project" or "Export" in the editor).</li>
+<li>Links are random and hidden from search engines, but anyone who has the link can open it, so share it only with the people you mean to.</li>
+<li>WhatsApp us any time to take a page down.</li></ul>
+<h3>4. Your content</h3>
+<ul><li>You must have the right to use everything you upload. Do not upload other people's private photos, copyrighted material you do not own, or anything illegal, harassing, sexual or hateful.</li>
+<li>You keep the rights to your content. You only allow us to store and display it to provide the service.</li>
+<li>We may remove pages that break these rules without notice and without a refund.</li></ul>
+<h3>5. Music and copyright</h3>
+<ul><li>The built-in music (music-box tunes and the songs we include in the editor) is original or licensed by us, so it is safe to use.</li>
+<li>For any song, photo or video you upload yourself, you confirm you have the right to use it (for example your own work, or royalty-free music licensed for personal use). Popular songs belong to their labels and writers; uploading them is your responsibility.</li>
+<li>You can also paste a YouTube link: the song then plays through YouTube's official player on the page (a small player is shown and YouTube may show ads). We do not download or store the song; playback follows YouTube's Terms of Service and stops working if the video is removed or embedding is disabled.</li>
+<li>If you own the rights to something on a page and believe it is used without permission, WhatsApp or email us with the link and we will take it down promptly once verified.</li></ul>
+<h3>6. Liability</h3>
+<p>We do our best to make pages work on common phones and computers, but cannot guarantee every device and browser. If a page cannot be opened or the service fails, our liability is limited to fixing it or refunding what you paid for that page.</p>
+<h3>7. Changes and governing law</h3>
+<p>We may update these terms; the current version is always on this page. These terms are governed by the laws of Malaysia.</p>
+</section>
+
+<section id="refund"><h2>Refund Policy</h2>
+<p>Because you can <b>build and fully preview your page for free</b> before paying, payments are normally not refundable once the page is unlocked. We give a full refund if:</p>
+<ul><li><b>You paid twice</b> for the same page.</li>
+<li><b>You paid but the page did not unlock</b>, and we could not sort it out within 3 working days.</li>
+<li><b>Your hosted page will not open</b>, and we could not fix it within 3 working days.</li></ul>
+<h3>How to ask</h3>
+<p>WhatsApp ${esc(waShow)}${S.email ? ' or email ' + esc(S.email) : ''} with your receipt (or Stripe payment reference) and your order code. We reply within 3 working days, and approved refunds go back to the original payment method within 7 working days.</p>
+<p>After a refund the order code stops working, and the saved work and hosted page are deleted.</p>
+</section>
+
+<section id="privacy"><h2>Privacy Policy</h2>
+<p>We collect only what we need to provide the service. We do not sell your data or share it with advertisers.</p>
+<h3>What we receive</h3>
+<ul><li><b>While you build:</b> names, words, photos, videos and music are processed on your own device and stored in your browser. They are not uploaded to us.</li>
+<li><b>Once unlocked:</b> your work, including photos and videos, is stored on Cloudflare servers under your order code so you can keep editing on another phone or computer. Only someone with the code can open it.</li>
+<li><b>When you tap "Put it online":</b> the whole page, including its photos and videos, is uploaded and stored on Cloudflare servers so people with the link can open it.</li>
+<li><b>When you pay:</b> Stripe handles your payment details. We only receive the payment reference, amount and status, never your card or bank account number.</li>
+<li><b>When you WhatsApp us:</b> your phone number and the messages, receipts and photos you send.</li>
+<li><b>Whether your page was opened:</b> when a hosted page is opened, or the "yes" button is pressed, we record the time so you can see it in the editor. We do not record who or where.</li>
+<li><b>Site statistics:</b> we may use Cloudflare Web Analytics for rough visitor counts. It uses no cookies and does not track individuals.</li></ul>
+<h3>How long we keep it</h3>
+<ul><li>Hosted pages: about 1 year (counted again from each update), then deleted automatically, or sooner if you ask.</li>
+<li>Work saved under your order code: about 2 years, then deleted automatically, or sooner if you ask.</li>
+<li>Payment records: as long as the law requires for accounting.</li></ul>
+<h3>Your rights</h3>
+<p>Under Malaysia's Personal Data Protection Act 2010 (PDPA) you can ask to see, correct or delete your data. Just WhatsApp ${esc(waShow)}${S.email ? ' or email ' + esc(S.email) : ''}.</p>
+<h3>Third-party services</h3>
+<p>Cloudflare (hosting), Stripe (online payment), Google Fonts (fonts), YouTube (the player, when you choose a YouTube song) and WhatsApp (contact), each with its own privacy policy.</p>
+</section>`,
+    },
+  };
+
+  // 条款只有中文、英文两份：选了简体 / 繁体就看中文，其他语言看英文
+  let lang = /^zh/i.test(navigator.language || '') ? 'zh' : 'en';
+  try { const v = localStorage.getItem('jts-ui'); if (v) lang = /^zh/.test(v) ? 'zh' : 'en'; } catch (e) {}
+  function paint() {
+    const L = T[lang];
+    document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+    document.title = L.title + ' · Say Oh My!';
+    document.querySelectorAll('[data-t]').forEach((el) => { el.textContent = L[el.dataset.t]; });
+    document.getElementById('lang').textContent = L.lang;
+    document.getElementById('main').innerHTML = '<h1>' + esc(L.title) + '</h1><p class="meta">' + esc(L.updated) + '</p>' +
+      '<div class="biz">' + L.biz.filter((r) => r[1]).map((r) => '<div>' + esc(r[0]) + (lang === 'zh' ? '：' : ': ') + '<b>' + esc(r[1]) + '</b></div>').join('') + '</div>' + L.body;
+  }
+  document.getElementById('lang').addEventListener('click', () => {
+    lang = lang === 'zh' ? 'en' : 'zh';
+    paint();
+  });
+  paint();
+  if (location.hash) { const el = document.querySelector(location.hash); if (el) el.scrollIntoView(); }
+})();
+</script>
+</body>
+</html>

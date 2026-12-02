@@ -1,0 +1,602 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>For you</title>
+<meta name="theme-color" content="#0b0a2a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath fill='%23ffe3a3' d='M20 2l4 14 14 4-14 4-4 14-4-14-14-4 14-4z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Noto+Serif+SC:wght@400;600&family=ZCOOL+XiaoWei&display=swap">
+<link rel="stylesheet" href="../../shared/runtime.css">
+<style>
+  :root {
+    --night-1: #07061c; --night-2: #17123d; --night-3: #35215e;
+    --gold: #ffe3a3; --gold-2: #f5c56b; --rose: #ff9ec4;
+    --ink: #f6f1ff; --ink-soft: rgba(236, 228, 255, .68);
+    --glass: rgba(22, 15, 52, .58); --glass-line: rgba(255, 227, 163, .32);
+    --display: "ZCOOL XiaoWei", "Cormorant Garamond", "Songti SC", serif;
+    --body: "Noto Serif SC", "Cormorant Garamond", "Songti SC", serif;
+    --ls: .12em;
+    --fw: min(86vw, 46vh, 440px);   /* 星座那块的边长 */
+  }
+  :root[data-lang="en"] {
+    --display: "Cormorant Garamond", "ZCOOL XiaoWei", Georgia, serif;
+    --body: "Cormorant Garamond", "Noto Serif SC", Georgia, serif;
+    --ls: .02em;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    margin: 0; overflow: hidden; color: var(--ink); font-family: var(--body); -webkit-tap-highlight-color: transparent;
+    background:
+      radial-gradient(ellipse 60% 40% at 78% 18%, rgba(140, 90, 200, .28), transparent 70%),
+      radial-gradient(ellipse 70% 50% at 15% 80%, rgba(220, 110, 170, .16), transparent 70%),
+      linear-gradient(180deg, var(--night-1) 0%, var(--night-2) 55%, var(--night-3) 100%);
+  }
+  :root[data-lang="en"] body { font-size: 18px; }
+  .dawn { position: fixed; inset: 0; z-index: 0; opacity: 0; transition: opacity 4.5s ease;
+    background: linear-gradient(180deg, #2b2a6e 0%, #7b4f9a 30%, #d77a9f 58%, #ffb08a 80%, #ffe2a8 100%); }
+  body.is-dawn .dawn { opacity: 1; }
+  #sky { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
+
+  /* ---- 每一幕：默认藏起来，body 上的 st-xxx 决定谁出现 ---- */
+  .layer { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .9s ease, visibility 0s .9s, transform .9s ease; }
+  .st-intro .intro, .st-stars .panel, .st-ask #ask, .st-yes #yes,
+  .st-stars .field, .st-ask .field, .st-yes .field,
+  .st-intro .toLine, .st-stars .toLine, .st-ask .toLine {
+    opacity: 1; visibility: visible; pointer-events: auto; transition: opacity .9s ease, visibility 0s, transform .9s ease;
+  }
+  .st-ask, .st-yes { --fw: min(80vw, 38vh, 400px); }
+  .st-stars .field, .st-ask .field, .st-yes .field {
+    transition: opacity .9s ease, visibility 0s, width 1.2s cubic-bezier(.4,0,.2,1), top 1.2s cubic-bezier(.4,0,.2,1), left 1.2s cubic-bezier(.4,0,.2,1), transform 1.2s cubic-bezier(.4,0,.2,1);
+  }
+
+  .toLine { position: fixed; z-index: 4; top: calc(16px + env(safe-area-inset-top, 0px)); left: 0; right: 0; text-align: center;
+    font-size: 12px; letter-spacing: .5em; color: var(--ink-soft); }
+  :root[data-lang="en"] .toLine { letter-spacing: .2em; font-size: 14px; text-transform: uppercase; }
+
+  /* ================= 开场：一颗星 ================= */
+  .cover { position: fixed; inset: 0; z-index: 30; display: grid; place-items: center; transition: opacity 1.2s ease .3s, visibility 0s 1.5s; }
+  .cover.gone { opacity: 0; visibility: hidden; pointer-events: none; }
+  .seed { position: relative; width: 120px; height: 120px; border: none; background: none; padding: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .seed::before { content: ""; position: absolute; inset: 0; margin: auto; width: 46px; height: 46px; background: var(--gold);
+    clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%);
+    filter: drop-shadow(0 0 10px var(--gold)); animation: seedTurn 9s linear infinite; }
+  .seed::after { content: ""; position: absolute; inset: 0; margin: auto; width: 20px; height: 20px; border-radius: 50%;
+    box-shadow: 0 0 30px 14px var(--star-halo, rgba(255, 227, 163, .45)), 0 0 90px 40px rgba(200, 160, 255, .25); animation: seedBreath 2.4s ease-in-out infinite; }
+  @keyframes seedTurn { to { transform: rotate(360deg); } }
+  @keyframes seedBreath { 0%,100% { transform: scale(.85); opacity: .7; } 50% { transform: scale(1.15); opacity: 1; } }
+  .cover.gone .seed { transform: scale(14); opacity: 0; transition: transform 1.1s cubic-bezier(.6,0,.4,1), opacity .9s ease .3s; }
+  .cover .hint { position: absolute; left: 0; right: 0; top: calc(50% + 86px); text-align: center; font-size: 13px; letter-spacing: .4em; color: var(--ink-soft); animation: blink 2.4s ease-in-out infinite; }
+  :root[data-lang="en"] .cover .hint { letter-spacing: .16em; font-size: 16px; font-style: italic; }
+  .cover .for { position: absolute; left: 0; right: 0; top: calc(50% - 120px); text-align: center; font-family: var(--display); font-size: 22px; letter-spacing: var(--ls); color: var(--gold); }
+  :root[data-lang="en"] .cover .for { font-size: 30px; font-style: italic; }
+  @keyframes blink { 0%,100% { opacity: .35; } 50% { opacity: 1; } }
+
+  /* ================= 序：一句一句浮出来 ================= */
+  .intro { position: fixed; inset: 0; z-index: 5; display: grid; place-content: center; text-align: center; padding: 0 28px; gap: 6px; }
+  .intro p { margin: 0; font-family: var(--display); font-size: clamp(22px, 6.4vw, 32px); line-height: 1.7; letter-spacing: var(--ls);
+    opacity: 0; transform: translateY(10px); filter: blur(6px); transition: opacity 1.4s ease, transform 1.4s ease, filter 1.4s ease; }
+  :root[data-lang="en"] .intro p { font-size: clamp(26px, 7.4vw, 38px); font-style: italic; line-height: 1.4; }
+  .intro p.on { opacity: 1; transform: none; filter: none; }
+  .intro .go { justify-self: center; margin-top: 30px; opacity: 0; transform: translateY(8px); transition: opacity 1s ease, transform 1s ease; pointer-events: none; }
+  .intro .go.on { opacity: 1; transform: none; pointer-events: auto; }
+
+  /* ================= 星座 ================= */
+  .field { position: fixed; z-index: 3; left: 50%; top: calc(46px + env(safe-area-inset-top, 0px) + 3vh); width: var(--fw); aspect-ratio: 1; transform: translateX(-50%);
+    transition: opacity .9s ease, visibility 0s, width 1.2s cubic-bezier(.4,0,.2,1), top 1.2s cubic-bezier(.4,0,.2,1); }
+  .field svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  #heartFill { opacity: 0; transition: opacity 2s ease; }
+  .complete #heartFill { opacity: .28; }
+  .st-yes #heartFill { opacity: .55; animation: heartBeat 2.4s ease-in-out infinite; transform-origin: 50% 50%; transform-box: fill-box; }
+  @keyframes heartBeat { 0%, 100% { transform: scale(1); } 14% { transform: scale(1.04); } 28% { transform: scale(1); } 42% { transform: scale(1.05); } }
+  #heartPhoto { opacity: 0; transition: opacity 2.8s ease 1.2s; }
+  .st-yes #heartPhoto { opacity: 1; }
+  .field .lines { opacity: var(--dim, 1); transition: opacity .8s ease; }
+  .field line { stroke: var(--gold); stroke-width: .5; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw .9s ease forwards; }
+  .field line.now { animation: none; stroke-dashoffset: 0; }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  .star { position: absolute; width: 46px; height: 46px; margin: -23px 0 0 -23px; padding: 0; border: none; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent;
+    opacity: var(--dim, 1); transition: opacity .8s ease; }
+  .star i { position: absolute; inset: 0; margin: auto; width: 7px; height: 7px; border-radius: 50%; background: #e9e4ff; opacity: .5; transform: scale(.8);
+    box-shadow: 0 0 6px 1px rgba(233, 228, 255, .5); transition: all .6s cubic-bezier(.2,1.4,.4,1); }
+  .star.next i { opacity: 1; animation: twinkle 1.4s ease-in-out infinite; }
+  .star.next::after { content: ""; position: absolute; inset: 0; margin: auto; width: 14px; height: 14px; border-radius: 50%; border: 1px solid var(--gold); animation: ring 1.8s ease-out infinite; }
+  @keyframes twinkle { 0%,100% { transform: scale(1); } 50% { transform: scale(1.5); } }
+  @keyframes ring { from { transform: scale(.6); opacity: 1; } to { transform: scale(3.2); opacity: 0; } }
+  .star.lit i { width: 9px; height: 9px; opacity: 1; transform: scale(1.15); background: var(--star-lit, #fff8e0); box-shadow: 0 0 10px 3px var(--star-glow, rgba(255, 227, 163, .9)), 0 0 28px 8px var(--star-halo, rgba(255, 200, 120, .35)); }
+  .star.nope i { animation: nope .4s ease; }
+  @keyframes nope { 0%,100% { translate: 0; } 25% { translate: -4px 0; } 75% { translate: 4px 0; } }
+  .st-yes .star i { background: #fff; box-shadow: 0 0 12px 4px rgba(255, 255, 255, .85), 0 0 30px 10px rgba(255, 158, 196, .45); }
+
+  /* ================= 底部的字 ================= */
+  .panel { position: fixed; z-index: 4; left: 0; right: 0; bottom: calc(5vh + env(safe-area-inset-bottom, 0px)); text-align: center; padding: 0 24px; }
+  .panel .hint { font-size: 12px; letter-spacing: .4em; color: var(--ink-soft); }
+  :root[data-lang="en"] .panel .hint { letter-spacing: .14em; font-size: 15px; font-style: italic; }
+  .panel .memory { min-height: 3.2em; margin: 12px auto 10px; max-width: 420px; display: grid; place-items: center;
+    font-family: var(--display); font-size: clamp(20px, 5.6vw, 26px); line-height: 1.6; letter-spacing: var(--ls); color: var(--gold); overflow-wrap: anywhere; }
+  :root[data-lang="en"] .panel .memory { font-size: clamp(24px, 6.6vw, 32px); font-style: italic; line-height: 1.3; }
+  .panel .memory span { animation: rise 1s ease both; }
+  @keyframes rise { from { opacity: 0; transform: translateY(8px); filter: blur(4px); } to { opacity: 1; transform: none; filter: none; } }
+  .panel .count { font-family: "Cormorant Garamond", serif; font-size: 15px; letter-spacing: .3em; color: var(--ink-soft); }
+  .panel .skip { margin-top: 14px; font: inherit; font-size: 12px; color: var(--ink-soft); background: none; border: none; text-decoration: underline dotted; text-underline-offset: 3px; cursor: pointer; }
+
+  /* ================= 卡片（告白 / 答应后） ================= */
+  .card { position: fixed; z-index: 6; left: 50%; bottom: calc(3vh + env(safe-area-inset-bottom, 0px)); width: min(92vw, 440px); transform: translate(-50%, 16px);
+    padding: 24px 22px 22px; text-align: center; border-radius: 24px; background: var(--glass); border: 1px solid var(--glass-line);
+    -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: 0 30px 60px rgba(4, 2, 20, .45); }
+  .st-ask #ask, .st-yes #yes { transform: translate(-50%, 0); }
+  .eyebrow { font-size: 11px; letter-spacing: .5em; color: var(--gold); margin-bottom: 10px; }
+  :root[data-lang="en"] .eyebrow { letter-spacing: .22em; font-size: 13px; text-transform: uppercase; }
+  .eyebrow::before, .eyebrow::after { content: "✦"; margin: 0 .8em; font-size: 9px; opacity: .8; letter-spacing: 0; }
+  h1 { margin: 0 0 10px; font-family: var(--display); font-weight: 400; font-size: clamp(27px, 7.4vw, 36px); line-height: 1.4; letter-spacing: var(--ls); overflow-wrap: anywhere; text-wrap: balance; }
+  :root[data-lang="en"] h1 { font-size: clamp(32px, 8.8vw, 44px); font-weight: 600; font-style: italic; line-height: 1.1; }
+  h1 em, .sub em { font-style: normal; color: var(--gold); text-shadow: 0 0 18px rgba(255, 210, 120, .75); }
+  :root[data-lang="en"] h1 em { font-style: italic; }
+  .sub { margin: 0 0 18px; min-height: 1.8em; font-size: 14px; line-height: 1.9; color: var(--ink-soft); overflow-wrap: anywhere; }
+  :root[data-lang="en"] .sub { font-size: 18px; line-height: 1.5; }
+  .sub.swap { animation: rise .7s ease both; }
+  .row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .btn { font-family: var(--display); font-size: 19px; letter-spacing: var(--ls); border-radius: 999px; padding: 12px 30px; cursor: pointer; border: 1px solid transparent;
+    transition: transform .3s cubic-bezier(.2,1.4,.4,1), background .4s, color .4s, box-shadow .4s; -webkit-user-select: none; user-select: none; }
+  :root[data-lang="en"] .btn { font-size: 22px; font-weight: 600; font-style: italic; padding: 10px 30px; }
+  .btn:active { transform: scale(.95); }
+  .btn:focus-visible, .star:focus-visible, .seed:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+  .btn-yes { color: #2a1640; background: linear-gradient(180deg, #fff1c9, var(--gold-2)); box-shadow: 0 8px 26px rgba(245, 197, 107, .45), inset 0 1px 0 rgba(255,255,255,.7); }
+  .btn-no { color: var(--ink); background: rgba(255,255,255,.04); border-color: rgba(236, 228, 255, .35); }
+  .btn-no.btn-yes { border-color: transparent; color: #2a1640; }
+  #yes .when { font-family: "Cormorant Garamond", serif; font-size: 14px; letter-spacing: .3em; color: var(--gold); margin-bottom: 8px; }
+  #yes .sign { margin: 6px 0 4px; font-family: var(--display); font-size: 18px; color: var(--ink); letter-spacing: var(--ls); }
+  :root[data-lang="en"] #yes .sign { font-size: 24px; font-style: italic; }
+  .again { margin-top: 10px; font: inherit; font-size: 12px; color: var(--ink-soft); background: none; border: none; text-decoration: underline dotted; text-underline-offset: 3px; cursor: pointer; }
+  :root[data-lang="en"] .again { font-size: 15px; }
+
+  @media (min-width: 900px) {
+    .st-ask, .st-yes { --fw: min(40vw, 62vh, 460px); }
+    .st-ask .field, .st-yes .field { left: 30%; top: 50%; transform: translate(-50%, -50%); }
+    .card { left: 70%; bottom: 50%; transform: translate(-50%, calc(50% + 16px)); }
+    .st-ask #ask, .st-yes #yes { transform: translate(-50%, 50%); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .seed::before, .seed::after, .star.next i, .star.next::after, .cover .hint, .st-yes #heartFill { animation: none !important; }
+    .field line { animation: none; stroke-dashoffset: 0; }
+    .intro p { filter: none; }
+  }
+</style>
+</head>
+<body class="st-cover">
+
+<div class="dawn" aria-hidden="true"></div>
+<canvas id="sky" aria-hidden="true"></canvas>
+<div class="toLine layer" id="toLine"></div>
+
+<!-- 开场：屏幕中间只有一颗星，碰一下音乐响、星星炸开 -->
+<div class="cover" id="cover">
+  <div class="for" id="coverFor"></div>
+  <button class="seed" id="seed" type="button"></button>
+  <div class="hint" id="coverHint"></div>
+</div>
+
+<section class="intro layer" id="intro">
+  <div id="introLines"></div>
+  <button class="btn btn-yes go" id="go" type="button"></button>
+</section>
+
+<div class="field layer" id="field">
+  <svg viewBox="0 0 100 100" aria-hidden="true">
+    <defs>
+      <radialGradient id="heartGrad" cx="50%" cy="42%" r="62%">
+        <stop offset="0" stop-color="#ffe3f0"/><stop offset=".55" stop-color="#ff9ec4" stop-opacity=".55"/><stop offset="1" stop-color="#ff7fb0" stop-opacity="0"/>
+      </radialGradient>
+      <clipPath id="heartClip"><path id="heartClipPath"/></clipPath>
+      <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+        <feGaussianBlur stdDeviation=".7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+      </filter>
+    </defs>
+    <path id="heartFill" fill="url(#heartGrad)"/>
+    <image id="heartPhoto" x="7" y="10" width="86" height="81" preserveAspectRatio="xMidYMid slice" clip-path="url(#heartClip)"/>
+    <g class="lines" id="lines" filter="url(#glow)"></g>
+  </svg>
+  <div id="stars"></div>
+</div>
+
+<section class="panel layer" id="panel">
+  <div class="hint" id="starsHint"></div>
+  <div class="memory" id="memory"></div>
+  <div class="count" id="count"></div>
+  <button class="skip" id="skip" type="button"></button>
+</section>
+
+<section class="card layer" id="ask">
+  <div class="eyebrow" id="askEyebrow"></div>
+  <h1 id="question"></h1>
+  <p class="sub" id="plea"></p>
+  <div class="row">
+    <button class="btn btn-yes" id="yesBtn" type="button"></button>
+    <button class="btn btn-no" id="noBtn" type="button"></button>
+  </div>
+</section>
+
+<section class="card layer" id="yes">
+  <div class="when" id="since"></div>
+  <h1 id="yesTitle"></h1>
+  <p class="sub" id="yesText"></p>
+  <div class="sign" id="sign"></div>
+  <button class="again" id="again" type="button"></button>
+</section>
+
+<!-- JTS:DATA -->
+<script src="../../shared/runtime.js"></script>
+<script src="schema.js"></script>
+<script>
+(function () {
+  const F = JTS.load();
+  const L = JTS.L, reduce = JTS.reduce;
+  const R = (s) => JTS.rich(s, { to: F.to, from: F.from, role: F.role });
+  const $ = (id) => document.getElementById(id);
+  const P = JTS.preview;
+  const SAVE_KEY = 'jts-stars:' + F.to + ':' + F.from;
+  const wait = (ms) => new Promise((r) => setTimeout(r, P || reduce ? 0 : ms));
+
+  // ---------- 文字 ----------
+  document.title = L('致 ', 'For ') + F.to;
+  $('coverFor').textContent = L('致 ', 'For ') + F.to;
+  $('coverHint').textContent = L('轻触这颗星', 'Touch the star');
+  $('seed').setAttribute('aria-label', L('开始', 'Begin'));
+  $('toLine').textContent = L('致 ', 'For ') + F.to;
+  const lines = (F.introLines || []).filter(Boolean);
+  $('introLines').innerHTML = lines.map((l) => '<p>' + JTS.esc(l) + '</p>').join('');
+  $('go').textContent = F.goLabel;
+  $('starsHint').textContent = F.starsHint;
+  $('skip').textContent = L('直接看最后一颗 ›', 'Skip to the last star ›');
+  $('askEyebrow').textContent = F.askEyebrow;
+  $('question').innerHTML = R(F.question);
+  $('yesBtn').textContent = F.yesLabel;
+  $('noBtn').textContent = F.noLabel;
+  $('yesTitle').innerHTML = R(F.yesTitle);
+  $('yesText').innerHTML = R(F.yesText);
+  $('sign').textContent = '—— ' + F.from;
+  $('again').textContent = L('再看一次', 'Watch again');
+
+  function stage(name) {
+    document.body.className = document.body.className.replace(/\bst-\w+/g, '').trim() + ' st-' + name;
+  }
+
+  // ---------- 心形星座 ----------
+  // 心形曲线 x = 16sin³t, y = 13cost − 5cos2t − 2cos3t − cos4t，换算到 0–100 的画布里
+  const heart = (t) => {
+    const x = 16 * Math.pow(Math.sin(t), 3);
+    const y = 13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t);
+    return [50 + x * 2.65, 44 - y * 2.65];
+  };
+  let outline = '';
+  for (let k = 0; k <= 120; k++) { const [x, y] = heart(Math.PI * 2 * k / 120); outline += (k ? 'L' : 'M') + x.toFixed(2) + ' ' + y.toFixed(2); }
+  outline += 'Z';
+  $('heartFill').setAttribute('d', outline);
+  $('heartClipPath').setAttribute('d', outline);
+  if (F.photo) $('heartPhoto').setAttribute('href', F.photo); else $('heartPhoto').remove();
+
+  const memories = (F.memories || []).filter(Boolean).slice(0, 10);
+  const MIN = { infinity: 10, moon: 7 }[F.shape] || 6;   // 星太少连不成形状：心 6 颗，无限 10 颗，月亮 7 颗
+  while (memories.length < MIN) memories.push('♥');
+  const N = memories.length;
+  // 一颗心至少要 6 个点才认得出来：中间凹处、两个心顶、两边最宽处、心尖。
+  // 回忆多于 6 条时，多出来的星星补进最长的那几段弧里。
+  // 顺序：从凹处出发，顺时针走右边 → 心尖 → 左边回来
+  const SAMPLES = 400, arc = [0];
+  let tTop = 0, tWide = 0;
+  for (let k = 1; k <= SAMPLES; k++) {
+    const a = heart(Math.PI * (k - 1) / SAMPLES), b = heart(Math.PI * k / SAMPLES);
+    arc.push(arc[k - 1] + Math.hypot(b[0] - a[0], b[1] - a[1]));
+    if (b[1] < heart(tTop)[1] && k < SAMPLES / 2) tTop = Math.PI * k / SAMPLES;   // 画布里 y 越小越高
+    if (b[0] > heart(tWide)[0]) tWide = Math.PI * k / SAMPLES;
+  }
+  const A = (t) => arc[Math.round(t / Math.PI * SAMPLES)];
+  const tAtLen = (l) => Math.PI * Math.max(0, arc.findIndex((v) => v >= l)) / SAMPLES;
+  function halfTs(extra) {
+    const anchors = [0, tTop, tWide, Math.PI], cnt = [0, 0, 0];
+    const seg = [0, 1, 2].map((i) => A(anchors[i + 1]) - A(anchors[i]));
+    for (let e = 0; e < extra; e++) {
+      let best = 0;
+      for (let i = 1; i < 3; i++) if (seg[i] / (cnt[i] + 1) > seg[best] / (cnt[best] + 1)) best = i;
+      cnt[best] += 1;
+    }
+    const ts = [];
+    for (let i = 0; i < 3; i++) {
+      const a0 = A(anchors[i]), a1 = A(anchors[i + 1]);
+      for (let j = 1; j <= cnt[i]; j++) ts.push(tAtLen(a0 + (a1 - a0) * j / (cnt[i] + 1)));
+      if (i < 2) ts.push(anchors[i + 1]);
+    }
+    return ts;
+  }
+  const extra = N - 6, rightTs = halfTs(Math.ceil(extra / 2)), leftTs = halfTs(Math.floor(extra / 2));
+  let pts = [heart(0), ...rightTs.map(heart), heart(Math.PI), ...leftTs.reverse().map((t) => heart(-t))];
+
+  // ---------- 其他形状：星星、无限、戒指、月亮、钻石 ----------
+  // 有角的（星星、钻石）：角上一定有星，多出来的补在最长的边上；圆滑的：沿着线平均放
+  const dist = (p, q) => Math.hypot(q[0] - p[0], q[1] - p[1]);
+  const lerp = (p, q, k) => [p[0] + (q[0] - p[0]) * k, p[1] + (q[1] - p[1]) * k];
+  const pathOf = (poly) => 'M' + poly.map((p) => p[0].toFixed(2) + ' ' + p[1].toFixed(2)).join('L') + 'Z';
+  function evenly(poly, n, shift = 0) {   // shift：整体往前挪几分之一格（0–1）
+    const L = [0];
+    poly.forEach((p, i) => L.push(L[i] + dist(p, poly[(i + 1) % poly.length])));
+    const out = [];
+    for (let k = 0, i = 0; k < n; k++) {
+      const want = L[poly.length] * (k + shift) / n;
+      while (L[i + 1] < want) i++;
+      out.push(lerp(poly[i], poly[(i + 1) % poly.length], (want - L[i]) / ((L[i + 1] - L[i]) || 1)));
+    }
+    return out;
+  }
+  function corners(verts, n) {
+    const m = verts.length, len = verts.map((v, i) => dist(v, verts[(i + 1) % m])), cnt = verts.map(() => 0);
+    for (let e = 0; e < n - m; e++) { let best = 0; for (let i = 1; i < m; i++) if (len[i] / (cnt[i] + 1) > len[best] / (cnt[best] + 1)) best = i; cnt[best] += 1; }
+    const out = [];
+    verts.forEach((v, i) => { out.push(v); for (let j = 1; j <= cnt[i]; j++) out.push(lerp(v, verts[(i + 1) % m], j / (cnt[i] + 1))); });
+    return out;
+  }
+  const circle = (c, r, a0, a1, steps) => Array.from({ length: steps + 1 }, (_, k) => { const a = a0 + (a1 - a0) * k / steps; return [c[0] + r * Math.cos(a), c[1] + r * Math.sin(a)]; });
+  const SHAPES = {
+    star() {   // 五角星一笔画：隔一个角连一次
+      const v = [0, 1, 2, 3, 4].map((k) => { const a = (-90 + 72 * k) * Math.PI / 180; return [50 + 41 * Math.cos(a), 52 + 41 * Math.sin(a)]; });
+      const poly = [0, 2, 4, 1, 3].map((k) => v[k]);
+      return { path: pathOf(poly), pts: corners(poly, N) };
+    },
+    diamond() {
+      const poly = [[29, 24], [71, 24], [89, 42], [50, 88], [11, 42]];
+      return { path: pathOf(poly), pts: corners(poly, N) };
+    },
+    infinity() {   // 双纽线，从右边那圈的尖端开始
+      const poly = Array.from({ length: 240 }, (_, k) => { const t = Math.PI * 2 * k / 240, d = 1 + Math.sin(t) ** 2; return [50 + 44 * Math.cos(t) / d, 48 + 58 * Math.sin(t) * Math.cos(t) / d]; });
+      return { path: pathOf(poly), pts: evenly(poly, N, 0.25) };   // 挪四分之一格：不会有两颗星叠在中间交叉的地方
+    },
+    ring() {   // 从最上面开始，顺时针
+      const poly = circle([50, 50], 36, -Math.PI / 2, Math.PI * 1.5, 240).slice(0, -1);
+      return { path: pathOf(poly), pts: evenly(poly, N) };
+    },
+    moon() {   // 月牙：大圆减掉右上角一个小圆。先走大圆外侧，再沿小圆回来
+      const c1 = [48, 50], r1 = 38, c2 = [66, 40], r2 = 31;
+      const d = dist(c1, c2), a = (r1 * r1 - r2 * r2 + d * d) / (2 * d), h = Math.sqrt(r1 * r1 - a * a);
+      const ux = (c2[0] - c1[0]) / d, uy = (c2[1] - c1[1]) / d, m = [c1[0] + a * ux, c1[1] + a * uy];
+      const tipA = [m[0] - h * uy, m[1] + h * ux], tipB = [m[0] + h * uy, m[1] - h * ux];
+      const ang = (c, p) => Math.atan2(p[1] - c[1], p[0] - c[0]);
+      let o0 = ang(c1, tipA), o1 = ang(c1, tipB); if (o1 < o0) o1 += Math.PI * 2;   // 大圆：A → B 走远离小圆的那边
+      let i0 = ang(c2, tipB), i1 = ang(c2, tipA); if (i1 > i0) i1 -= Math.PI * 2;   // 小圆：B → A 走靠近大圆的那边
+      const poly = circle(c1, r1, o0, o1, 160).concat(circle(c2, r2, i0, i1, 120).slice(1, -1));
+      return { path: pathOf(poly), pts: evenly(poly, N) };
+    },
+  };
+  if (SHAPES[F.shape]) {
+    const sh = SHAPES[F.shape]();
+    pts = sh.pts; outline = sh.path;
+    $('heartFill').setAttribute('d', outline);
+    $('heartClipPath').setAttribute('d', outline);
+  }
+  const field = $('field'), linesG = $('lines'), starsBox = $('stars');
+  const starEls = pts.map(([x, y], k) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'star';
+    b.style.left = x + '%'; b.style.top = y + '%';
+    b.setAttribute('aria-label', JTS.Lf('第 {n} 颗星', 'Star {n}', { n: k + 1 }));
+    b.innerHTML = '<i></i>';
+    b.addEventListener('click', () => tapStar(k));
+    starsBox.appendChild(b);
+    return b;
+  });
+  function link(a, b, instant) {
+    const l = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+    l.setAttribute('x1', pts[a][0]); l.setAttribute('y1', pts[a][1]);
+    l.setAttribute('x2', pts[b][0]); l.setAttribute('y2', pts[b][1]);
+    l.setAttribute('pathLength', '1');
+    if (instant || reduce) l.classList.add('now');
+    linesG.appendChild(l);
+  }
+  let next = 0;
+  function paintNext() { starEls.forEach((s, k) => s.classList.toggle('next', k === next)); }
+  function showMemory(k) {
+    $('memory').innerHTML = '<span>' + JTS.esc(memories[k]) + '</span>';
+    $('count').textContent = (k + 1) + ' / ' + N;
+  }
+  async function tapStar(k) {
+    if (k !== next) {
+      const s = starEls[k];
+      s.classList.remove('nope'); void s.offsetWidth; s.classList.add('nope');
+      return;
+    }
+    starEls[k].classList.add('lit');
+    if (k > 0) link(k - 1, k);
+    showMemory(k);
+    const r = starEls[k].getBoundingClientRect();
+    sparkle(r.left + r.width / 2, r.top + r.height / 2, 16);
+    next += 1;
+    paintNext();
+    if (next === N) {
+      await wait(700);
+      link(N - 1, 0);
+      await wait(900);
+      field.classList.add('complete');
+      await wait(2200);
+      ask();
+    }
+  }
+  function lightAll() {
+    starEls.forEach((s) => s.classList.add('lit'));
+    linesG.innerHTML = '';
+    for (let k = 0; k < N; k++) link(k, (k + 1) % N, true);
+    next = N; paintNext();
+    field.classList.add('complete');
+  }
+  $('skip').addEventListener('click', () => { lightAll(); ask(); });
+
+  // ---------- 告白 ----------
+  const pleas = (F.pleas || []).filter(Boolean);
+  let presses = 0;
+  function ask() { stage('ask'); }
+  $('noBtn').addEventListener('click', () => {
+    const no = $('noBtn');
+    if (no.classList.contains('btn-yes')) { accept(); return; }
+    presses += 1;
+    fallingStar();
+    field.style.setProperty('--dim', Math.max(0.35, 1 - presses * 0.16).toFixed(2));
+    const plea = $('plea');
+    plea.textContent = pleas[presses - 1] || '';
+    plea.classList.remove('swap'); void plea.offsetWidth; plea.classList.add('swap');
+    if (presses >= pleas.length) { no.textContent = F.yesLabel; no.classList.add('btn-yes'); }
+  });
+  $('yesBtn').addEventListener('click', () => accept());
+
+  function accept(restored) {
+    const saved = JTS.store.get(SAVE_KEY);
+    const date = (saved && saved.date) || JTS.today();
+    if (!saved) JTS.store.set(SAVE_KEY, { date });
+    $('since').textContent = L('始于 ', 'Since ') + date;
+    field.style.removeProperty('--dim');
+    stage('yes');
+    if (!restored) JTS.answer();
+    document.body.classList.add('is-dawn');
+    document.querySelector('meta[name="theme-color"]').setAttribute('content', '#d77a9f');
+    setTimeout(() => {
+      const r = field.getBoundingClientRect();
+      burst(r.left + r.width / 2, r.top + r.height * 0.45, restored ? 60 : 160);
+    }, P ? 0 : 500);
+  }
+  $('again').addEventListener('click', () => { location.hash = 'again'; location.reload(); });
+
+  // ---------- 开场 → 序 → 星星 ----------
+  JTS.music.init(JTS.musicCfg);
+  const cover = $('cover');
+  let opened = false;
+  async function openCover() {
+    if (opened) return;
+    opened = true;
+    JTS.music.start();
+    cover.classList.add('gone');
+    const r = $('seed').getBoundingClientRect();
+    sparkle(r.left + r.width / 2, r.top + r.height / 2, 40);
+    setTimeout(() => cover.remove(), 1600);
+    await wait(900);
+    if (JTS.store.get(SAVE_KEY) && !replaying) { lightAll(); accept(true); return; }
+    intro();
+  }
+  $('seed').addEventListener('click', openCover);
+  cover.addEventListener('click', openCover);
+
+  async function intro() {
+    stage('intro');
+    const ps = $('introLines').querySelectorAll('p');
+    for (const p of ps) { p.classList.add('on'); await wait(1700); }
+    $('go').classList.add('on');
+  }
+  // 等不及的话点一下屏幕，句子全部出来
+  $('intro').addEventListener('click', (e) => {
+    if (e.target.id === 'go') return;
+    $('introLines').querySelectorAll('p').forEach((p) => p.classList.add('on'));
+    $('go').classList.add('on');
+  });
+  $('go').addEventListener('click', () => {
+    stage('stars');
+    paintNext();
+    $('memory').innerHTML = '';
+    $('count').textContent = '0 / ' + N;
+  });
+
+  // ================= 夜空（canvas） =================
+  const cv = $('sky'), cx = cv.getContext('2d');
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  let W = 0, H = 0, bg = [], trails = [], dots = [];
+  function size() {
+    W = cv.width = Math.round(innerWidth * dpr); H = cv.height = Math.round(innerHeight * dpr);
+    const count = Math.round(Math.min(320, (innerWidth * innerHeight) / 2600));
+    bg = Array.from({ length: count }, () => ({
+      x: Math.random() * W, y: Math.random() * H * 0.92, r: (Math.random() < 0.12 ? 1.6 : 0.5 + Math.random() * 0.9) * dpr,
+      a: 0.25 + Math.random() * 0.6, sp: 0.6 + Math.random() * 2.2, ph: Math.random() * 6.28,
+    }));
+  }
+  addEventListener('resize', size);
+  size();
+  function shoot(x, y, ang, speed, len, warm) {
+    trails.push({ x: x * dpr, y: y * dpr, vx: Math.cos(ang) * speed * dpr, vy: Math.sin(ang) * speed * dpr, len, life: 1, warm });
+  }
+  function fallingStar() {
+    if (reduce) return;
+    shoot(innerWidth * (0.3 + Math.random() * 0.6), innerHeight * (0.05 + Math.random() * 0.2), Math.PI * (0.62 + Math.random() * 0.1), 15, 14, false);
+  }
+  const COLORS = ['#ffe3a3', '#fff6dd', '#ff9ec4', '#ffc9de', '#d9c8ff'];
+  function sparkle(x, y, n) {
+    if (reduce) return;
+    for (let k = 0; k < n; k++) {
+      const a = Math.random() * 6.28, s = 0.6 + Math.random() * 2.6;
+      dots.push({ x: x * dpr, y: y * dpr, vx: Math.cos(a) * s * dpr, vy: Math.sin(a) * s * dpr, g: 0.01 * dpr, life: 1, fade: 0.012 + Math.random() * 0.012,
+        r: (1 + Math.random() * 1.8) * dpr, c: COLORS[k % 3 === 0 ? 2 : (k % 2)], heart: false });
+    }
+  }
+  function burst(x, y, n) {
+    if (reduce) return;
+    for (let k = 0; k < n; k++) {
+      const a = Math.random() * 6.28, s = 2 + Math.random() * 7;
+      dots.push({ x: x * dpr, y: y * dpr, vx: Math.cos(a) * s * dpr, vy: Math.sin(a) * s * dpr - 2 * dpr, g: 0.06 * dpr, life: 1, fade: 0.006 + Math.random() * 0.008,
+        r: (2 + Math.random() * 3.5) * dpr, c: COLORS[Math.floor(Math.random() * COLORS.length)], heart: Math.random() < 0.4 });
+    }
+  }
+  function drawHeart(x, y, s) {
+    cx.beginPath();
+    cx.moveTo(x, y + s * 0.3);
+    cx.bezierCurveTo(x - s * 1.1, y - s * 0.4, x - s * 0.5, y - s * 1.2, x, y - s * 0.5);
+    cx.bezierCurveTo(x + s * 0.5, y - s * 1.2, x + s * 1.1, y - s * 0.4, x, y + s * 0.3);
+    cx.fill();
+  }
+  let skyAlpha = 1, nextShoot = performance.now() + 4000;
+  function frame(now) {
+    requestAnimationFrame(frame);
+    cx.clearRect(0, 0, W, H);
+    const dawn = document.body.classList.contains('is-dawn');
+    skyAlpha += ((dawn ? 0.35 : 1) - skyAlpha) * 0.01;
+    const t = now / 1000;
+    for (const s of bg) {
+      const tw = reduce ? 1 : 0.65 + 0.35 * Math.sin(t * s.sp + s.ph);
+      cx.globalAlpha = s.a * tw * skyAlpha;
+      cx.fillStyle = '#f1ecff';
+      cx.beginPath(); cx.arc(s.x, s.y, s.r, 0, 6.283); cx.fill();
+    }
+    // 偶尔自己划过一颗流星
+    if (!reduce && now > nextShoot) {
+      shoot(Math.random() * innerWidth, Math.random() * innerHeight * 0.3, Math.PI * (0.15 + Math.random() * 0.2), 11, 10, false);
+      nextShoot = now + 5000 + Math.random() * 6000;
+    }
+    trails = trails.filter((p) => p.life > 0);
+    for (const p of trails) {
+      const tx = p.x - p.vx * p.len, ty = p.y - p.vy * p.len;
+      const g = cx.createLinearGradient(p.x, p.y, tx, ty);
+      g.addColorStop(0, 'rgba(255, 246, 221,' + p.life + ')'); g.addColorStop(1, 'rgba(255, 246, 221, 0)');
+      cx.globalAlpha = 1; cx.strokeStyle = g; cx.lineWidth = 2 * dpr; cx.lineCap = 'round';
+      cx.beginPath(); cx.moveTo(p.x, p.y); cx.lineTo(tx, ty); cx.stroke();
+      p.x += p.vx; p.y += p.vy; p.life -= 0.018;
+    }
+    dots = dots.filter((d) => d.life > 0);
+    for (const d of dots) {
+      d.vx *= 0.985; d.vy = d.vy * 0.985 + d.g; d.x += d.vx; d.y += d.vy; d.life -= d.fade;
+      cx.globalAlpha = Math.max(0, d.life);
+      cx.fillStyle = d.c;
+      if (d.heart) drawHeart(d.x, d.y, d.r * 1.6);
+      else { cx.beginPath(); cx.arc(d.x, d.y, d.r, 0, 6.283); cx.fill(); }
+    }
+    cx.globalAlpha = 1;
+  }
+  requestAnimationFrame(frame);
+
+  // ---------- 从头再看 / 编辑器预览 ----------
+  const replaying = location.hash === '#again';
+  if (replaying) history.replaceState(null, '', location.pathname + location.search);
+  if (P && P.step && P.step !== 'cover') {
+    cover.remove();
+    if (P.step === 'intro') { stage('intro'); $('introLines').querySelectorAll('p').forEach((p) => p.classList.add('on')); $('go').classList.add('on'); }
+    else if (P.step === 'stars') { $('go').click(); tapStar(0); }
+    else if (P.step === 'ask') { lightAll(); ask(); }
+    else if (P.step === 'yes') { lightAll(); accept(true); }
+  }
+})();
+</script>
+</body>
+</html>

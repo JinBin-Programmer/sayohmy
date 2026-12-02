@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Birthday Party</title>
+<meta name="theme-color" content="#fff4d6">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cellipse cx='20' cy='16' rx='11' ry='13' fill='%23ff6b8b'/%3E%3Cpath d='M20 29 q-2 5 1 9' stroke='%239a8fa8' fill='none'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800;900&family=ZCOOL+KuaiLe&display=swap">
+<link rel="stylesheet" href="../../shared/runtime.css">
+<style>
+  :root {
+    --bg-a: #fff4d6; --bg-b: #ffe0ec; --card: #ffffff; --field: #fff; --ink: #3b2e4a; --soft: #8a7d99; --line: rgba(59, 46, 74, .12);
+    --c1: #ff6b8b; --c2: #ffc145; --c3: #4cc9f0;
+    --display: "ZCOOL KuaiLe", "Fredoka", "PingFang SC", sans-serif;
+    --body: "Nunito", "PingFang SC", "Microsoft YaHei", sans-serif;
+    --music-fg: #3b2e4a; --music-bg: rgba(255,255,255,.7); --music-line: rgba(59, 46, 74, .2);
+  }
+  :root[data-lang="en"] { --display: "Fredoka", "ZCOOL KuaiLe", sans-serif; }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; color: var(--ink); font-family: var(--body); -webkit-tap-highlight-color: transparent; overflow-x: hidden;
+    background: radial-gradient(circle, color-mix(in srgb, var(--c2) 22%, transparent) 2px, transparent 2.5px) 0 0 / 26px 26px, linear-gradient(160deg, var(--bg-a), var(--bg-b)); background-attachment: fixed; }
+  body.locked { overflow: hidden; height: 100vh; }
+  h1, h2 { font-family: var(--display); font-weight: 700; margin: 0; overflow-wrap: anywhere; }
+
+  /* ================= 封面：太阳光 + 图案 + 大数字 ================= */
+  .cover { position: fixed; inset: 0; z-index: 40; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; text-align: center; padding: 24px; overflow: hidden;
+    background: linear-gradient(160deg, var(--bg-a), var(--bg-b)); transition: opacity .8s ease, visibility 0s .8s; }
+  .cover.gone { opacity: 0; visibility: hidden; pointer-events: none; }
+  .burst { position: absolute; left: 50%; top: 50%; width: 180vmax; aspect-ratio: 1; transform: translate(-50%, -50%); pointer-events: none; opacity: .5;
+    background: repeating-conic-gradient(from 0deg, color-mix(in srgb, var(--c2) 35%, transparent) 0 9deg, transparent 9deg 18deg); animation: spin 40s linear infinite; }
+  @keyframes spin { to { rotate: 360deg; } }
+  .cover > *:not(.burst) { position: relative; }
+  .cover .eyebrow { font-weight: 900; font-size: 13px; letter-spacing: .3em; text-transform: uppercase; color: var(--c1); }
+  .cover h1 { font-size: clamp(32px, 9.5vw, 50px); line-height: 1.12; max-width: 420px; text-shadow: 0 3px 0 rgba(255,255,255,.7); }
+  .art { position: relative; width: min(62vw, 250px); border: none; background: none; padding: 0; cursor: pointer; margin: 8px 0; animation: float 3s ease-in-out infinite; }
+  .art svg { width: 100%; display: block; filter: drop-shadow(0 16px 24px rgba(59, 46, 74, .2)); }
+  @keyframes float { 0%, 100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-10px) rotate(2deg); } }
+  .art.pop { animation: shake .45s ease, gone .35s ease .45s forwards; }
+  @keyframes shake { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-9deg) scale(1.06); } 50% { transform: rotate(8deg) scale(1.1); } 75% { transform: rotate(-4deg) scale(1.14); } }
+  @keyframes gone { to { transform: scale(1.7); opacity: 0; } }
+  /* 金箔数字气球 */
+  .num { position: absolute; right: -14%; top: -10%; font-family: "Fredoka", sans-serif; font-weight: 700; font-size: clamp(76px, 24vw, 110px); line-height: 1; color: transparent;
+    background: linear-gradient(160deg, #fff6d6 0%, #f7c948 30%, #d99a1b 55%, #ffe9a8 75%, #c98a10 100%); -webkit-background-clip: text; background-clip: text;
+    -webkit-text-stroke: 2px rgba(150, 95, 10, .35); filter: drop-shadow(0 8px 10px rgba(150, 95, 10, .3)); animation: float 3.4s ease-in-out .4s infinite; pointer-events: none; }
+  .tap { font-weight: 800; font-size: 15px; color: var(--ink); background: color-mix(in srgb, var(--card) 80%, transparent); padding: 8px 16px; border-radius: 999px; animation: nudge 1.6s ease-in-out infinite; }
+  @keyframes nudge { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+
+  /* ================= 彩旗 ================= */
+  .bunting { position: absolute; left: 0; right: 0; top: 0; height: 80px; pointer-events: none; }
+  .bunting svg { width: 100%; height: 100%; overflow: visible; }
+  .bunting .flag { transform-box: fill-box; transform-origin: 50% 0; animation: sway 3s ease-in-out infinite; }
+  @keyframes sway { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
+
+  /* ================= 正文 ================= */
+  .page { position: relative; max-width: 520px; margin: 0 auto; padding: calc(84px + env(safe-area-inset-top, 0px)) 16px calc(56px + env(safe-area-inset-bottom, 0px)); display: grid; gap: 26px; }
+  .page > section { min-width: 0; }
+  section { opacity: 0; transform: translateY(24px) scale(.98); transition: opacity .8s ease, transform .8s cubic-bezier(.2, 1.3, .4, 1); }
+  section.on { opacity: 1; transform: none; }
+  /* 入场券 */
+  .ticket { position: relative; display: grid; grid-template-columns: 54px 1fr; background: var(--card); border-radius: 20px; box-shadow: 0 18px 40px rgba(59, 46, 74, .16);
+    -webkit-mask: radial-gradient(circle 13px at 54px 0, transparent 98%, #000) top / 100% 51% no-repeat, radial-gradient(circle 13px at 54px 100%, transparent 98%, #000) bottom / 100% 51% no-repeat;
+    mask: radial-gradient(circle 13px at 54px 0, transparent 98%, #000) top / 100% 51% no-repeat, radial-gradient(circle 13px at 54px 100%, transparent 98%, #000) bottom / 100% 51% no-repeat; }
+  .stub { background: var(--c1); color: #fff; border-radius: 20px 0 0 20px; display: flex; align-items: center; justify-content: center; border-right: 3px dashed rgba(255,255,255,.7); }
+  .stub span { writing-mode: vertical-rl; transform: rotate(180deg); font-family: "Fredoka", sans-serif; font-weight: 700; font-size: 17px; letter-spacing: .3em; white-space: nowrap; }
+  .tmain { padding: 24px 18px 20px; text-align: center; min-width: 0; }
+  .tmain .eyebrow { font-weight: 900; font-size: 12px; letter-spacing: .3em; text-transform: uppercase; color: var(--c1); }
+  .tmain h1 { margin: 8px 0 10px; font-size: clamp(30px, 9vw, 42px); line-height: 1.12; }
+  .tmain h1 em { font-style: normal; color: var(--c1); }
+  .tmain .invite { margin: 0 0 16px; color: var(--soft); line-height: 1.7; font-size: 16px; overflow-wrap: anywhere; }
+  .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .tiles div { border-radius: 14px; padding: 10px 4px; color: #fff; display: grid; gap: 2px; }
+  .tiles div:nth-child(1) { background: var(--c1); } .tiles div:nth-child(2) { background: var(--c2); color: #3b2e4a; } .tiles div:nth-child(3) { background: var(--c3); }
+  .tiles small { font-weight: 800; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; opacity: .9; }
+  .tiles b { font-family: "Fredoka", sans-serif; font-size: 22px; line-height: 1.1; }
+  .barcode { margin-top: 16px; height: 34px; background: repeating-linear-gradient(90deg, var(--ink) 0 2px, transparent 2px 4px, var(--ink) 4px 7px, transparent 7px 9px, var(--ink) 9px 10px, transparent 10px 14px); opacity: .7; border-radius: 3px; }
+  /* 倒数：四个气球 */
+  .count { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  .count div { position: relative; aspect-ratio: .82; border-radius: 50% 50% 46% 46% / 55% 55% 45% 45%; display: grid; place-content: center; text-align: center; color: #fff; box-shadow: inset -8px -10px 0 rgba(0,0,0,.08); margin-bottom: 18px; }
+  .count div::before { content: ""; position: absolute; left: 22%; top: 14%; width: 18%; height: 24%; border-radius: 50%; background: rgba(255,255,255,.45); transform: rotate(-20deg); }
+  .count div::after { content: ""; position: absolute; left: 50%; bottom: -18px; width: 1.5px; height: 18px; background: var(--soft); opacity: .6; }
+  .count div:nth-child(1) { background: var(--c1); } .count div:nth-child(2) { background: var(--c2); color: #3b2e4a; } .count div:nth-child(3) { background: var(--c3); } .count div:nth-child(4) { background: color-mix(in srgb, var(--c1) 50%, var(--c3)); }
+  .count b { font-family: "Fredoka", sans-serif; font-size: clamp(24px, 7.4vw, 32px); line-height: 1; }
+  .count small { font-size: 10px; font-weight: 800; letter-spacing: .06em; }
+  .countDone { text-align: center; font-family: var(--display); font-size: 30px; color: var(--c1); }
+  /* 详情：一张张贴纸 */
+  .secTitle { text-align: center; font-size: clamp(28px, 8vw, 36px); margin-bottom: 14px; }
+  .secTitle::after { content: ""; display: block; width: 70px; height: 8px; margin: 6px auto 0; border-radius: 8px; background: repeating-linear-gradient(90deg, var(--c1) 0 14px, var(--c2) 14px 28px, var(--c3) 28px 42px); }
+  .stickers { display: grid; gap: 14px; }
+  .sticker { position: relative; background: var(--card); border-radius: 20px; padding: 18px 16px 16px 72px; box-shadow: 0 10px 24px rgba(59, 46, 74, .1); border: 3px solid var(--k); transform: rotate(var(--t)); }
+  .sticker:nth-child(1) { --k: var(--c1); --t: -1deg; } .sticker:nth-child(2) { --k: var(--c3); --t: .8deg; } .sticker:nth-child(3) { --k: var(--c2); --t: -.6deg; }
+  .sticker .emo { position: absolute; left: 14px; top: 16px; width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; font-size: 26px; background: color-mix(in srgb, var(--k) 18%, var(--card)); }
+  .sticker h3 { margin: 0 0 4px; font-size: 12px; font-weight: 900; letter-spacing: .2em; text-transform: uppercase; color: var(--k); }
+  :root[data-theme="pop"] .sticker:nth-child(3) h3 { color: #d99a1b; }
+  .sticker p { margin: 0 0 2px; line-height: 1.6; overflow-wrap: anywhere; }
+  .sticker .big { font-family: var(--display); font-size: 20px; font-weight: 700; }
+  .btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .btn { display: inline-flex; align-items: center; gap: 6px; font: inherit; font-weight: 800; font-size: 14px; color: var(--ink); background: var(--card); border: 2px solid var(--line); border-radius: 999px; padding: 8px 14px; text-decoration: none; cursor: pointer; }
+  .btn.solid { color: #fff; background: var(--c1); border-color: transparent; }
+  /* 节目：一条桌游小路 */
+  .path { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+  .path li { position: relative; display: grid; grid-template-columns: 56px 1fr; align-items: center; gap: 12px; padding: 10px 0; }
+  .path li i { width: 50px; height: 50px; border-radius: 50%; display: grid; place-items: center; background: var(--k); color: #fff; font-style: normal; box-shadow: 0 5px 0 rgba(0,0,0,.1); position: relative; z-index: 1; }
+  .path li:nth-child(3n+1) { --k: var(--c1); } .path li:nth-child(3n+2) { --k: var(--c3); } .path li:nth-child(3n) { --k: var(--c2); }
+  .path li:not(:last-child)::after { content: ""; position: absolute; left: 24px; top: 50%; height: 100%; border-left: 3px dashed color-mix(in srgb, var(--ink) 25%, transparent); }
+  .path li b { font-family: "Fredoka", sans-serif; font-size: 13px; }
+  .path li span { background: var(--card); border-radius: 14px; padding: 10px 14px; font-weight: 700; box-shadow: 0 6px 14px rgba(59, 46, 74, .08); overflow-wrap: anywhere; }
+  /* 温馨提示：便利贴 */
+  .notes { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .notes li { position: relative; padding: 22px 14px 16px; min-height: 96px; font-weight: 700; line-height: 1.5; background: color-mix(in srgb, var(--k) 30%, #fff); color: #3b2e4a; box-shadow: 0 8px 14px rgba(59, 46, 74, .12); transform: rotate(var(--t)); overflow-wrap: anywhere; }
+  .notes li::before { content: ""; position: absolute; left: 50%; top: -8px; width: 56px; height: 18px; transform: translateX(-50%) rotate(-3deg); background: rgba(255,255,255,.6); box-shadow: 0 1px 2px rgba(0,0,0,.1); }
+  .notes li:nth-child(4n+1) { --k: var(--c2); --t: -2deg; } .notes li:nth-child(4n+2) { --k: var(--c3); --t: 2deg; } .notes li:nth-child(4n+3) { --k: var(--c1); --t: 1.5deg; } .notes li:nth-child(4n) { --k: var(--c2); --t: -1.5deg; }
+  .notes li:only-child { grid-column: 1 / -1; }
+  /* 照片 */
+  .pics { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 10px 16px 18px; margin: 0 -16px; scrollbar-width: none; }
+  .pics::-webkit-scrollbar { display: none; }
+  .pics figure { flex: none; width: min(62vw, 230px); margin: 0; background: #fff; padding: 8px 8px 0; border-radius: 4px; box-shadow: 0 10px 22px rgba(59, 46, 74, .16); scroll-snap-align: center; transform: rotate(var(--r)); }
+  .pics img, .pics video { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; background: #000; }
+  .pics figcaption { font-weight: 800; font-size: 14px; color: #3b2e4a; text-align: center; padding: 8px 4px 10px; min-height: 1.4em; }
+  /* 出席回复 */
+  .rsvpCard { position: relative; background: var(--card); border-radius: 24px; padding: 30px 18px 22px; box-shadow: 0 18px 40px rgba(59, 46, 74, .14); overflow: hidden; }
+  .rsvpCard::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 10px; background: repeating-linear-gradient(90deg, var(--c1) 0 30px, var(--c2) 30px 60px, var(--c3) 60px 90px); }
+  .rsvpCard h2 { text-align: center; font-size: clamp(28px, 8vw, 36px); }
+  .rsvpCard .by { text-align: center; color: var(--soft); margin: 4px 0 16px; }
+  .rsvpForm { display: grid; gap: 14px; }
+  .rsvpForm label { display: grid; gap: 6px; font-weight: 800; font-size: 14px; color: var(--soft); }
+  .rsvpForm input, .rsvpForm textarea { font: inherit; font-size: 16px; color: var(--ink); background: var(--field); border: 2px solid var(--line); border-radius: 14px; padding: 11px 13px; width: 100%; }
+  .rsvpForm input:focus, .rsvpForm textarea:focus { outline: none; border-color: var(--c3); }
+  .rsvpForm textarea { min-height: 72px; resize: vertical; }
+  .pick { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .pick button { font: inherit; font-weight: 800; font-size: 15px; color: var(--ink); background: var(--field); border: 2px solid var(--line); border-radius: 16px; padding: 13px 8px; cursor: pointer; transition: transform .2s; }
+  .pick button.on { background: var(--c1); border-color: transparent; color: #fff; transform: scale(1.03); }
+  .pick button[data-v="no"].on { background: var(--soft); }
+  .stepper { display: inline-grid; grid-template-columns: 44px 56px 44px; align-items: center; border: 2px solid var(--line); border-radius: 999px; overflow: hidden; background: var(--field); width: max-content; }
+  .stepper button { font: inherit; font-weight: 900; font-size: 20px; height: 44px; border: none; background: none; color: var(--ink); cursor: pointer; }
+  .stepper output { text-align: center; font-weight: 900; font-size: 18px; }
+  .send { justify-self: center; font-size: 17px; padding: 13px 34px; box-shadow: 0 6px 0 color-mix(in srgb, var(--c1) 60%, #000); }
+  .send:active { transform: translateY(3px); box-shadow: 0 3px 0 color-mix(in srgb, var(--c1) 60%, #000); }
+  .err { min-height: 1.2em; margin: 0; font-size: 14px; color: #e5484d; text-align: center; font-weight: 700; }
+  .thanks { display: grid; gap: 10px; justify-items: center; text-align: center; }
+  .thanks b { font-family: var(--display); font-size: 30px; color: var(--c1); }
+  .host { text-align: center; color: var(--soft); font-weight: 700; }
+  .host b { display: block; margin-top: 4px; font-family: var(--display); font-size: 26px; color: var(--ink); }
+  @media (prefers-reduced-motion: reduce) { .burst, .art, .num, .tap, .bunting .flag { animation: none !important; } section { transition: none; } }
+</style>
+</head>
+<body class="locked">
+
+<div class="cover" id="cover">
+  <div class="burst"></div>
+  <div class="eyebrow" id="coverEyebrow"></div>
+  <h1 id="coverTitle"></h1>
+  <button class="art" id="art" type="button"><span class="num" id="sticker" hidden></span></button>
+  <div class="tap" id="tap"></div>
+</div>
+
+<div class="bunting" aria-hidden="true"><svg id="bunting" viewBox="0 0 400 80" preserveAspectRatio="none"></svg></div>
+
+<main class="page">
+  <section id="hero">
+    <div class="ticket">
+      <div class="stub"><span>ADMIT ONE ★</span></div>
+      <div class="tmain">
+        <div class="eyebrow" id="heroEyebrow"></div>
+        <h1 id="title"></h1>
+        <p class="invite" id="invite"></p>
+        <div class="tiles" id="tiles"></div>
+        <div class="barcode"></div>
+      </div>
+    </div>
+  </section>
+
+  <section><div class="count" id="count"></div></section>
+
+  <section id="details">
+    <h2 class="secTitle" id="detailsTitle"></h2>
+    <div class="stickers">
+      <div class="sticker"><span class="emo">📅</span><h3 id="whenTitle"></h3><p class="big" id="dateText"></p><p id="timeText"></p><div class="btns" id="cal"></div></div>
+      <div class="sticker"><span class="emo">📍</span><h3 id="whereTitle"></h3><p class="big" id="venue"></p><p id="address"></p><div class="btns" id="maps"></div></div>
+      <div class="sticker" id="themeBlock"><span class="emo">🦸</span><h3 id="themeTitle"></h3><p class="big" id="theme"></p></div>
+    </div>
+  </section>
+
+  <section id="schedBlock"><h2 class="secTitle" id="schedTitle"></h2><ul class="path" id="sched"></ul></section>
+
+  <section id="notesBlock"><h2 class="secTitle" id="notesTitle"></h2><ul class="notes" id="notes"></ul></section>
+
+  <section id="photosSec"><div class="pics" id="pics"></div></section>
+
+  <section class="rsvpCard" id="rsvp">
+    <h2 id="rsvpTitle"></h2>
+    <div id="rsvpBody"></div>
+  </section>
+
+  <section class="host" id="hostLine"></section>
+</main>
+
+<!-- JTS:DATA -->
+<script src="../../shared/runtime.js"></script>
+<script src="../../shared/invite.js"></script>
+<script src="schema.js"></script>
+<script>
+(function () {
+  const F = JTS.load(), L = JTS.L, Lf = JTS.Lf, esc = JTS.esc, $ = (id) => document.getElementById(id), I = JTS.invite;
+  const P = JTS.preview, body = document.body;
+  const who = F.boy || '', host = F.girl || '';
+  const age = parseInt(F.age, 10) > 0 ? parseInt(F.age, 10) : 0;
+  const W = I.when(F.date, F.time);
+  const css = (k) => getComputedStyle(document.documentElement).getPropertyValue(k).trim();
+  const COL = [css('--c1'), css('--c2'), css('--c3'), '#ffffff'];
+  const headline = F.headline || (age ? Lf('{name} {n} 岁啦！', '{name} is turning {n}!', { name: who, n: age }) : Lf('{name} 的生日派对', "{name}'s birthday party", { name: who }));
+  document.title = headline;
+
+  // ---- 封面图案：气球 / 蛋糕 / 礼物（颜色跟着配色） ----
+  const ART = {
+    balloons: '<svg viewBox="0 0 200 220"><path d="M60 110 Q70 160 100 210 M100 96 Q100 150 100 210 M140 110 Q130 160 100 210" stroke="#9a8fa8" stroke-width="1.6" fill="none"/>' +
+      '<ellipse cx="60" cy="70" rx="38" ry="46" style="fill:var(--c1)"/><ellipse cx="140" cy="70" rx="38" ry="46" style="fill:var(--c3)"/><ellipse cx="100" cy="52" rx="40" ry="48" style="fill:var(--c2)"/>' +
+      '<ellipse cx="46" cy="52" rx="8" ry="13" fill="#fff" opacity=".4" transform="rotate(-20 46 52)"/><ellipse cx="86" cy="32" rx="8" ry="13" fill="#fff" opacity=".4" transform="rotate(-20 86 32)"/><ellipse cx="126" cy="52" rx="8" ry="13" fill="#fff" opacity=".4" transform="rotate(-20 126 52)"/></svg>',
+    cake: '<svg viewBox="0 0 200 200"><ellipse cx="100" cy="186" rx="92" ry="10" fill="#fff" opacity=".9"/><rect x="26" y="112" width="148" height="70" rx="14" style="fill:var(--c1)"/>' +
+      '<path d="M26 126 q0 -14 14 -14 h120 q14 0 14 14 v6 q-12 12 -24 0 q-12 12 -24 0 q-12 12 -24 0 q-12 12 -24 0 q-12 12 -24 0 q-12 12 -24 0 z" fill="#fff"/>' +
+      '<rect x="52" y="66" width="96" height="50" rx="12" style="fill:var(--c3)"/><path d="M52 78 q0 -12 12 -12 h72 q12 0 12 12 v4 q-12 10 -24 0 q-12 10 -24 0 q-12 10 -24 0 q-12 10 -24 0 z" fill="#fff"/>' +
+      '<g style="fill:var(--c2)"><rect x="78" y="34" width="8" height="32" rx="3"/><rect x="96" y="30" width="8" height="36" rx="3"/><rect x="114" y="34" width="8" height="32" rx="3"/></g>' +
+      '<g fill="#ffb703"><path d="M82 30c4 4 4 8 0 9-4-1-4-5 0-9z"/><path d="M100 26c4 4 4 8 0 9-4-1-4-5 0-9z"/><path d="M118 30c4 4 4 8 0 9-4-1-4-5 0-9z"/></g>' +
+      '<g style="fill:var(--c2)"><circle cx="50" cy="156" r="5"/><circle cx="90" cy="164" r="5"/><circle cx="130" cy="156" r="5"/><circle cx="160" cy="164" r="5"/></g></svg>',
+    gift: '<svg viewBox="0 0 200 200"><rect x="32" y="82" width="136" height="104" rx="12" style="fill:var(--c1)"/><rect x="22" y="60" width="156" height="34" rx="10" style="fill:var(--c3)"/>' +
+      '<rect x="90" y="60" width="20" height="126" style="fill:var(--c2)"/><path d="M100 60 C 70 20, 40 40, 66 60 Z M100 60 C 130 20, 160 40, 134 60 Z" fill="none" style="stroke:var(--c2)" stroke-width="12" stroke-linejoin="round"/>' +
+      '<g fill="#fff" opacity=".35"><circle cx="54" cy="120" r="6"/><circle cx="140" cy="150" r="6"/><circle cx="62" cy="164" r="4"/><circle cx="146" cy="110" r="4"/></g></svg>',
+  };
+  $('art').insertAdjacentHTML('afterbegin', ART[F.art] || ART.balloons);
+  $('art').setAttribute('aria-label', L('打开邀请函', 'Open the invitation'));
+  if (age) { $('sticker').hidden = false; $('sticker').textContent = age; }
+  $('coverEyebrow').textContent = L('派对邀请', "You're invited");
+  $('coverTitle').textContent = headline;
+  $('tap').textContent = L('戳一下打开 🎉', 'Tap to open 🎉');
+
+  // ---- 彩旗：一条弯弯的绳子挂着三角旗 ----
+  let flags = '<path d="M-10 8 Q 200 46 410 8" stroke="' + esc(css('--soft')) + '" stroke-width="1.5" fill="none" opacity=".6"/>';
+  for (let k = 0; k < 13; k++) {
+    const x = k * 32 + 4, y = 8 + Math.sin((x + 10) / 420 * Math.PI) * 38 * 0.98;
+    flags += '<path class="flag" style="fill:var(--c' + (k % 3 + 1) + ');animation-delay:' + (k * .18).toFixed(2) + 's" d="M' + x + ' ' + y + ' h24 l-12 26 z"/>';
+  }
+  $('bunting').innerHTML = flags;
+
+  // ---- 入场券 ----
+  $('heroEyebrow').textContent = L('诚意邀请你', "You're invited");
+  $('title').innerHTML = esc(headline).replace(esc(who), '<em>' + esc(who) + '</em>');
+  $('invite').innerHTML = JTS.rich(F.invite || '');
+  if (W.day) $('tiles').innerHTML = [[W.weekday, W.day.getDate()], [W.month, W.day.getFullYear()], [L('时间', 'Time'), W.time || '—']]
+    .map(([a, b]) => '<div><small>' + esc(a) + '</small><b>' + esc(b) + '</b></div>').join('');
+  else $('tiles').remove();
+  I.countdown($('count'), W.at, L('就是今天！🎉', "It's party day! 🎉"), L('谢谢大家来玩 ♥', 'Thanks for coming ♥'));
+  if (!W.at) $('count').parentElement.remove();
+
+  // ---- 详情 ----
+  $('detailsTitle').textContent = L('派对详情', 'Party details');
+  $('whenTitle').textContent = L('时间', 'When');
+  $('dateText').textContent = W.day ? W.date + ' · ' + W.weekday : L('日期待定', 'Date to be announced');
+  const hrs = Math.max(1, Math.min(24, parseInt(F.hours, 10) || 3));
+  $('timeText').textContent = W.time ? W.time + ' – ' + new Date(W.at.getTime() + hrs * 3600e3).toLocaleTimeString(JTS.langInfo(JTS.locale).html || JTS.locale, { hour: 'numeric', minute: '2-digit' }) : '';
+  $('whereTitle').textContent = L('地点', 'Where');
+  $('venue').textContent = F.venue || '';
+  $('address').innerHTML = JTS.rich(F.address || '');
+  I.maps($('maps'), F.venue, F.address);
+  const title = Lf('{name} 的生日派对', "{name}'s birthday party", { name: who });
+  I.calendar($('cal'), { when: W, title, where: [F.venue, F.address].filter(Boolean).join(', '), hours: hrs, file: 'party' });
+  $('themeTitle').textContent = L('派对主题', 'Party theme');
+  $('theme').textContent = F.dressup || '';
+  if (!F.dressup) $('themeBlock').remove();
+  $('schedTitle').textContent = L('节目', "What we'll do");
+  if (!I.schedule($('sched'), F.schedule)) $('schedBlock').remove();
+  // 节目的小圆点：放时间（没有时间就放 1、2、3）
+  $('sched').querySelectorAll('li').forEach((li, k) => { const b = li.querySelector('b'), t = b.textContent; li.querySelector('i').innerHTML = '<b>' + esc(t || String(k + 1)) + '</b>'; b.remove(); });
+  const notes = (F.notes || []).filter(Boolean);
+  $('notesTitle').textContent = L('温馨提示', 'Good to know');
+  $('notes').innerHTML = notes.map((n) => '<li>💡 ' + esc(n) + '</li>').join('');
+  if (!notes.length) $('notesBlock').remove();
+  if (!I.photos($('pics'), F.photos, 2.5)) $('photosSec').remove();
+
+  $('rsvpTitle').textContent = L('你会来吗？', 'Can you come?');
+  I.rsvp($('rsvpBody'), { key: 'jts-rsvp:' + who + ':' + host, title, by: F.rsvpBy, max: F.maxGuests, prompt: F.askNote, phone: F.phone, colors: COL,
+    yes: L('一定来 🎉', "I'll be there 🎉"), no: L('这次来不了', "Can't make it"), thanksYes: L('派对见！🎉', 'See you at the party! 🎉') });
+  $('hostLine').innerHTML = esc(L('邀请人', 'Hosted by')) + '<b>' + esc(host) + '</b>';
+
+  // ---- 打开：图案摇一摇、炸开 → 彩纸 → 入场券出现 ----
+  I.reveal();
+  JTS.music.init(JTS.musicCfg);
+  let opened = false;
+  function open(instant) {
+    if (opened) return;
+    opened = true;
+    JTS.music.start();
+    const go = () => { $('cover').classList.add('gone'); body.classList.remove('locked'); };
+    if (instant || JTS.reduce) { go(); return; }
+    $('art').classList.add('pop');
+    setTimeout(() => {
+      const r = $('art').getBoundingClientRect();
+      JTS.fx.burst(r.left + r.width / 2, r.top + r.height / 2, { n: 160, colors: COL, speed: 11 });
+      go();
+    }, 600);
+    setTimeout(() => JTS.fx.rain({ colors: COL, ms: 2400, rate: 5 }), 1100);
+  }
+  $('art').addEventListener('click', () => open(false));
+  $('tap').addEventListener('click', () => open(false));
+  if (P && P.step && P.step !== 'cover') {
+    open(true);
+    const target = { details: 'details', rsvp: 'rsvp' }[P.step];
+    if (target) $(target).scrollIntoView({ block: 'start', behavior: 'instant' });
+  }
+})();
+</script>
+</body>
+</html>

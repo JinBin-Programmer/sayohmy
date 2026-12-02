@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>For you</title>
+<meta name="theme-color" content="#7a0a1c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect x='9' y='4' width='22' height='32' rx='4' fill='%23c8102e'/%3E%3Ccircle cx='20' cy='17' r='6' fill='%23f2c14e'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@700&family=Mountains+of+Christmas:wght@700&family=Yatra+One&family=Noto+Sans+SC:wght@400;700&family=Noto+Serif+SC:wght@700;900&display=swap">
+<link rel="stylesheet" href="../../shared/runtime.css">
+<style>
+  /* 四个节日：包的颜色、金边、背景、标题字体都在这里换 */
+  :root, :root[data-fest="cny"] { --bg1: #7a0a1c; --bg2: #b3122b; --pk: #c8102e; --pk2: #a00c24; --gold: #f2c14e; --gold2: #ffe39a; --card: #fff8ec; --ink: #5c0d16; --soft: #9a5a4c; --accent: #c8102e; --title: "Cormorant Garamond", "Noto Serif SC", serif; }
+  :root[data-fest="raya"] { --bg1: #063d28; --bg2: #0e6b46; --pk: #0e6b46; --pk2: #0a5236; --gold: #e9c46a; --gold2: #fff0b8; --card: #fffbef; --ink: #0b3d2a; --soft: #5b7a62; --accent: #0e6b46; --title: "Cormorant Garamond", "Noto Serif SC", serif; }
+  :root[data-fest="deepavali"] { --bg1: #2b0a3d; --bg2: #6a1b9a; --pk: #7b1fa2; --pk2: #5e1580; --gold: #ffb627; --gold2: #ffe08a; --card: #fff6e8; --ink: #4a1259; --soft: #8a5a8a; --accent: #d9480f; --title: "Yatra One", "Noto Serif SC", serif; }
+  :root[data-fest="christmas"] { --bg1: #0f2e1f; --bg2: #1f5e3a; --pk: #b71c1c; --pk2: #8e1515; --gold: #e8c766; --gold2: #fff3c4; --card: #fffdf7; --ink: #1d3b2a; --soft: #6a7f6f; --accent: #b71c1c; --title: "Mountains of Christmas", "Noto Serif SC", serif; }
+  :root { --music-fg: #fff; --music-bg: rgba(255,255,255,.14); --music-line: rgba(255,255,255,.4); }
+  * { box-sizing: border-box; }
+  html, body { min-height: 100%; }
+  body { margin: 0; color: var(--ink); font-family: "Noto Sans SC", sans-serif; -webkit-tap-highlight-color: transparent; overflow-x: hidden;
+    background: radial-gradient(120% 80% at 50% 10%, var(--bg2), var(--bg1)); background-attachment: fixed; }
+
+  /* ---- 背景：每个节日自己的小东西（灯笼 / 月亮星星 / 油灯 / 雪） ---- */
+  .amb { position: fixed; inset: 0; pointer-events: none; overflow: hidden; }
+  .lantern { position: absolute; top: -6px; width: 46px; transform-origin: 50% 0; animation: sway 3.4s ease-in-out infinite alternate; }
+  .lantern i { display: block; width: 2px; height: 34px; margin: 0 auto; background: var(--gold); }
+  .lantern b { display: block; width: 46px; height: 40px; border-radius: 50%; background: #e3242b; box-shadow: inset 0 0 0 3px var(--gold), 0 0 24px rgba(255, 120, 80, .6); }
+  .lantern u { display: block; width: 10px; height: 14px; margin: -2px auto 0; background: var(--gold); border-radius: 0 0 4px 4px; }
+  @keyframes sway { from { transform: rotate(-5deg); } to { transform: rotate(5deg); } }
+  .moon { position: absolute; top: 34px; right: 26px; width: 64px; height: 64px; border-radius: 50%; box-shadow: 14px -6px 0 0 var(--gold); transform: rotate(-20deg); }
+  .twinkle { position: absolute; color: var(--gold2); font-size: 12px; animation: tw 2.8s ease-in-out infinite; }
+  @keyframes tw { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+  .diyas { position: absolute; left: 0; right: 0; bottom: 8px; display: flex; justify-content: space-around; }
+  .diya { width: 44px; height: 40px; position: relative; }
+  .diya::before { content: ""; position: absolute; left: 4px; right: 4px; bottom: 0; height: 18px; border-radius: 0 0 22px 22px; background: #c2410c; box-shadow: inset 0 3px 0 var(--gold); }
+  .diya::after { content: ""; position: absolute; left: 50%; bottom: 16px; width: 12px; height: 20px; margin-left: -6px; border-radius: 50% 50% 50% 50% / 70% 70% 30% 30%; background: radial-gradient(circle at 50% 70%, #fff7c2, #ffb627 55%, #ff6b00); filter: drop-shadow(0 0 8px #ffb627); animation: flame 1.2s ease-in-out infinite alternate; transform-origin: 50% 100%; }
+  @keyframes flame { from { transform: scale(1, 1) rotate(-3deg); } to { transform: scale(.9, 1.12) rotate(3deg); } }
+  .snow { position: absolute; top: -10px; color: #fff; opacity: .8; animation: fall linear infinite; }
+  @keyframes fall { to { transform: translate(20px, 110vh); } }
+
+  .wrap { position: relative; z-index: 1; min-height: 100vh; display: grid; place-items: center; padding: calc(64px + env(safe-area-inset-top, 0px)) 18px calc(56px + env(safe-area-inset-bottom, 0px)); text-align: center; }
+  .to { color: var(--gold2); font-size: 15px; letter-spacing: .14em; margin-bottom: 18px; }
+  .to b { font-weight: 700; }
+
+  /* ================= 红包 ================= */
+  .stage { position: relative; width: min(74vw, 290px); aspect-ratio: 3 / 4.4; margin: 0 auto; perspective: 900px; }
+  .packet { position: absolute; inset: 0; border-radius: 20px; background: var(--pk); box-shadow: 0 30px 60px -20px rgba(0,0,0,.6), inset 0 0 0 6px var(--pk2), inset 0 0 0 8px var(--gold); overflow: hidden; z-index: 3; cursor: pointer; transition: transform .8s cubic-bezier(.3,1.2,.4,1); }
+  .packet .pat { position: absolute; inset: 0; opacity: .18; }
+  .emblem { position: absolute; left: 50%; top: 63%; width: 44%; aspect-ratio: 1; transform: translate(-50%, -50%); display: grid; place-items: center; }
+  .emblem svg { width: 100%; height: 100%; overflow: visible; }
+  .fu { font-family: "Noto Serif SC", serif; font-weight: 900; }
+  .flap { position: absolute; left: 0; right: 0; top: 0; height: 40%; z-index: 4; transform-origin: 50% 0; transition: transform .9s cubic-bezier(.4,0,.2,1); }
+  .flap svg { width: 100%; height: 100%; display: block; filter: drop-shadow(0 6px 6px rgba(0,0,0,.25)); }
+  .seal { position: absolute; left: 50%; top: 100%; width: 54px; height: 54px; margin: -30px 0 0 -27px; border-radius: 50%; background: var(--gold); color: var(--pk2); display: grid; place-items: center; font: 900 22px "Noto Serif SC", serif; box-shadow: 0 4px 10px rgba(0,0,0,.25), inset 0 0 0 3px var(--gold2); }
+  .hint { margin-top: 22px; color: #fff; font-weight: 700; font-size: 16px; letter-spacing: .06em; animation: pulse 1.6s ease-in-out infinite; }
+  @keyframes pulse { 50% { transform: scale(1.06); opacity: .8; } }
+  .st-cover .packet { animation: wiggle 2.6s ease-in-out infinite; }
+  @keyframes wiggle { 0%, 80%, 100% { transform: rotate(0); } 84% { transform: rotate(-3deg); } 88% { transform: rotate(3deg); } 92% { transform: rotate(-2deg); } 96% { transform: rotate(1deg); } }
+  /* 卡片：藏在包里，打开时滑出来 */
+  .note { position: absolute; left: 8%; right: 8%; top: 6%; height: 80%; z-index: 2; background: var(--card); border-radius: 14px; box-shadow: 0 10px 30px rgba(0,0,0,.3), inset 0 0 0 2px var(--gold); transition: transform 1s cubic-bezier(.3,1.1,.4,1) .35s; display: grid; place-items: center; padding: 14px; }
+  .note .peek { font-family: var(--title); font-size: clamp(24px, 7vw, 32px); line-height: 1.15; color: var(--accent); }
+  .st-open .flap, .st-wish .flap { transform: rotateX(180deg); z-index: 1; }
+  .st-open .note { transform: translateY(-62%); z-index: 5; }
+  .st-open .packet { transform: translateY(14%); }
+  .st-open .hint, .st-wish .hint, .st-wish .stage { display: none; }
+
+  /* ================= 祝福卡 ================= */
+  .wish { display: none; width: min(100%, 420px); background: var(--card); border-radius: 24px; padding: 26px 22px 24px; box-shadow: 0 30px 60px rgba(0,0,0,.35), inset 0 0 0 3px var(--gold); position: relative; }
+  .st-wish .wish { display: block; animation: rise .9s cubic-bezier(.2,1.2,.4,1) both; }
+  @keyframes rise { from { opacity: 0; transform: translateY(40px) scale(.96); } }
+  .wish .art { width: 84px; height: 84px; margin: -66px auto 6px; border-radius: 50%; background: var(--pk); box-shadow: inset 0 0 0 4px var(--gold), 0 10px 20px rgba(0,0,0,.25); display: grid; place-items: center; }
+  .wish .art svg { width: 60%; height: 60%; overflow: visible; }
+  h1 { margin: 4px 0 4px; font-family: var(--title); font-weight: 700; font-size: clamp(32px, 9.5vw, 46px); line-height: 1.12; color: var(--accent); overflow-wrap: anywhere; }
+  :root:not([data-lang="en"]) h1, :root:not([data-lang="en"]) .note .peek { font-family: "Noto Serif SC", var(--title); font-weight: 900; letter-spacing: .04em; }
+  .sub { color: var(--soft); font-size: 14px; letter-spacing: .1em; margin-bottom: 12px; }
+  .photo { margin: 14px auto 6px; width: 100%; aspect-ratio: 4 / 3; border-radius: 16px; overflow: hidden; box-shadow: inset 0 0 0 3px var(--gold); }
+  .photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .msg { margin-top: 12px; font-size: 16px; line-height: 1.9; overflow-wrap: anywhere; }
+  .gift { display: inline-block; margin-top: 16px; padding: 8px 16px; border-radius: 999px; background: var(--pk); color: var(--gold2); font-weight: 700; font-size: 15px; box-shadow: inset 0 0 0 2px var(--gold); }
+  .sign { margin-top: 14px; font-family: var(--title); font-size: 26px; color: var(--accent); }
+  :root:not([data-lang="en"]) .sign { font-family: "Noto Serif SC", serif; font-size: 18px; font-weight: 700; }
+  .gift[hidden], .photo[hidden] { display: none; }
+  .st-wish .to { margin-bottom: 70px; }
+  .again { margin-top: 14px; font: inherit; font-size: 13px; color: var(--soft); background: none; border: none; text-decoration: underline dotted; cursor: pointer; }
+  @media (prefers-reduced-motion: reduce) { .lantern, .twinkle, .diya::after, .snow, .hint, .st-cover .packet, .wish { animation: none !important; } .packet, .flap, .note { transition: none !important; } }
+</style>
+</head>
+<body class="st-cover">
+<div class="amb" id="amb" aria-hidden="true"></div>
+<main class="wrap">
+  <div>
+    <div class="to" id="toLine"></div>
+    <div class="stage" id="stage" role="button" tabindex="0">
+      <div class="note" id="note"><div class="peek" id="peek"></div></div>
+      <div class="packet" id="packet">
+        <svg class="pat" id="pat" width="100%" height="100%" aria-hidden="true"></svg>
+        <div class="emblem" id="emblem"></div>
+      </div>
+      <div class="flap" id="flap"><svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 H100 V8 Q50 46 0 8 Z" fill="var(--pk2)" stroke="var(--gold)" stroke-width="1"/></svg><div class="seal" id="seal"></div></div>
+    </div>
+    <div class="hint" id="hint"></div>
+    <section class="wish" id="wish">
+      <div class="art" id="art"></div>
+      <h1 id="headline"></h1>
+      <div class="sub" id="sub"></div>
+      <div class="photo" id="photo" hidden></div>
+      <div class="msg" id="message"></div>
+      <div class="gift" id="gift" hidden></div>
+      <div class="sign" id="sign"></div>
+      <button class="again" id="again" type="button"></button>
+    </section>
+  </div>
+</main>
+
+<!-- JTS:DATA -->
+<script src="../../shared/runtime.js"></script>
+<script src="schema.js"></script>
+<script>
+(function () {
+  const F = JTS.load(), L = JTS.L, esc = JTS.esc, $ = (id) => document.getElementById(id);
+  const P = JTS.preview, reduce = JTS.reduce, body = document.body;
+  const stage = (n) => { body.className = body.className.replace(/\bst-\w+/g, '').trim() + ' st-' + n; };
+  const fest = ['cny', 'raya', 'deepavali', 'christmas'].includes(F.fest) ? F.fest : 'cny';
+  document.documentElement.setAttribute('data-fest', fest);
+
+  // ---- 每个节日：默认标题、副标题、封口的字、庆祝的颜色和形状 ----
+  const T = {
+    cny: { title: L('新年快乐', 'Happy Chinese New Year'), sub: L('恭喜发财 · 万事如意', 'Gong Xi Fa Cai'), seal: '春', theme: '#7a0a1c',
+      fx: { colors: ['#f2c14e', '#ffe39a', '#e3242b', '#ffffff'], shapes: ['rect', 'dot'] } },
+    raya: { title: 'Selamat Hari Raya', sub: L('开斋节快乐 · 请原谅我的不是', 'Maaf Zahir & Batin'), seal: '☾', theme: '#063d28',
+      fx: { colors: ['#e9c46a', '#fff0b8', '#2a9d74', '#ffffff'], shapes: ['star', 'dot'] } },
+    deepavali: { title: L('屠妖节快乐', 'Happy Deepavali'), sub: L('愿光明照亮你的每一天', 'May the light fill your home'), seal: '✦', theme: '#2b0a3d',
+      fx: { colors: ['#ffb627', '#ff6b00', '#e11d74', '#ffe08a'], shapes: ['petal', 'dot'] } },
+    christmas: { title: L('圣诞快乐', 'Merry Christmas'), sub: L('也祝你新年快乐', 'and a Happy New Year'), seal: '❄', theme: '#0f2e1f',
+      fx: { colors: ['#ffffff', '#e8c766', '#b71c1c', '#2e7d4f'], shapes: ['star', 'dot'] } },
+  }[fest];
+  document.querySelector('meta[name="theme-color"]').setAttribute('content', T.theme);
+
+  // ---- 包上的图案（金线）和中间的图 ----
+  const G = 'var(--gold)';
+  const EMBLEM = {
+    cny: '<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="none" stroke="' + G + '" stroke-width="3"/><circle cx="50" cy="50" r="38" fill="' + G + '"/>' +
+      '<text class="fu" x="50" y="64" text-anchor="middle" font-size="44" fill="var(--pk2)">福</text></svg>',
+    raya: '<svg viewBox="0 0 100 100"><g fill="none" stroke="' + G + '" stroke-width="3"><path d="M50 8 L86 50 L50 92 L14 50 Z" fill="' + G + '" fill-opacity=".25"/>' +
+      '<path d="M32 29 L68 71 M68 29 L32 71 M41 18.5 L77 60.5 M59 18.5 L23 60.5 M23 39.5 L59 81.5 M77 39.5 L41 81.5"/></g><path d="M50 92 q-6 8 -2 14 M50 92 q6 8 2 14" stroke="' + G + '" stroke-width="2.5" fill="none"/></svg>',
+    deepavali: '<svg viewBox="0 0 100 100"><g fill="' + G + '"><circle cx="50" cy="50" r="10"/>' +
+      Array.from({ length: 8 }, (_, k) => '<ellipse cx="50" cy="26" rx="7" ry="15" transform="rotate(' + k * 45 + ' 50 50)" fill-opacity="' + (k % 2 ? '.6' : '1') + '"/>').join('') +
+      '</g><circle cx="50" cy="50" r="44" fill="none" stroke="' + G + '" stroke-width="2.5" stroke-dasharray="3 5"/></svg>',
+    christmas: '<svg viewBox="0 0 100 100"><path d="M50 10 L72 44 H60 L80 70 H58 V86 H42 V70 H20 L40 44 H28 Z" fill="#2e7d4f" stroke="' + G + '" stroke-width="2.5" stroke-linejoin="round"/>' +
+      '<path d="M50 2 l3 7 7 0 -6 4 2 7 -6 -4 -6 4 2 -7 -6 -4 7 0z" fill="' + G + '"/><circle cx="44" cy="54" r="3.5" fill="' + G + '"/><circle cx="58" cy="62" r="3.5" fill="#fff"/><circle cx="50" cy="38" r="3" fill="#fff"/></svg>',
+  };
+  $('emblem').innerHTML = EMBLEM[fest];
+  $('art').innerHTML = EMBLEM[fest];
+  $('seal').textContent = T.seal;
+  // 包身的小花纹：一格一格的金线
+  const MOTIF = {
+    cny: '<path d="M6 6 h12 v12 h-12 z M12 6 v12 M6 12 h12" fill="none" stroke="#f2c14e" stroke-width="1.4"/>',
+    raya: '<path d="M12 4 L20 12 L12 20 L4 12 Z" fill="none" stroke="#e9c46a" stroke-width="1.4"/>',
+    deepavali: '<circle cx="12" cy="12" r="5" fill="none" stroke="#ffb627" stroke-width="1.4"/><circle cx="12" cy="12" r="1.6" fill="#ffb627"/>',
+    christmas: '<path d="M12 5 v14 M5 12 h14 M7 7 l10 10 M17 7 l-10 10" stroke="#ffffff" stroke-width="1.2"/>',
+  };
+  $('pat').innerHTML = '<defs><pattern id="m" width="24" height="24" patternUnits="userSpaceOnUse">' + MOTIF[fest] + '</pattern></defs><rect width="100%" height="100%" fill="url(#m)"/>';
+
+  // ---- 背景的小东西 ----
+  const amb = $('amb'), rnd = (a, b) => a + Math.random() * (b - a);
+  if (fest === 'cny') amb.innerHTML = [8, 82].map((x, k) => '<div class="lantern" style="left:' + x + '%;animation-delay:-' + k * 1.3 + 's"><i></i><b></b><u></u></div>').join('');
+  if (fest === 'raya') amb.innerHTML = '<div class="moon"></div>' + Array.from({ length: 18 }, () => '<span class="twinkle" style="left:' + rnd(2, 96).toFixed(1) + '%;top:' + rnd(2, 70).toFixed(1) + '%;animation-delay:-' + rnd(0, 3).toFixed(1) + 's">✦</span>').join('');
+  if (fest === 'deepavali') amb.innerHTML = '<div class="diyas">' + '<div class="diya"></div>'.repeat(5) + '</div>' + Array.from({ length: 14 }, () => '<span class="twinkle" style="left:' + rnd(2, 96).toFixed(1) + '%;top:' + rnd(2, 60).toFixed(1) + '%;animation-delay:-' + rnd(0, 3).toFixed(1) + 's">✦</span>').join('');
+  if (fest === 'christmas' && !reduce) amb.innerHTML = Array.from({ length: 30 }, () => '<span class="snow" style="left:' + rnd(0, 100).toFixed(1) + '%;font-size:' + rnd(8, 18).toFixed(0) + 'px;animation-duration:' + rnd(7, 15).toFixed(1) + 's;animation-delay:-' + rnd(0, 15).toFixed(1) + 's">❄</span>').join('');
+
+  // ---- 文字 ----
+  const headline = F.headline || T.title;
+  document.title = headline;
+  $('toLine').innerHTML = esc(L('给 ', 'For ')) + '<b>' + esc(F.to) + '</b>' + esc(L('，来自 ', ', from ')) + '<b>' + esc(F.from) + '</b>';
+  $('peek').textContent = headline;
+  $('hint').textContent = L('点一下，打开红包', 'Tap to open');
+  $('stage').setAttribute('aria-label', L('打开红包', 'Open the packet'));
+  $('headline').textContent = headline;
+  $('sub').textContent = T.sub;
+  if (F.photo) { $('photo').hidden = false; $('photo').innerHTML = '<img alt="" src="' + esc(F.photo) + '">'; }
+  $('message').innerHTML = JTS.rich(F.message);
+  if (F.gift) { $('gift').hidden = false; $('gift').textContent = '🎁 ' + F.gift; }
+  $('sign').textContent = '— ' + F.from;
+  $('again').textContent = L('再打开一次', 'Open it again');
+
+  // ---- 打开：封口翻上去，卡片滑出来，然后整张展开 ----
+  JTS.music.init(JTS.musicCfg);
+  let opened = false;
+  function open() {
+    if (opened) return;
+    opened = true;
+    JTS.music.start();
+    stage('open');
+    if (!P) { const r = $('stage').getBoundingClientRect(); JTS.fx.burst(r.left + r.width / 2, r.top + r.height * 0.3, Object.assign({ n: 60, speed: 6 }, T.fx)); }
+    setTimeout(wish, reduce ? 0 : 2200);
+  }
+  function wish() {
+    stage('wish');
+    window.scrollTo(0, 0);
+    if (P) return;
+    JTS.fx.rain(Object.assign({ ms: 3200, rate: 4 }, T.fx));
+  }
+  $('stage').addEventListener('click', open);
+  $('stage').addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
+  $('again').addEventListener('click', () => { opened = false; stage('cover'); });
+
+  if (P && P.step === 'open') { opened = true; stage('open'); }
+  else if (P && P.step === 'wish') { opened = true; stage('wish'); }
+})();
+</script>
+</body>
+</html>

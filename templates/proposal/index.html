@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>For you</title>
+<meta name="theme-color" content="#2a0612">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='25' r='11' fill='none' stroke='%23e7c46a' stroke-width='4'/%3E%3Cpath fill='%23cfe8ff' d='M14 10h12l-6 8z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Noto+Serif+SC:wght@400;700&family=Playfair+Display:ital,wght@0,600;1,500;1,600&display=swap">
+<link rel="stylesheet" href="../../shared/runtime.css">
+<style>
+  :root {
+    --velvet: #7a1a33; --velvet-2: #4a0b1e; --wine: #2a0612;
+    --gold: #e7c46a; --gold-2: #b98a2e; --gold-soft: rgba(231, 196, 106, .35);
+    --cream: #fbf3e4; --ink: #fbf3e4; --ink-soft: rgba(251, 243, 228, .7);
+    --display: "Noto Serif SC", "Playfair Display", "Songti SC", serif;
+    --body: "Noto Serif SC", "EB Garamond", "Songti SC", serif;
+    --ls: .14em;
+    --music-fg: var(--gold); --music-line: var(--gold-soft);
+  }
+  :root[data-lang="en"] { --display: "Playfair Display", "Noto Serif SC", Georgia, serif; --body: "EB Garamond", "Noto Serif SC", Georgia, serif; --ls: .01em; }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body { margin: 0; overflow: hidden; color: var(--ink); font-family: var(--body); -webkit-tap-highlight-color: transparent;
+    background: radial-gradient(ellipse 90% 70% at 50% 38%, var(--wine-l, #5a1027) 0%, var(--wine) 62%, #12030a 100%); }
+  :root[data-lang="en"] body { font-size: 18px; }
+  /* 慢慢往上飘的金粉 */
+  .dust { position: fixed; inset: 0; pointer-events: none; overflow: hidden; }
+  .dust i { position: absolute; bottom: -10px; width: 3px; height: 3px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 6px var(--gold);
+    animation: rise linear infinite; opacity: 0; }
+  @keyframes rise { 0% { transform: translate(0, 0); opacity: 0; } 15% { opacity: .8; } 100% { transform: translate(var(--dx), -105vh); opacity: 0; } }
+  .spot { position: fixed; left: 50%; top: 0; width: 140vw; height: 80vh; transform: translateX(-50%); pointer-events: none;
+    background: radial-gradient(ellipse 30% 60% at 50% 0%, rgba(255, 236, 200, .14), transparent 70%); }
+
+  .stage { position: relative; z-index: 2; height: 100%; display: grid; grid-template-rows: 1fr auto; justify-items: center; padding: calc(40px + env(safe-area-inset-top, 0px)) 18px calc(26px + env(safe-area-inset-bottom, 0px)); }
+  .boxWrap { align-self: center; position: relative; width: 230px; height: 260px; perspective: 900px; cursor: pointer; transition: transform 1.4s cubic-bezier(.4,0,.2,1); }
+  .st-yes .boxWrap { transform: translateY(-14vh) scale(.62); }
+  .st-ask .boxWrap { transform: translateY(-6vh) scale(.85); }
+  /* ---- 戒指盒 ---- */
+  .base { position: absolute; left: 0; right: 0; bottom: 0; height: 120px; border-radius: 16px 16px 26px 26px;
+    background: linear-gradient(180deg, var(--velvet-l, #8c2140) 0%, var(--velvet) 30%, var(--velvet-2) 100%);
+    box-shadow: 0 30px 50px rgba(0,0,0,.55), inset 0 -10px 20px rgba(0,0,0,.35), inset 0 2px 0 rgba(255,255,255,.08); }
+  .base::before { content: ""; position: absolute; left: 14px; right: 14px; top: 10px; height: 46px; border-radius: 12px;
+    background: radial-gradient(ellipse at 50% 30%, var(--velvet-2), var(--velvet-d, #2d0612)); box-shadow: inset 0 6px 12px rgba(0,0,0,.6); }
+  .base::after { content: ""; position: absolute; left: 50%; top: 30px; width: 6px; height: 22px; transform: translateX(-50%); border-radius: 3px; background: #1d0309; }
+  .base .trim { position: absolute; left: 0; right: 0; top: 64px; height: 3px; background: linear-gradient(90deg, transparent, var(--gold-2), var(--gold), var(--gold-2), transparent); opacity: .7; }
+  .lid { position: absolute; left: 0; right: 0; bottom: 116px; height: 96px; transform-origin: 50% 100%; transform-style: preserve-3d;
+    transition: transform 1.3s cubic-bezier(.5,-0.15,.2,1); z-index: 3; }
+  .lid .face, .lid .inside { position: absolute; inset: 0; border-radius: 30px 30px 10px 10px; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+  .lid .face { background: linear-gradient(180deg, var(--velvet-l, #a52a4d) 0%, var(--velvet) 40%, var(--velvet-2) 100%); box-shadow: inset 0 3px 0 rgba(255,255,255,.1), inset 0 -6px 12px rgba(0,0,0,.3); }
+  .lid .face::after { content: ""; position: absolute; left: 0; right: 0; bottom: 6px; height: 3px; background: linear-gradient(90deg, transparent, var(--gold), transparent); opacity: .7; }
+  .lid .inside { transform: rotateX(180deg); background: radial-gradient(ellipse at 50% 70%, #fff9ef, #ead9bf); box-shadow: inset 0 0 20px rgba(120, 80, 40, .25); }
+  .lid .inside::after { content: "♥"; position: absolute; inset: 0; display: grid; place-items: center; color: var(--gold-2); font-size: 22px; opacity: .55; }
+  .open .lid { transform: rotateX(118deg); }
+  .closed .boxWrap { animation: nudge 3.6s ease-in-out infinite; }
+  @keyframes nudge { 0%, 80%, 100% { transform: none; } 84% { transform: rotate(-3deg); } 88% { transform: rotate(3deg); } 92% { transform: rotate(-1.5deg); } }
+  /* ---- 戒指 ---- */
+  .ring { position: absolute; left: 50%; bottom: 66px; width: 96px; transform: translate(-50%, 18px) scale(.9); z-index: 2; transition: transform 1.4s cubic-bezier(.2,1.3,.4,1) .5s; }
+  .ring svg { width: 100%; display: block; overflow: visible; }
+  .open .ring { transform: translate(-50%, -26px) scale(1.06); }
+  /* 盒子合着的时候，看不到里面的戒指和丝绒垫 */
+  .closed .ring, .closed .base::before, .closed .base::after { opacity: 0; }
+  .ring, .base::before, .base::after { transition: opacity .5s ease .45s; }
+  .open .ring { transition: opacity .5s ease .45s, transform 1.4s cubic-bezier(.2,1.3,.4,1) .5s; }
+  .ring .glint { transform-box: fill-box; transform-origin: center; animation: glint 2.4s ease-in-out infinite; opacity: 0; }
+  .ring .glint:nth-of-type(2) { animation-delay: .8s; } .ring .glint:nth-of-type(3) { animation-delay: 1.6s; }
+  @keyframes glint { 0%, 70%, 100% { opacity: 0; transform: scale(.2) rotate(0); } 80% { opacity: 1; transform: scale(1) rotate(45deg); } }
+  .halo { position: absolute; left: 50%; bottom: 80px; width: 260px; height: 260px; transform: translate(-50%, 50%); border-radius: 50%; pointer-events: none;
+    background: radial-gradient(circle, rgba(255, 240, 200, .32), transparent 62%); opacity: 0; transition: opacity 2s ease .8s; }
+  .open .halo { opacity: 1; }
+  .hint { position: absolute; left: 0; right: 0; bottom: -46px; text-align: center; font-size: 13px; letter-spacing: .4em; color: var(--ink-soft); animation: blink 2.4s ease-in-out infinite; transition: opacity .5s; }
+  :root[data-lang="en"] .hint { letter-spacing: .14em; font-style: italic; font-size: 17px; }
+  .open .hint { opacity: 0; animation: none; }
+  @keyframes blink { 0%,100% { opacity: .35; } 50% { opacity: 1; } }
+  .for { position: absolute; left: 0; right: 0; top: -54px; text-align: center; font-family: var(--display); font-size: 15px; letter-spacing: .5em; color: var(--gold); transition: opacity .6s; }
+  :root[data-lang="en"] .for { letter-spacing: .1em; font-style: italic; font-size: 22px; }
+  .st-yes .for, .st-ask .for { opacity: 0; }
+
+  /* ---- 下面的字 ---- */
+  .words { width: min(92vw, 440px); min-height: 34vh; display: grid; align-content: end; text-align: center; }
+  .layer { grid-area: 1 / 1; opacity: 0; visibility: hidden; transform: translateY(14px); transition: opacity .9s ease, transform .9s ease, visibility 0s .9s; }
+  .st-story .story, .st-ask .ask, .st-yes .yes { opacity: 1; visibility: visible; transform: none; transition: opacity .9s ease .2s, transform .9s ease .2s, visibility 0s; }
+  .story p { margin: 0; font-family: var(--display); font-size: clamp(20px, 5.6vw, 26px); line-height: 1.9; letter-spacing: var(--ls); opacity: 0; transition: opacity 1.4s ease, filter 1.4s ease; filter: blur(5px); }
+  :root[data-lang="en"] .story p { font-style: italic; font-size: clamp(24px, 6.6vw, 30px); line-height: 1.45; }
+  .story p.on { opacity: 1; filter: none; }
+  h1 { margin: 0 0 22px; font-family: var(--display); font-weight: 700; font-size: clamp(28px, 8vw, 40px); line-height: 1.4; letter-spacing: var(--ls); overflow-wrap: anywhere; }
+  :root[data-lang="en"] h1 { font-weight: 600; font-style: italic; line-height: 1.15; font-size: clamp(34px, 9.4vw, 48px); }
+  h1 em { font-style: normal; color: var(--gold); text-shadow: 0 0 20px rgba(231, 196, 106, .5); }
+  :root[data-lang="en"] h1 em { font-style: italic; }
+  .btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .btn { font-family: var(--display); font-size: 18px; letter-spacing: var(--ls); padding: 13px 30px; border-radius: 999px; cursor: pointer; border: 1px solid var(--gold);
+    color: #2a0612; background: linear-gradient(180deg, #f8e3a8, var(--gold) 55%, var(--gold-2)); box-shadow: 0 10px 26px rgba(231, 196, 106, .3), inset 0 1px 0 rgba(255,255,255,.6);
+    transition: transform .3s cubic-bezier(.2,1.5,.4,1); }
+  :root[data-lang="en"] .btn { font-size: 21px; font-style: italic; }
+  .btn.alt { color: var(--gold); background: rgba(231, 196, 106, .06); box-shadow: none; }
+  .btn:active { transform: scale(.95); }
+  .btn:focus-visible { outline: 2px solid var(--cream); outline-offset: 4px; }
+  .yes .photo { width: 120px; height: 150px; margin: 0 auto 16px; border-radius: 50%; padding: 4px; background: linear-gradient(135deg, #f8e3a8, var(--gold-2));
+    box-shadow: 0 10px 30px rgba(0,0,0,.4); }
+  .yes .photo img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; display: block; }
+  .yes h1 { margin-bottom: 12px; }
+  .yes p { margin: 0 0 18px; font-size: 14px; line-height: 2; color: var(--ink-soft); overflow-wrap: anywhere; }
+  :root[data-lang="en"] .yes p { font-size: 19px; line-height: 1.5; }
+  .seal { display: inline-grid; place-items: center; width: 108px; height: 108px; border-radius: 50%; margin-top: 4px; transform: rotate(-8deg) scale(0);
+    background: radial-gradient(circle at 35% 30%, #f8e3a8, var(--gold) 50%, var(--gold-2)); color: #3a1608; box-shadow: 0 8px 20px rgba(0,0,0,.4), inset 0 0 0 5px rgba(255,255,255,.25), inset 0 0 0 7px rgba(90, 50, 10, .25);
+    font-family: var(--display); font-size: 15px; line-height: 1.25; letter-spacing: .1em; text-align: center; padding: 10px; }
+  .st-yes .seal { animation: stamp .7s cubic-bezier(.2,1.6,.4,1) 1.6s forwards; }
+  @keyframes stamp { from { transform: rotate(-30deg) scale(2.4); opacity: 0; } to { transform: rotate(-8deg) scale(1); opacity: 1; } }
+  .seal small { display: block; font-family: "EB Garamond", serif; font-size: 11px; letter-spacing: .04em; opacity: .8; margin-top: 3px; }
+  .again { display: block; margin: 14px auto 0; font: inherit; font-size: 12px; color: var(--ink-soft); background: none; border: none; text-decoration: underline dotted; text-underline-offset: 3px; cursor: pointer; }
+  @media (max-height: 640px) { .boxWrap { transform: scale(.82); } .st-yes .boxWrap { transform: translateY(-10vh) scale(.5); } .yes .photo { width: 90px; height: 112px; } }
+  @media (prefers-reduced-motion: reduce) { .dust, .ring .glint, .closed .boxWrap, .hint { animation: none !important; } .lid, .ring { transition-duration: .01s !important; } }
+</style>
+</head>
+<body class="closed st-cover">
+<div class="dust" id="dust" aria-hidden="true"></div>
+<div class="spot" aria-hidden="true"></div>
+
+<main class="stage">
+  <div class="boxWrap" id="box" role="button" tabindex="0">
+    <div class="for" id="for"></div>
+    <div class="halo"></div>
+    <div class="base"><div class="trim"></div></div>
+    <div class="ring" aria-hidden="true"><svg viewBox="0 0 100 100">
+      <defs>
+        <linearGradient id="band" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff1c2"/><stop offset=".45" stop-color="#e7c46a"/><stop offset="1" stop-color="#9c6d1c"/></linearGradient>
+        <linearGradient id="gem" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#cfe8ff"/><stop offset="1" stop-color="#8fb9e8"/></linearGradient>
+      </defs>
+      <ellipse cx="50" cy="68" rx="28" ry="26" fill="none" stroke="url(#band)" stroke-width="7"/>
+      <path d="M42 40 h16 l-2 6 h-12 z" fill="url(#band)"/>
+      <g id="stone"><path d="M36 30 L42 22 H58 L64 30 L50 44 Z" fill="url(#gem)" stroke="#fff" stroke-width=".8"/>
+      <path d="M36 30 H64 M42 22 L46 30 L50 44 M58 22 L54 30 L50 44 M46 30 L50 22 L54 30" stroke="#ffffff" stroke-width=".6" fill="none" opacity=".8"/></g>
+      <path class="glint" d="M60 18 l1.5 4 4 1.5 -4 1.5 -1.5 4 -1.5 -4 -4 -1.5 4 -1.5z" fill="#fff"/>
+      <path class="glint" d="M38 24 l1 3 3 1 -3 1 -1 3 -1 -3 -3 -1 3 -1z" fill="#fff"/>
+      <path class="glint" d="M70 46 l1 3 3 1 -3 1 -1 3 -1 -3 -3 -1 3 -1z" fill="#fff"/>
+    </svg></div>
+    <div class="lid"><div class="face"></div><div class="inside"></div></div>
+    <div class="hint" id="hint"></div>
+  </div>
+
+  <div class="words">
+    <section class="layer story" id="story"></section>
+    <section class="layer ask">
+      <h1 id="question"></h1>
+      <div class="btns"><button class="btn" id="yes1" type="button"></button><button class="btn alt" id="yes2" type="button"></button></div>
+    </section>
+    <section class="layer yes">
+      <div class="photo" id="photo" hidden><img alt="" id="photoImg"></div>
+      <h1 id="yesTitle"></h1>
+      <p id="yesText"></p>
+      <div class="seal" id="seal"></div>
+      <button class="again" id="again" type="button"></button>
+    </section>
+  </div>
+</main>
+
+<!-- JTS:DATA -->
+<script src="../../shared/runtime.js"></script>
+<script src="schema.js"></script>
+<script>
+(function () {
+  const F = JTS.load(), L = JTS.L, R = (s) => JTS.rich(s), $ = (id) => document.getElementById(id);
+  // 戒指：宝石颜色、形状、戒圈（客人选）
+  const GEMS = { diamond: ['#ffffff', '#cfe8ff', '#8fb9e8'], ruby: ['#ffd0d8', '#e0115f', '#7a0026'], sapphire: ['#d6e4ff', '#2f5fd0', '#0f2a6e'],
+    emerald: ['#d4ffe8', '#1fa96b', '#06502f'], pink: ['#fff0f6', '#ff8fc0', '#c2457d'] };
+  const METALS = { gold: ['#fff1c2', '#e7c46a', '#9c6d1c'], silver: ['#ffffff', '#c9ced6', '#7d8591'], rose: ['#ffe1d6', '#e6a08a', '#a45a48'] };
+  [['gem', GEMS[F.gem]], ['band', METALS[F.metal]]].forEach(([id, cs]) => { if (cs) document.querySelectorAll('#' + id + ' stop').forEach((st, k) => st.setAttribute('stop-color', cs[k])); });
+  if (F.cut === 'heart') document.getElementById('stone').innerHTML = '<path d="M50 46 C 40 39, 33 33, 33 26.5 C 33 21, 37.5 18, 41.5 18 C 45 18, 48.5 20, 50 23.5 C 51.5 20, 55 18, 58.5 18 C 62.5 18, 67 21, 67 26.5 C 67 33, 60 39, 50 46 Z" fill="url(#gem)" stroke="#fff" stroke-width=".8"/>' +
+    '<path d="M50 23.5 L50 46 M41 22 L50 30 L59 22 M36 28 L50 30 L64 28" stroke="#fff" stroke-width=".5" fill="none" opacity=".75"/>';
+  const P = JTS.preview, reduce = JTS.reduce, KEY = 'jts-proposal:' + F.boy + ':' + F.girl;
+  const wait = (ms) => new Promise((r) => setTimeout(r, P || reduce ? 0 : ms));
+  const body = document.body;
+  const stage = (n) => { body.className = body.className.replace(/\bst-\w+/g, '').trim() + ' st-' + n; };
+
+  document.title = L('致 ', 'For ') + F.to;
+  $('for').textContent = L('致 ', 'For ') + F.to;
+  $('hint').textContent = F.boxHint;
+  $('story').innerHTML = (F.storyLines || []).filter(Boolean).map((l) => '<p>' + JTS.esc(l) + '</p>').join('');
+  $('question').innerHTML = R(F.question);
+  $('yes1').textContent = F.yesLabel;
+  $('yes2').textContent = F.yesLabel2;
+  $('yesTitle').innerHTML = R(F.yesTitle);
+  $('yesText').innerHTML = R(F.yesText);
+  $('again').textContent = L('再看一次', 'Watch again');
+  if (F.photo) { $('photoImg').src = F.photo; $('photo').hidden = false; }
+
+  // 金粉
+  let d = '';
+  for (let i = 0; i < 36; i++) d += '<i style="left:' + (Math.random() * 100).toFixed(1) + '%;--dx:' + ((Math.random() - 0.5) * 80).toFixed(0) + 'px;animation-duration:' + (9 + Math.random() * 10).toFixed(1) + 's;animation-delay:-' + (Math.random() * 18).toFixed(1) + 's"></i>';
+  $('dust').innerHTML = d;
+
+  JTS.music.init(JTS.musicCfg);
+  let opened = false;
+  async function open() {
+    if (opened) return;
+    opened = true;
+    JTS.music.start();
+    body.classList.remove('closed'); body.classList.add('open');
+    await wait(1700);
+    if (JTS.store.get(KEY) && location.hash !== '#again') { accept(true); return; }
+    stage('story');
+    for (const p of $('story').querySelectorAll('p')) { await wait(400); p.classList.add('on'); await wait(1500); }
+    await wait(1400);
+    stage('ask');
+  }
+  $('box').addEventListener('click', open);
+  $('box').addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
+
+  function accept(restored) {
+    const saved = JTS.store.get(KEY), date = (saved && saved.date) || JTS.today();
+    if (!saved) JTS.store.set(KEY, { date });
+    $('seal').innerHTML = JTS.esc(F.sealText) + '<small>' + JTS.esc(date) + '</small>';
+    stage('yes');
+    if (!restored) JTS.answer();
+    if (P) return;
+    const gold = ['#e7c46a', '#f8e3a8', '#b98a2e', '#fbf3e4', '#ff9eb5'];
+    setTimeout(() => {
+      const r = $('box').getBoundingClientRect();
+      JTS.fx.burst(r.left + r.width / 2, r.top + r.height * 0.4, { n: restored ? 60 : 140, colors: gold, shapes: ['rect', 'star', 'heart'], speed: 9 });
+      if (!restored) JTS.fx.rain({ colors: gold, shapes: ['rect', 'star'], ms: 3500 });
+    }, 600);
+  }
+  $('yes1').addEventListener('click', () => accept(false));
+  $('yes2').addEventListener('click', () => accept(false));
+  $('again').addEventListener('click', () => { location.hash = 'again'; location.reload(); });
+  if (location.hash === '#again') history.replaceState(null, '', location.pathname + location.search);
+
+  // 编辑器预览
+  if (P && P.step && P.step !== 'cover') {
+    opened = true;
+    body.classList.remove('closed'); body.classList.add('open');
+    if (P.step === 'story') { stage('story'); $('story').querySelectorAll('p').forEach((p) => p.classList.add('on')); }
+    else if (P.step === 'ask') stage('ask');
+    else if (P.step === 'yes') accept(true);
+  }
+})();
+</script>
+</body>
+</html>

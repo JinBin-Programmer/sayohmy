@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>For you</title>
+<meta name="theme-color" content="#590d22">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect x='4' y='8' width='32' height='24' rx='4' fill='%23c9184a'/%3E%3Crect x='10' y='16' width='20' height='9' rx='2' fill='%23d9d9e3'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Great+Vibes&family=Monoton&family=Noto+Sans+SC:wght@400;700&family=Noto+Serif+SC:wght@400;700&family=ZCOOL+QingKe+HuangYou&display=swap">
+<link rel="stylesheet" href="../../shared/runtime.css">
+<style>
+  /* 三套节日主题：颜色和字体都在这里换 */
+  .t-valentine { --bg1: #590d22; --bg2: #c9184a; --card: #fff0f3; --ink: #590d22; --soft: #a4566d; --accent: #c9184a; --title: "Great Vibes", "Noto Serif SC", cursive; --title-zh: "Noto Serif SC"; }
+  .t-n520 { --bg1: #12051f; --bg2: #4a1259; --card: #1d0b30; --ink: #ffe6f6; --soft: #c79ad6; --accent: #ff4fa3; --title: "ZCOOL QingKe HuangYou", "Noto Sans SC", sans-serif; --title-zh: "ZCOOL QingKe HuangYou"; }
+  .t-qixi { --bg1: #070b2a; --bg2: #1b2a6b; --card: #f6f1e6; --ink: #1b2a6b; --soft: #6b74a3; --accent: #c99a2e; --title: "Cormorant Garamond", "Noto Serif SC", serif; --title-zh: "Noto Serif SC"; }
+  :root { --music-fg: #fff; --music-bg: rgba(255,255,255,.12); --music-line: rgba(255,255,255,.35); }
+  * { box-sizing: border-box; }
+  html, body { min-height: 100%; }
+  body { margin: 0; color: var(--ink); font-family: "Noto Sans SC", sans-serif; -webkit-tap-highlight-color: transparent; background: linear-gradient(170deg, var(--bg1), var(--bg2)); background-attachment: fixed; }
+  .milky { position: fixed; inset: 0; pointer-events: none; display: none; background: linear-gradient(120deg, transparent 30%, rgba(200, 210, 255, .14) 45%, rgba(255, 230, 255, .2) 50%, rgba(200, 210, 255, .14) 55%, transparent 70%); }
+  .t-qixi .milky { display: block; }
+  .sky { position: fixed; inset: 0; pointer-events: none; }
+  .sky i { position: absolute; width: 2px; height: 2px; border-radius: 50%; background: #fff; animation: tw 3s ease-in-out infinite; }
+  .t-valentine .sky { display: none; }
+  @keyframes tw { 0%, 100% { opacity: .2; } 50% { opacity: .9; } }
+
+  .wrap { position: relative; z-index: 1; min-height: 100vh; display: grid; place-items: center; padding: calc(56px + env(safe-area-inset-top, 0px)) 16px calc(30px + env(safe-area-inset-bottom, 0px)); }
+  .card { width: min(100%, 420px); background: var(--card); border-radius: 24px; padding: 22px 20px 24px; text-align: center; box-shadow: 0 30px 60px rgba(0,0,0,.35); position: relative; overflow: hidden; animation: in .9s cubic-bezier(.2,1.2,.4,1) both; }
+  .t-n520 .card { box-shadow: 0 0 0 2px rgba(255, 79, 163, .5), 0 0 40px rgba(255, 79, 163, .35), 0 30px 60px rgba(0,0,0,.5); }
+  @keyframes in { from { opacity: 0; transform: translateY(30px) scale(.96); } }
+  .art { height: 150px; display: grid; place-items: center; }
+  .art svg { height: 150px; width: auto; max-width: 100%; overflow: visible; }
+  .art .neon { font-family: "Monoton", cursive; font-size: 84px; color: #fff; letter-spacing: .05em; text-shadow: 0 0 6px #fff, 0 0 18px var(--accent), 0 0 40px var(--accent), 0 0 80px #b5179e; animation: flick 4s infinite; }
+  @keyframes flick { 0%, 18%, 22%, 62%, 64%, 100% { opacity: 1; } 20%, 63% { opacity: .55; } }
+  .rose .petal { transform-box: fill-box; transform-origin: 50% 100%; animation: breathe 3.6s ease-in-out infinite; }
+  @keyframes breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.04); } }
+  .bridge .bird { animation: flap .6s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: center; }
+  @keyframes flap { to { transform: scaleY(.55); } }
+  .vega, .altair { animation: tw 2.4s ease-in-out infinite; }
+  h1 { margin: 6px 0 2px; font-family: var(--title); font-weight: 400; font-size: clamp(40px, 12vw, 56px); line-height: 1.1; color: var(--accent); overflow-wrap: anywhere; }
+  :root:not([data-lang="en"]) h1 { font-family: var(--title-zh), var(--title); font-weight: 700; font-size: clamp(32px, 9.6vw, 44px); letter-spacing: .06em; }
+  .t-n520 h1 { text-shadow: 0 0 12px rgba(255, 79, 163, .7); }
+  .to { font-size: 14px; color: var(--soft); letter-spacing: .14em; }
+  .openBtn { margin-top: 20px; font: inherit; font-weight: 700; font-size: 16px; color: #fff; background: var(--accent); border: none; border-radius: 999px; padding: 12px 28px; cursor: pointer; box-shadow: 0 8px 22px rgba(0,0,0,.25); animation: pulse 1.8s ease-in-out infinite; }
+  @keyframes pulse { 50% { transform: scale(1.06); } }
+  .st-scratch .openBtn, .st-reveal .openBtn { display: none; }
+
+  /* ================= 刮刮卡 ================= */
+  .scratch { position: relative; margin: 18px auto 0; width: 100%; aspect-ratio: 4 / 3; border-radius: 16px; overflow: hidden; display: none; touch-action: none; }
+  .st-scratch .scratch, .st-reveal .scratch { display: block; animation: in .7s cubic-bezier(.2,1.2,.4,1) both; }
+  .scratch.withPhoto { aspect-ratio: 1 / 1; }
+  .hidden { position: absolute; inset: 0; display: grid; place-items: center; background: radial-gradient(circle at 50% 40%, #fff, #ffe3ec); }
+  .t-n520 .hidden { background: radial-gradient(circle at 50% 40%, #3a1458, #160822); }
+  .t-qixi .hidden { background: radial-gradient(circle at 50% 40%, #fffaf0, #efe4cc); }
+  .hidden img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .hidden b { position: relative; padding: 6px 16px; font-family: var(--title); font-weight: 400; font-size: clamp(40px, 13vw, 64px); color: var(--accent); line-height: 1.1; overflow-wrap: anywhere; }
+  :root:not([data-lang="en"]) .hidden b { font-family: var(--title-zh), var(--title); font-weight: 700; letter-spacing: .08em; }
+  .withPhoto .hidden b { position: absolute; left: 0; right: 0; bottom: 0; padding: 30px 12px 14px; color: #fff; background: linear-gradient(transparent, rgba(0,0,0,.6)); font-size: clamp(32px, 10vw, 48px); }
+  .scratch canvas { position: absolute; inset: 0; width: 100%; height: 100%; cursor: crosshair; transition: opacity .9s ease; }
+  .scratch canvas.cleared { opacity: 0; pointer-events: none; }
+  .progress { margin-top: 10px; font-size: 12px; color: var(--soft); letter-spacing: .1em; }
+  .st-reveal .progress { display: none; }
+  .msg { display: none; margin-top: 18px; font-size: 15.5px; line-height: 1.9; overflow-wrap: anywhere; }
+  .st-reveal .msg { display: block; animation: in .9s ease both .3s; }
+  .msg .sign { margin-top: 10px; font-family: var(--title); font-size: 28px; color: var(--accent); }
+  :root:not([data-lang="en"]) .msg .sign { font-family: var(--title-zh), var(--title); font-size: 18px; }
+  .again { margin-top: 12px; font: inherit; font-size: 12px; color: var(--soft); background: none; border: none; text-decoration: underline dotted; cursor: pointer; }
+  @media (prefers-reduced-motion: reduce) { .card, .openBtn, .sky i, .art .neon, .rose .petal, .bridge .bird { animation: none !important; } }
+</style>
+</head>
+<body class="st-cover">
+<div class="milky" aria-hidden="true"></div>
+<div class="sky" id="sky" aria-hidden="true"></div>
+<main class="wrap">
+  <section class="card">
+    <div class="art" id="art"></div>
+    <h1 id="headline"></h1>
+    <div class="to" id="toLine"></div>
+    <button class="openBtn" id="open" type="button"></button>
+    <div class="scratch" id="scratch">
+      <div class="hidden" id="hidden"></div>
+      <canvas id="foil"></canvas>
+    </div>
+    <div class="progress" id="progress"></div>
+    <div class="msg"><div id="message"></div><div class="sign" id="sign"></div><button class="again" id="again" type="button"></button></div>
+  </section>
+</main>
+
+<!-- JTS:DATA -->
+<script src="../../shared/runtime.js"></script>
+<script src="schema.js"></script>
+<script>
+(function () {
+  const F = JTS.load(), L = JTS.L, esc = JTS.esc, $ = (id) => document.getElementById(id);
+  const P = JTS.preview, reduce = JTS.reduce, body = document.body;
+  const stage = (n) => { body.className = body.className.replace(/\bst-\w+/g, '').trim() + ' st-' + n; };
+  const occ = ['valentine', 'n520', 'qixi'].includes(F.occasion) ? F.occasion : 'valentine';
+  document.documentElement.classList.add('t-' + occ);
+
+  const THEME = {
+    valentine: { title: L('情人节快乐', "Happy Valentine's"), theme: '#590d22', fx: { colors: ['#c9184a', '#ff758f', '#ffb3c1', '#fff0f3'], shapes: ['petal', 'heart'] } },
+    n520: { title: L('520 · 我爱你', '520 · I love you'), theme: '#12051f', fx: { colors: ['#ff4fa3', '#f72585', '#4cc9f0', '#ffffff'], shapes: ['heart', 'star'] } },
+    qixi: { title: L('七夕快乐', 'Happy Qixi'), theme: '#070b2a', fx: { colors: ['#f2d58b', '#ffffff', '#c99a2e', '#aab8ff'], shapes: ['star', 'dot'] } },
+  }[occ];
+  document.querySelector('meta[name="theme-color"]').setAttribute('content', THEME.theme);
+
+  // ---- 每个节日的插画 ----
+  const ART = {
+    valentine: '<svg class="rose" viewBox="0 0 120 150" aria-hidden="true">' +
+      '<path d="M60 150 C 58 120, 62 100, 60 74" stroke="#2d6a4f" stroke-width="4" fill="none"/>' +
+      '<path d="M60 118 C 40 112, 30 98, 34 90 C 46 92, 56 104, 60 118 Z" fill="#40916c"/><path d="M61 104 C 78 100, 90 88, 88 80 C 76 82, 66 92, 61 104 Z" fill="#52b788"/>' +
+      '<g class="petal"><path d="M60 82 C 30 80, 26 48, 40 34 C 46 50, 56 56, 60 58 C 64 56, 74 50, 80 34 C 94 48, 90 80, 60 82 Z" fill="#a4133c"/>' +
+      '<path d="M60 70 C 42 68, 38 44, 50 30 C 54 42, 58 46, 60 48 C 62 46, 66 42, 70 30 C 82 44, 78 68, 60 70 Z" fill="#c9184a"/>' +
+      '<path d="M60 56 C 50 54, 48 38, 56 26 C 60 30, 62 34, 64 26 C 72 38, 70 54, 60 56 Z" fill="#ff4d6d"/><path d="M54 40 q6 -8 12 0" stroke="#800f2f" stroke-width="2" fill="none"/></g></svg>',
+    n520: '<div class="neon" aria-hidden="true">520</div>',
+    qixi: (() => {
+      let birds = '';
+      for (let k = 0; k <= 8; k++) {
+        const t = k / 8, x = 28 + t * 164, y = 92 - Math.sin(t * Math.PI) * 52;
+        birds += '<path class="bird" style="animation-delay:' + (k * 0.07).toFixed(2) + 's" d="M' + (x - 7) + ' ' + y + ' q7 -6 7 0 q0 -6 7 0" stroke="#1b2a6b" stroke-width="2" fill="none" stroke-linecap="round"/>';
+      }
+      return '<svg class="bridge" viewBox="0 0 220 150" aria-hidden="true">' +
+        '<circle class="altair" cx="20" cy="104" r="7" fill="#c99a2e" style="filter:drop-shadow(0 0 6px #f2d58b)"/>' +
+        '<circle class="vega" cx="200" cy="104" r="7" fill="#c99a2e" style="filter:drop-shadow(0 0 6px #f2d58b);animation-delay:1.2s"/>' + birds +
+        '<text x="20" y="130" text-anchor="middle" font-size="12" fill="#1b2a6b" font-family="Noto Sans SC">' + esc(F.boy) + '</text>' +
+        '<text x="200" y="130" text-anchor="middle" font-size="12" fill="#1b2a6b" font-family="Noto Sans SC">' + esc(F.girl) + '</text></svg>';
+    })(),
+  };
+  $('art').innerHTML = ART[occ];
+  if (occ !== 'valentine') {
+    $('sky').innerHTML = Array.from({ length: 70 }, () => '<i style="left:' + (Math.random() * 100).toFixed(1) + '%;top:' + (Math.random() * 100).toFixed(1) + '%;animation-delay:' + (Math.random() * 3).toFixed(1) + 's"></i>').join('');
+  }
+
+  const headline = F.headline || THEME.title;
+  document.title = headline;
+  $('headline').textContent = headline;
+  $('toLine').textContent = L('致 ', 'For ') + F.to;
+  $('open').textContent = L('打开惊喜', 'Open your surprise');
+  $('hidden').innerHTML = (F.photo ? '<img alt="" src="' + esc(F.photo) + '">' : '') + '<b>' + esc(F.secret) + '</b>';
+  if (F.photo) $('scratch').classList.add('withPhoto');
+  $('message').innerHTML = JTS.rich(F.message);
+  $('sign').textContent = '— ' + F.from;
+  $('again').textContent = L('再刮一次', 'Scratch again');
+
+  // ---- 银色涂层 ----
+  const cv = $('foil'), cx = cv.getContext('2d');
+  let ready = false, done = false, drawing = false, last = null, checkT = 0;
+  function paintFoil() {
+    const r = cv.getBoundingClientRect(), dpr = Math.min(2, window.devicePixelRatio || 1);
+    if (!r.width) return;
+    cv.width = Math.round(r.width * dpr); cv.height = Math.round(r.height * dpr);
+    cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    cx.globalCompositeOperation = 'source-over';
+    const g = cx.createLinearGradient(0, 0, r.width, r.height);
+    g.addColorStop(0, '#c9c9d4'); g.addColorStop(.35, '#f1f1f6'); g.addColorStop(.6, '#b4b4c2'); g.addColorStop(1, '#e4e4ec');
+    cx.fillStyle = g; cx.fillRect(0, 0, r.width, r.height);
+    for (let k = 0; k < 260; k++) { cx.fillStyle = 'rgba(255,255,255,' + (Math.random() * 0.6).toFixed(2) + ')'; cx.fillRect(Math.random() * r.width, Math.random() * r.height, 1.5, 1.5); }
+    cx.fillStyle = 'rgba(80, 80, 100, .55)';
+    cx.font = '600 ' + Math.max(15, r.width / 18) + 'px "Noto Sans SC", sans-serif';
+    cx.textAlign = 'center'; cx.textBaseline = 'middle';
+    cx.fillText('✦ ' + F.scratchHint + ' ✦', r.width / 2, r.height / 2);
+    ready = true;
+  }
+  function scratchAt(x, y) {
+    const r = cv.getBoundingClientRect(), px = x - r.left, py = y - r.top, rad = Math.max(18, r.width / 12);
+    cx.globalCompositeOperation = 'destination-out';
+    cx.lineCap = 'round'; cx.lineJoin = 'round'; cx.lineWidth = rad * 2;
+    cx.beginPath();
+    if (last) cx.moveTo(last[0], last[1]); else cx.moveTo(px, py);
+    cx.lineTo(px + 0.1, py + 0.1); cx.stroke();
+    last = [px, py];
+    const now = performance.now();
+    if (now - checkT > 180) { checkT = now; check(); }
+  }
+  // 抽查一些点，看刮掉了多少
+  function check() {
+    const w = cv.width, h = cv.height, data = cx.getImageData(0, 0, w, h).data;
+    let clear = 0, total = 0;
+    for (let y = 4; y < h; y += 12) for (let x = 4; x < w; x += 12) { total++; if (data[(y * w + x) * 4 + 3] < 40) clear++; }
+    const p = clear / total;
+    $('progress').textContent = L('已刮开 ', 'Revealed ') + Math.round(p * 100) + '%';
+    if (p > 0.5) reveal();
+  }
+  cv.addEventListener('pointerdown', (e) => { if (!ready || done) return; drawing = true; last = null; cv.setPointerCapture(e.pointerId); scratchAt(e.clientX, e.clientY); });
+  cv.addEventListener('pointermove', (e) => { if (drawing) scratchAt(e.clientX, e.clientY); });
+  ['pointerup', 'pointercancel'].forEach((t) => cv.addEventListener(t, () => { drawing = false; last = null; if (ready && !done) check(); }));
+
+  function reveal() {
+    if (done) return;
+    done = true;
+    cv.classList.add('cleared');
+    stage('reveal');
+    if (P) return;
+    const r = $('scratch').getBoundingClientRect();
+    JTS.fx.burst(r.left + r.width / 2, r.top + r.height / 2, Object.assign({ n: 120, speed: 8 }, THEME.fx));
+    JTS.fx.rain(Object.assign({ ms: 2600, rate: 4 }, THEME.fx));
+  }
+
+  JTS.music.init(JTS.musicCfg);
+  function toScratch() {
+    JTS.music.start();
+    stage('scratch');
+    $('progress').textContent = L('用手指来回刮', 'Rub it with your finger');
+    requestAnimationFrame(paintFoil);
+  }
+  $('open').addEventListener('click', toScratch);
+  $('again').addEventListener('click', () => { done = false; cv.classList.remove('cleared'); toScratch(); });
+  addEventListener('resize', () => { if (!done && body.classList.contains('st-scratch')) paintFoil(); });
+
+  if (P && P.step === 'scratch') toScratch();
+  else if (P && P.step === 'reveal') { stage('scratch'); reveal(); }
+})();
+</script>
+</body>
+</html>

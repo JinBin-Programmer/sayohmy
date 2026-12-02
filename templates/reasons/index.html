@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Reasons</title>
+<meta name="theme-color" content="#f3ecdf">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect x='6' y='6' width='22' height='28' rx='3' fill='%232c4bd8' transform='rotate(-10 17 20)'/%3E%3Crect x='12' y='6' width='22' height='28' rx='3' fill='%23e8553e'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Serif+Display:ital@0;1&family=Noto+Sans+SC:wght@500;900&family=Space+Grotesk:wght@500;700&display=swap">
+<link rel="stylesheet" href="../../shared/runtime.css">
+<style>
+  :root {
+    --bg: #f3ecdf; --ink: #161616; --tomato: #e8553e; --mustard: #f2b134; --cobalt: #2c4bd8; --pink: #f59bb6; --mint: #4fb38d;
+    --heavy: "Noto Sans SC", "Archivo Black", sans-serif;
+    --serif: "DM Serif Display", "Noto Sans SC", serif;
+    --body: "Noto Sans SC", "Space Grotesk", sans-serif;
+    --music-fg: #161616; --music-bg: #fff; --music-line: #161616;
+  }
+  :root[data-lang="en"] { --heavy: "Archivo Black", "Noto Sans SC", sans-serif; --body: "Space Grotesk", "Noto Sans SC", sans-serif; }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body { margin: 0; overflow: hidden; color: var(--ink); font-family: var(--body); background: var(--bg); -webkit-tap-highlight-color: transparent;
+    background-image: radial-gradient(rgba(22,22,22,.09) 1.2px, transparent 1.2px); background-size: 18px 18px; }
+  .layer { position: fixed; inset: 0; display: grid; place-items: center; padding: calc(56px + env(safe-area-inset-top, 0px)) 20px calc(30px + env(safe-area-inset-bottom, 0px));
+    opacity: 0; visibility: hidden; transition: opacity .6s ease, visibility 0s .6s; }
+  .st-cover #cover, .st-deck #deck, .st-end #end { opacity: 1; visibility: visible; transition: opacity .6s ease, visibility 0s; }
+
+  /* ================= 封面 ================= */
+  #cover { cursor: pointer; }
+  .poster { position: relative; width: min(84vw, 360px); aspect-ratio: 3 / 4; background: var(--tomato); border: 3px solid var(--ink); border-radius: 18px; box-shadow: 10px 10px 0 var(--ink);
+    padding: 26px 22px; display: grid; align-content: space-between; color: #fff; overflow: hidden; animation: wob 3s ease-in-out infinite; }
+  @keyframes wob { 0%, 100% { transform: rotate(-2deg); } 50% { transform: rotate(1.5deg) translateY(-6px); } }
+  .poster::before { content: ""; position: absolute; right: -60px; top: -60px; width: 200px; height: 200px; border-radius: 50%; background: var(--mustard); border: 3px solid var(--ink); }
+  .poster::after { content: "♥"; position: absolute; right: 22px; top: 30px; font-size: 54px; color: var(--ink); }
+  .poster .kick { position: relative; font-family: var(--heavy); font-size: 13px; letter-spacing: .2em; }
+  .poster h1 { position: relative; margin: 0; font-family: var(--heavy); font-weight: 900; font-size: clamp(38px, 11vw, 54px); line-height: 1.02; letter-spacing: -.01em; overflow-wrap: anywhere; color: #fff; -webkit-text-stroke: 1.5px var(--ink); paint-order: stroke fill; }
+  .poster .names { position: relative; display: inline-block; justify-self: start; background: #fff; color: var(--ink); border: 3px solid var(--ink); border-radius: 999px; padding: 6px 14px; font-weight: 700; font-size: 15px; }
+  .tapHint { position: absolute; left: 0; right: 0; bottom: calc(5vh + env(safe-area-inset-bottom, 0px)); text-align: center; font-family: var(--heavy); font-size: 13px; letter-spacing: .2em; animation: blink 1.8s steps(2) infinite; }
+  @keyframes blink { 50% { opacity: .3; } }
+
+  /* ================= 卡片堆 ================= */
+  .deck { position: relative; width: min(84vw, 360px); aspect-ratio: 3 / 4; touch-action: none; }
+  .card { position: absolute; inset: 0; border: 3px solid var(--ink); border-radius: 18px; box-shadow: 8px 8px 0 var(--ink); padding: 22px; display: grid; grid-template-rows: auto 1fr auto;
+    background: var(--c); color: var(--t); cursor: grab; user-select: none; -webkit-user-select: none; transform: translate(var(--x, 0), var(--y, 0)) rotate(var(--rot, 0deg)) scale(var(--s, 1));
+    transition: transform .45s cubic-bezier(.2,1.2,.4,1), opacity .45s; will-change: transform; }
+  .card.drag { transition: none; cursor: grabbing; }
+  .card.gone { opacity: 0; pointer-events: none; transition: transform .5s cubic-bezier(.5,0,.8,.6), opacity .5s .1s; }
+  .card .no { font-family: "Archivo Black", sans-serif; font-size: 15px; letter-spacing: .1em; }
+  .card .big { align-self: center; font-family: "Archivo Black", sans-serif; font-size: clamp(110px, 34vw, 160px); line-height: .85; letter-spacing: -.04em; opacity: .16; position: absolute; right: 14px; bottom: 60px; pointer-events: none; }
+  .card p { align-self: center; margin: 0; position: relative; font-family: var(--serif); font-size: clamp(26px, 7.6vw, 34px); line-height: 1.3; overflow-wrap: anywhere; }
+  :root:not([data-lang="en"]) .card p { font-family: var(--heavy); font-weight: 900; font-size: clamp(26px, 7.4vw, 34px); line-height: 1.4; }
+  .card .foot { display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; letter-spacing: .08em; }
+  .progress { position: absolute; left: 0; right: 0; top: calc(100% + 26px); text-align: center; font-family: "Archivo Black", sans-serif; font-size: 14px; }
+  .progress small { display: block; margin-top: 4px; font-family: var(--body); font-size: 12px; opacity: .6; }
+
+  /* ================= 结尾 ================= */
+  .endBox { width: min(88vw, 400px); text-align: center; }
+  .endBox h2 { margin: 0 0 14px; font-family: var(--serif); font-weight: 400; font-style: italic; font-size: clamp(38px, 11vw, 54px); line-height: 1.05; overflow-wrap: anywhere; }
+  :root:not([data-lang="en"]) .endBox h2 { font-family: var(--heavy); font-style: normal; font-weight: 900; }
+  .endBox p { margin: 0 0 18px; font-size: 16px; line-height: 1.8; overflow-wrap: anywhere; }
+  .stickers { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin: 18px 0; }
+  .stickers span { border: 3px solid var(--ink); border-radius: 999px; padding: 6px 14px; font-weight: 700; box-shadow: 4px 4px 0 var(--ink); transform: rotate(var(--r)); background: var(--c); color: var(--t); }
+  .sign { font-family: var(--serif); font-size: 22px; font-style: italic; }
+  .again { margin-top: 18px; font: inherit; font-weight: 700; color: var(--ink); background: #fff; border: 3px solid var(--ink); border-radius: 999px; padding: 10px 20px; box-shadow: 4px 4px 0 var(--ink); cursor: pointer; }
+  .again:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--ink); }
+  @media (prefers-reduced-motion: reduce) { .poster, .tapHint { animation: none; } .card { transition: none; } }
+</style>
+</head>
+<body class="st-cover">
+<section class="layer" id="cover" role="button" tabindex="0">
+  <div class="poster"><div class="kick" id="kick"></div><h1 id="title"></h1><div class="names" id="names"></div></div>
+  <div class="tapHint" id="tapHint"></div>
+</section>
+<section class="layer" id="deck"><div class="deck" id="pile"><div class="progress" id="progress"></div></div></section>
+<section class="layer" id="end">
+  <div class="endBox">
+    <h2 id="endTitle"></h2>
+    <p id="endText"></p>
+    <div class="stickers" id="stickers"></div>
+    <div class="sign" id="sign"></div>
+    <button class="again" id="again" type="button"></button>
+  </div>
+</section>
+
+<!-- JTS:DATA -->
+<script src="../../shared/runtime.js"></script>
+<script src="schema.js"></script>
+<script>
+(function () {
+  const F = JTS.load(), L = JTS.L, esc = JTS.esc, $ = (id) => document.getElementById(id);
+  const P = JTS.preview, reduce = JTS.reduce, body = document.body;
+  const stage = (n) => { body.className = body.className.replace(/\bst-\w+/g, '').trim() + ' st-' + n; };
+  const reasons = (F.reasons || []).filter(Boolean).slice(0, 52);
+  const n = reasons.length;
+  const css = (k) => getComputedStyle(document.documentElement).getPropertyValue(k).trim();   // 跟着配色走
+  const PAL = [[css('--tomato'), '#fff'], [css('--mustard'), '#161616'], [css('--cobalt'), '#fff'], [css('--pink'), '#161616'], [css('--mint'), '#fff'], ['#fff', '#161616']];
+
+  document.title = F.title.replace('{n}', n);
+  $('kick').textContent = L('致 ', 'FOR ') + F.to;
+  $('title').textContent = F.title.replace('{n}', n);
+  $('names').textContent = F.from + ' ♥ ' + F.to;
+  $('tapHint').textContent = L('点 一 下 开 始', 'TAP TO START');
+  $('endTitle').textContent = F.endTitle;
+  $('endText').innerHTML = JTS.rich(F.endText);
+  $('sign').textContent = '— ' + F.from;
+  $('again').textContent = L('再看一遍 ↺', 'Again ↺');
+  $('stickers').innerHTML = [L('无条件', 'NO MATTER WHAT'), L('每一天', 'EVERY DAY'), L('只有你', 'ONLY YOU')]
+    .map((t, i) => '<span style="--c:' + PAL[i][0] + ';--t:' + PAL[i][1] + ';--r:' + [-6, 4, -3][i] + 'deg">' + t + '</span>').join('');
+
+  // ---- 洗牌：第一张在最上面 ----
+  const pile = $('pile');
+  const cards = reasons.map((r, i) => {
+    const c = document.createElement('div');
+    const [bg, fg] = PAL[i % PAL.length];
+    c.className = 'card';
+    c.style.setProperty('--c', bg); c.style.setProperty('--t', fg);
+    c.style.zIndex = n - i;
+    c.innerHTML = '<div class="no">#' + String(i + 1).padStart(2, '0') + '</div><div class="big">' + (i + 1) + '</div><p>' + esc(r) + '</p>' +
+      '<div class="foot"><span>' + esc(F.from) + ' → ' + esc(F.to) + '</span><span>♥</span></div>';
+    pile.appendChild(c);
+    return c;
+  });
+  let top = 0;
+  function layout() {
+    cards.forEach((c, i) => {
+      if (i < top) return;
+      const d = i - top;
+      c.style.setProperty('--rot', (d === 0 ? 0 : (d % 2 ? 3 : -3) * Math.min(d, 2)) + 'deg');
+      c.style.setProperty('--y', Math.min(d, 3) * 6 + 'px');
+      c.style.setProperty('--s', (1 - Math.min(d, 3) * 0.03).toFixed(2));
+      c.style.visibility = d > 4 ? 'hidden' : '';
+    });
+    $('progress').innerHTML = Math.min(top + 1, n) + ' / ' + n + '<small>' + L('左右滑，或者点一下', 'Swipe or tap') + '</small>';
+  }
+  function throwCard(dir) {
+    const c = cards[top];
+    if (!c) return;
+    c.classList.remove('drag');
+    c.classList.add('gone');
+    c.style.setProperty('--x', dir * 140 + 'vw');
+    c.style.setProperty('--rot', dir * 40 + 'deg');
+    top += 1;
+    if (top >= n) setTimeout(finish, reduce ? 0 : 450); else layout();
+  }
+  // 拖着甩出去；拖不够远就弹回来；没拖就当点了一下
+  let start = null;
+  pile.addEventListener('pointerdown', (e) => {
+    const c = cards[top];
+    if (!c || !e.target.closest('.card') || e.target.closest('.card') !== c) return;
+    start = { x: e.clientX, y: e.clientY, c };
+    c.classList.add('drag');
+    c.setPointerCapture(e.pointerId);
+  });
+  pile.addEventListener('pointermove', (e) => {
+    if (!start) return;
+    const dx = e.clientX - start.x, dy = e.clientY - start.y;
+    start.c.style.setProperty('--x', dx + 'px'); start.c.style.setProperty('--y', dy + 'px'); start.c.style.setProperty('--rot', dx / 14 + 'deg');
+  });
+  pile.addEventListener('pointerup', (e) => {
+    if (!start) return;
+    const dx = e.clientX - start.x, moved = Math.hypot(dx, e.clientY - start.y);
+    const c = start.c; start = null;
+    if (Math.abs(dx) > 80 || moved < 6) throwCard(moved < 6 ? 1 : Math.sign(dx));
+    else { c.classList.remove('drag'); c.style.setProperty('--x', '0px'); layout(); }
+  });
+  pile.addEventListener('pointercancel', () => { if (start) { start.c.classList.remove('drag'); start = null; layout(); } });
+  document.addEventListener('keydown', (e) => { if (body.classList.contains('st-deck') && (e.key === 'ArrowRight' || e.key === ' ')) throwCard(1); });
+
+  function finish() {
+    stage('end');
+    if (!P) JTS.fx.burst(innerWidth / 2, innerHeight * 0.35, { n: 110, colors: PAL.map((p) => p[0]).concat('#161616'), shapes: ['rect', 'heart', 'star'] });
+  }
+  JTS.music.init(JTS.musicCfg);
+  function begin() { JTS.music.start(); if (!n) { finish(); return; } stage('deck'); layout(); }
+  $('cover').addEventListener('click', begin);
+  $('cover').addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); begin(); } });
+  $('again').addEventListener('click', () => { top = 0; cards.forEach((c) => { c.classList.remove('gone'); c.style.removeProperty('--x'); }); layout(); stage('deck'); });
+
+  if (P && P.step === 'deck') { stage('deck'); layout(); }
+  else if (P && P.step === 'end') finish();
+})();
+</script>
+</body>
+</html>

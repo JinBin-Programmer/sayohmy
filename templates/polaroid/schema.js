@@ -1,0 +1,68 @@
+/* 纪念日 · 拍立得回忆墙 —— 字段定义 */
+JTS.register({
+  id: 'polaroid',
+  version: 1,
+  name: { zh: '拍立得回忆墙', en: 'Polaroid Wall' },
+  category: { zh: '纪念日', en: 'Anniversary' },
+  occasions: ['anniversary', 'birthday', 'longdistance'],
+  tagline: {
+    zh: '一台复古拍立得。按一下快门，咔嚓吐出一张照片，慢慢显影，再夹到回忆墙上，一张一张挂满你们的故事。',
+    en: 'A retro instant camera. Press the shutter, a photo slides out, slowly develops, then gets clipped to the wall, until your whole story is hanging there.',
+  },
+  thumb: 'linear-gradient(180deg, transparent 0 30%, rgba(0,0,0,.08) 30% 31%, transparent 31%), radial-gradient(circle at 50% 74%, #2b2b2b 0 9%, #555 9% 11%, transparent 12%), linear-gradient(180deg, #f3e3cf 0 58%, #e9c7a6 58%)',
+  music: 'box',
+  steps: [
+    { id: 'cover', label: { zh: '相机', en: 'Camera' } },
+    { id: 'shots', label: { zh: '照片', en: 'Photos' } },
+    { id: 'end',   label: { zh: '结尾', en: 'Ending' } },
+  ],
+  fields: [
+    ...JTS.couple('cover'),
+    ...JTS.look([
+      { v: 'cork', swatch: 'linear-gradient(170deg, #e9c7a6, #c99a6e)', label: { zh: '软木板', en: 'Cork board' } },
+      { v: 'blush', swatch: 'linear-gradient(170deg, #ffe4ea, #f6b8c8)', label: { zh: '粉色', en: 'Blush' },
+        vars: { '--wall': 'linear-gradient(170deg, #fff1f4 0%, #ffd9e3 60%, #f6b8c8 100%)', '--ink': '#5a2a3a', '--soft': 'rgba(90, 42, 58, .65)', '--accent': '#e2678a', '--string': '#b5838d' } },
+      { v: 'mint', swatch: 'linear-gradient(170deg, #e6f6ef, #a8dcc6)', label: { zh: '薄荷绿', en: 'Mint' },
+        vars: { '--wall': 'linear-gradient(170deg, #f1fbf6 0%, #d5f0e3 60%, #a8dcc6 100%)', '--ink': '#234a3c', '--soft': 'rgba(35, 74, 60, .65)', '--accent': '#2f9e78', '--string': '#7aa894' } },
+      { v: 'night', swatch: 'linear-gradient(170deg, #1d1b2e, #3d3a5c)', label: { zh: '夜晚', en: 'Night' },
+        vars: { '--wall': 'radial-gradient(ellipse at 50% 20%, #45406a 0%, #262339 55%, #15131f 100%)', '--ink': '#fff4e6', '--soft': 'rgba(255, 244, 230, .7)', '--accent': '#ffd166', '--string': '#cdb98f',
+          '--music-fg': '#fff4e6', '--music-bg': 'rgba(255,255,255,.1)', '--music-line': 'rgba(255,244,230,.3)' } },
+    ], 'none'),
+    { key: 'camera', step: 'look', type: 'choice', label: { zh: '相机颜色', en: 'Camera colour' }, default: 'cream',
+      options: [
+        { v: 'cream', swatch: 'linear-gradient(#f6efe4, #e6dccb)', label: { zh: '奶油白', en: 'Cream' } },
+        { v: 'pink', swatch: 'linear-gradient(#ffc8d6, #f59ab4)', label: { zh: '粉红', en: 'Pink' } },
+        { v: 'mint', swatch: 'linear-gradient(#c9eedd, #8fd0b5)', label: { zh: '薄荷', en: 'Mint' } },
+        { v: 'black', swatch: 'linear-gradient(#4a4a4a, #222)', label: { zh: '经典黑', en: 'Classic black' } },
+      ] },
+    { key: 'title', step: 'cover', type: 'text', max: 22, label: { zh: '墙上的标题', en: 'Title on the wall' }, default: { zh: '我们的回忆墙', en: 'Our wall of us' } },
+    { key: 'startDate', step: 'cover', type: 'date', label: { zh: '在一起的那天（可不填）', en: 'Your day one (optional)' }, default: '2023-05-20' },
+    { key: 'shots', step: 'shots', type: 'list', max: 40, min: 1, label: { zh: '照片（一张拍立得一段）', en: 'Photos (one polaroid each)' },
+      hint: { zh: '照片可以先不放，会显示一张可爱的空白拍立得', en: 'Photos are optional: without one, it shows a cute blank polaroid' },
+      itemLabel: { zh: '照片', en: 'Photo' },
+      item: [
+        { key: 'photo', type: 'media', label: { zh: '照片或视频', en: 'Photo or video' } },
+        { key: 'caption', type: 'text', max: 30, label: { zh: '拍立得下面写的字', en: 'Written under the photo' } },
+        { key: 'date', type: 'text', max: 20, label: { zh: '什么时候（随便写）', en: 'When (anything)' } },
+      ],
+      default: {
+        zh: [
+          { photo: '', caption: '第一次见面，你好紧张', date: '2023 年 5 月' },
+          { photo: '', caption: '第一次一起看海', date: '那个夏天' },
+          { photo: '', caption: '你睡着的样子', date: '偷拍的' },
+          { photo: '', caption: '我们的第一个圣诞', date: '12 月 25 日' },
+          { photo: '', caption: '还有好多好多张要拍', date: '今天' },
+        ],
+        en: [
+          { photo: '', caption: 'First meeting, you were so nervous', date: 'May 2023' },
+          { photo: '', caption: 'Our first trip to the sea', date: 'That summer' },
+          { photo: '', caption: 'You, asleep', date: 'Secretly taken' },
+          { photo: '', caption: 'Our first Christmas', date: 'Dec 25' },
+          { photo: '', caption: 'So many more to take', date: 'Today' },
+        ],
+      } },
+    { key: 'endTitle', step: 'end', type: 'text', max: 24, label: { zh: '墙挂满以后的标题', en: 'Title when the wall is full' }, default: { zh: '这面墙，还挂不完我们', en: 'This wall is too small for us' } },
+    { key: 'endText', step: 'end', type: 'textarea', label: { zh: '最后的话', en: 'Final message' },
+      default: { zh: '谢谢你，陪我拍下每一个瞬间。\n下一张，也一起拍好不好？', en: 'Thank you for every moment we caught.\nShall we take the next one together?' } },
+  ],
+});

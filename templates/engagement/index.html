@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>We're engaged</title>
+<meta name="theme-color" content="#1c1216">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='25' r='10' fill='none' stroke='%23c9a063' stroke-width='3.5'/%3E%3Cpath d='M14 12 L18 7 H22 L26 12 L20 18 Z' fill='%23dff1ff' stroke='%23c9a063'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Great+Vibes&family=Noto+Serif+SC:wght@400;600&family=Ma+Shan+Zheng&display=swap">
+<link rel="stylesheet" href="../../shared/runtime.css">
+<style>
+  :root {
+    --bg: #fbf3e6; --bg-2: #f2dfc9; --card: #fffcf7; --field: #fff; --ink: #3b2f27; --soft: #8a7a6b; --gold: #c9a063; --gold-2: #9c7537; --line: #ecdcc6;
+    --velvet: color-mix(in srgb, var(--gold-2) 38%, #3a0f22);
+    --title: "Noto Serif SC", "Playfair Display", serif;
+    --script: "Ma Shan Zheng", "Great Vibes", cursive;
+    --body: "Noto Serif SC", "Playfair Display", "Songti SC", serif;
+    --music-fg: #3b2f27; --music-bg: rgba(255,252,247,.8); --music-line: #ecdcc6;
+  }
+  :root[data-lang="en"] { --title: "Playfair Display", "Noto Serif SC", serif; --script: "Great Vibes", "Ma Shan Zheng", cursive; --body: "Playfair Display", "Noto Serif SC", Georgia, serif; }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; color: var(--ink); font-family: var(--body); -webkit-tap-highlight-color: transparent; overflow-x: hidden;
+    background: radial-gradient(ellipse 80% 50% at 50% 0%, var(--bg-2), transparent 70%), var(--bg); }
+  body.locked { overflow: hidden; height: 100vh; }
+  .eyebrow { font-size: 12px; letter-spacing: .36em; text-transform: uppercase; color: var(--gold); }
+  :root[data-lang="en"] .eyebrow { letter-spacing: .26em; }
+  .shine { background: linear-gradient(100deg, var(--gold-2) 0%, var(--gold) 35%, color-mix(in srgb, var(--gold) 35%, #fff) 50%, var(--gold) 65%, var(--gold-2) 100%) 0 0 / 250% 100%;
+    -webkit-background-clip: text; background-clip: text; color: transparent; animation: shine 5s ease-in-out infinite; }
+  @keyframes shine { 0%, 100% { background-position: 100% 0; } 50% { background-position: 0 0; } }
+
+  /* ================= 开场：丝绒戒指盒 ================= */
+  .cover { position: fixed; inset: 0; z-index: 40; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; text-align: center; padding: 24px; color: #f6ecdc;
+    background: radial-gradient(circle at 50% 46%, color-mix(in srgb, var(--gold) 30%, #3a2630) 0%, #1c1216 55%, #0d0809 100%); transition: opacity 1s ease, visibility 0s 1s; }
+  .cover.gone { opacity: 0; visibility: hidden; pointer-events: none; }
+  .cover .who { font-family: var(--script); font-size: clamp(32px, 9vw, 46px); line-height: 1.1; color: #f6ecdc; overflow-wrap: anywhere; }
+  .cover .news { font-style: italic; color: rgba(246, 236, 220, .7); font-size: 16px; margin-top: -8px; }
+  .cover .eyebrow { color: color-mix(in srgb, var(--gold) 70%, #fff); }
+  .stage { position: relative; width: min(60vw, 240px); aspect-ratio: 1; margin: 6px 0; perspective: 700px; cursor: pointer; border: none; background: none; padding: 0; }
+  /* 光：打开后在戒指后面慢慢转 */
+  .rays { position: absolute; left: 50%; top: 36%; width: 220%; aspect-ratio: 1; transform: translate(-50%, -50%) scale(.3); opacity: 0; pointer-events: none;
+    background: repeating-conic-gradient(from 0deg, rgba(255, 236, 190, .28) 0 6deg, transparent 6deg 18deg); -webkit-mask: radial-gradient(circle, #000 0, transparent 62%); mask: radial-gradient(circle, #000 0, transparent 62%);
+    transition: opacity 1s ease .6s, transform 1.4s cubic-bezier(.2, .8, .2, 1) .5s; animation: spin 24s linear infinite; }
+  @keyframes spin { to { rotate: 360deg; } }
+  .open .rays { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  .box { position: absolute; left: 6%; right: 6%; bottom: 6%; height: 50%; }
+  .base { position: absolute; inset: 0; border-radius: 10px 10px 16px 16px; background: linear-gradient(180deg, color-mix(in srgb, var(--velvet) 85%, #fff), var(--velvet) 30%, color-mix(in srgb, var(--velvet) 75%, #000));
+    box-shadow: 0 26px 40px rgba(0, 0, 0, .55), inset 0 2px 0 rgba(255,255,255,.15); }
+  .base::after { content: ""; position: absolute; left: 0; right: 0; top: 46%; height: 3px; background: color-mix(in srgb, var(--gold) 70%, #fff); opacity: .55; }
+  /* 盒子里：缎面垫子 + 中间一道缝 */
+  .cushion { position: absolute; left: 7%; right: 7%; top: -14%; height: 30%; border-radius: 50%; background: radial-gradient(ellipse at 50% 30%, #fff8ee, #e8d6c0 60%, #b9a28a); box-shadow: inset 0 -4px 8px rgba(0,0,0,.25); opacity: 0; transition: opacity .3s .25s; }
+  .cushion::after { content: ""; position: absolute; left: 30%; right: 30%; top: 45%; height: 3px; border-radius: 3px; background: rgba(60, 40, 30, .45); }
+  .open .cushion { opacity: 1; }
+  .lid { position: absolute; left: -2%; right: -2%; bottom: 94%; height: 44%; transform-origin: 50% 100%; transform-style: preserve-3d; transition: transform 1s cubic-bezier(.5, -0.2, .25, 1.2); }
+  .lid .out, .lid .in { position: absolute; inset: 0; border-radius: 18px 18px 6px 6px; backface-visibility: hidden; }
+  .lid .out { background: linear-gradient(180deg, color-mix(in srgb, var(--velvet) 75%, #fff) 0%, var(--velvet) 40%, color-mix(in srgb, var(--velvet) 80%, #000)); box-shadow: inset 0 3px 0 rgba(255,255,255,.18), 0 8px 16px rgba(0,0,0,.35); }
+  .lid .in { transform: rotateX(180deg); background: radial-gradient(ellipse at 50% 70%, #fffaf2, #ead9c3 70%); box-shadow: inset 0 0 0 6px var(--velvet); }
+  .open .lid { transform: rotateX(-118deg); }
+  .gem { position: absolute; left: 50%; bottom: 58%; width: 54%; transform: translate(-50%, 40%) scale(.4); opacity: 0; transition: transform 1s cubic-bezier(.2, 1.4, .4, 1) .55s, opacity .5s .5s; filter: drop-shadow(0 8px 14px rgba(0,0,0,.45)); clip-path: inset(-20% -20% 17% -20%); }
+  .open .gem { transform: translate(-50%, 0) scale(1); opacity: 1; }
+  .gem .glint { transform-origin: center; transform-box: fill-box; animation: twinkle 1.8s ease-in-out infinite; }
+  .gem .glint:nth-of-type(2) { animation-delay: .6s; } .gem .glint:nth-of-type(3) { animation-delay: 1.2s; }
+  @keyframes twinkle { 0%, 100% { transform: scale(.3); opacity: .2; } 50% { transform: scale(1.1); opacity: 1; } }
+  .stage:not(.open) .box { animation: bob 2.8s ease-in-out infinite; }
+  @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+  .cover .tap { font-style: italic; color: rgba(246, 236, 220, .65); font-size: 16px; letter-spacing: .06em; transition: opacity .4s; }
+  .headline { min-height: 1.3em; font-family: var(--script); font-size: clamp(40px, 12vw, 64px); line-height: 1.15; color: color-mix(in srgb, var(--gold) 55%, #fff); overflow-wrap: anywhere; }
+  .headline span { display: inline-block; opacity: 0; transform: translateY(14px) scale(.8); animation: pop .5s cubic-bezier(.2, 1.5, .4, 1) forwards; }
+  @keyframes pop { to { opacity: 1; transform: none; } }
+  .open ~ .tap, .cover.said .tap { opacity: 0; }
+
+  /* ================= 正文 ================= */
+  .page { max-width: 540px; margin: 0 auto; padding: calc(40px + env(safe-area-inset-top, 0px)) 18px calc(56px + env(safe-area-inset-bottom, 0px)); display: grid; gap: 30px; text-align: center; }
+  .page > section { min-width: 0; }
+  section { opacity: 0; transform: translateY(22px); transition: opacity 1s ease, transform 1s ease; }
+  section.on { opacity: 1; transform: none; }
+  /* 照片框成一枚戒指 */
+  .hero { padding-top: 18px; }
+  .ringFrame { position: relative; width: min(66vw, 250px); aspect-ratio: 1; margin: 34px auto 24px; }
+  .ringFrame .band { position: absolute; inset: -12px; border-radius: 50%; background: conic-gradient(from 200deg, var(--gold-2), color-mix(in srgb, var(--gold) 40%, #fff), var(--gold), var(--gold-2), color-mix(in srgb, var(--gold) 50%, #fff), var(--gold-2));
+    box-shadow: 0 20px 40px color-mix(in srgb, var(--ink) 25%, transparent); }
+  .ringFrame .pic { position: absolute; inset: 0; border-radius: 50%; background: var(--card) center / cover no-repeat; box-shadow: inset 0 0 0 4px color-mix(in srgb, var(--gold) 35%, #fff); display: grid; place-items: center; }
+  .ringFrame .pic b { font-family: var(--script); font-weight: 400; font-size: clamp(54px, 17vw, 80px); color: var(--gold-2); }
+  .ringFrame .stone { position: absolute; left: 50%; top: -44px; width: 76px; transform: translateX(-50%); filter: drop-shadow(0 6px 10px rgba(0,0,0,.25)); }
+  .ringFrame .stone .glint { transform-origin: center; transform-box: fill-box; animation: twinkle 2s ease-in-out infinite; }
+  .hero h1 { margin: 6px 0 4px; font-family: var(--script); font-weight: 400; font-size: clamp(48px, 14vw, 76px); line-height: 1.1; overflow-wrap: anywhere; }
+  .hero .names { font-family: var(--title); font-size: clamp(22px, 6.4vw, 28px); letter-spacing: .04em; overflow-wrap: anywhere; }
+  .hero .when { margin-top: 12px; display: inline-flex; gap: 10px; align-items: center; color: var(--soft); font-size: 15px; font-style: italic; }
+  .hero .when::before, .hero .when::after { content: "✦"; color: var(--gold); font-style: normal; font-size: 11px; }
+  /* 故事：一张有横线的信纸 */
+  .letter { position: relative; text-align: left; background: var(--card); border-radius: 4px; padding: 30px 22px 24px; box-shadow: 0 14px 34px color-mix(in srgb, var(--ink) 12%, transparent); transform: rotate(-.6deg);
+    background-image: repeating-linear-gradient(transparent 0 33px, color-mix(in srgb, var(--gold) 22%, transparent) 33px 34px); background-position: 0 62px; }
+  .letter .stamp { position: absolute; right: 14px; top: -16px; width: 62px; height: 62px; border-radius: 50%; border: 2px dashed var(--gold); display: grid; place-items: center; background: var(--card); transform: rotate(12deg); color: var(--gold-2); font-size: 26px; }
+  .letter .eyebrow { margin-bottom: 14px; }
+  .story { margin: 0; font-size: 17px; line-height: 34px; overflow-wrap: anywhere; }
+  :root[data-lang="en"] .story { font-style: italic; font-size: 19px; }
+  .pics { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 18px 22px 10px; margin: 6px -22px 0; scrollbar-width: none; }
+  .pics::-webkit-scrollbar { display: none; }
+  .pics figure { flex: none; width: min(62vw, 230px); margin: 0; background: #fff; padding: 8px 8px 0; box-shadow: 0 10px 24px color-mix(in srgb, var(--ink) 16%, transparent); scroll-snap-align: center; transform: rotate(var(--r)); }
+  .pics img, .pics video { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block; background: #000; }
+  .pics figcaption { font-family: var(--script); font-size: 22px; color: #3b2f27; text-align: center; padding: 6px 4px 8px; min-height: 1.4em; }
+  /* 派对 */
+  .party { background: var(--card); border: 1px solid var(--line); border-radius: 24px; padding: 26px 20px; box-shadow: 0 14px 40px color-mix(in srgb, var(--ink) 8%, transparent); }
+  .cheers { width: 120px; height: 90px; margin: -6px auto 2px; display: block; color: var(--gold); }
+  .cheers .gl { transform-box: fill-box; transition: transform 1s cubic-bezier(.3, 1.6, .5, 1) .4s; }
+  .cheers .gl.l { transform-origin: 100% 100%; transform: rotate(-26deg) translateX(-10px); }
+  .cheers .gl.r { transform-origin: 0% 100%; transform: rotate(26deg) translateX(10px); }
+  .on .cheers .gl.l { transform: rotate(-8deg); } .on .cheers .gl.r { transform: rotate(8deg); }
+  .cheers .bub { fill: var(--gold); opacity: 0; }
+  .on .cheers .bub { animation: bub 2.4s ease-out 1.2s infinite; }
+  .on .cheers .bub:nth-of-type(2) { animation-delay: 1.5s; } .on .cheers .bub:nth-of-type(3) { animation-delay: 1.8s; }
+  @keyframes bub { 0% { opacity: 0; transform: translateY(0); } 20% { opacity: 1; } 100% { opacity: 0; transform: translateY(-26px); } }
+  .party h2 { margin: 0 0 10px; font-family: var(--script); font-weight: 400; font-size: 44px; line-height: 1.1; color: var(--gold-2); }
+  :root[data-lang="en"] .party h2 { font-size: clamp(36px, 10.5vw, 46px); }
+  .partyText { color: var(--soft); line-height: 1.8; margin: 0 0 20px; overflow-wrap: anywhere; }
+  .count { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 22px; }
+  .count div { aspect-ratio: 1; border-radius: 50%; display: grid; place-content: center; background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--gold) 18%, var(--card)), var(--card)); border: 1px solid color-mix(in srgb, var(--gold) 45%, transparent); }
+  .count b { display: block; font-family: var(--title); font-weight: 600; font-size: clamp(22px, 7vw, 30px); line-height: 1; color: var(--gold-2); }
+  .count small { font-size: 10px; color: var(--soft); letter-spacing: .12em; text-transform: uppercase; }
+  .countDone { font-family: var(--script); font-size: 36px; color: var(--gold-2); margin-bottom: 18px; }
+  .tiles { display: grid; gap: 12px; text-align: left; }
+  .tile { display: grid; grid-template-columns: 44px 1fr; gap: 14px; align-items: start; border-top: 1px solid var(--line); padding-top: 16px; }
+  .tile .ic { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: color-mix(in srgb, var(--gold) 14%, var(--card)); color: var(--gold-2); }
+  .tile .ic svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  .tile h3 { margin: 2px 0 4px; font-size: 12px; letter-spacing: .26em; text-transform: uppercase; color: var(--gold); font-weight: 600; }
+  .tile p { margin: 0 0 2px; line-height: 1.6; overflow-wrap: anywhere; }
+  .tile .big { font-size: 19px; font-weight: 600; }
+  .btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .btn { display: inline-flex; align-items: center; gap: 6px; font: inherit; font-size: 14px; color: var(--ink); background: transparent; border: 1px solid var(--line); border-radius: 999px; padding: 9px 15px; text-decoration: none; cursor: pointer; }
+  .btn.solid { color: var(--on-gold, #fff); background: var(--gold-2); border-color: transparent; }
+  /* 出席回复 */
+  .rsvp { margin-top: 22px; border-top: 1px solid var(--line); padding-top: 20px; }
+  .rsvp h3 { margin: 0 0 4px; font-family: var(--script); font-weight: 400; font-size: 40px; color: var(--gold-2); }
+  .rsvp .by { margin: 0 0 16px; color: var(--soft); font-size: 14px; }
+  .rsvpForm { display: grid; gap: 14px; text-align: left; }
+  .rsvpForm label { display: grid; gap: 6px; font-size: 14px; color: var(--soft); }
+  .rsvpForm input, .rsvpForm textarea { font: inherit; font-size: 16px; color: var(--ink); background: var(--field); border: 1px solid var(--line); border-radius: 14px; padding: 11px 13px; width: 100%; }
+  .rsvpForm textarea { min-height: 72px; resize: vertical; }
+  .pick { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .pick button { font: inherit; font-size: 15px; color: var(--ink); background: var(--field); border: 1px solid var(--line); border-radius: 999px; padding: 12px 8px; cursor: pointer; transition: all .25s; }
+  .pick button.on { background: var(--gold-2); border-color: transparent; color: var(--on-gold, #fff); }
+  .stepper { display: inline-grid; grid-template-columns: 44px 56px 44px; align-items: center; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; background: var(--field); width: max-content; }
+  .stepper button { font: inherit; font-size: 20px; height: 44px; border: none; background: none; color: var(--ink); cursor: pointer; }
+  .stepper output { text-align: center; font-size: 18px; font-weight: 600; }
+  .send { justify-self: center; font-size: 16px; padding: 12px 30px; }
+  .err { min-height: 1.2em; margin: 0; font-size: 14px; color: #c0392b; text-align: center; }
+  .thanks { display: grid; gap: 10px; justify-items: center; }
+  .thanks b { font-family: var(--script); font-weight: 400; font-size: 36px; color: var(--gold-2); }
+  /* 结尾 */
+  .end { padding: 12px 0 30px; }
+  .end .closing { line-height: 1.9; overflow-wrap: anywhere; }
+  :root[data-lang="en"] .end .closing { font-style: italic; font-size: 19px; }
+  .end .names { font-family: var(--script); font-size: clamp(44px, 13vw, 58px); line-height: 1.15; margin-top: 8px; overflow-wrap: anywhere; }
+  @media (prefers-reduced-motion: reduce) { .rays, .gem .glint, .box, .shine, .stone .glint { animation: none !important; } section { transition: none; } }
+</style>
+</head>
+<body class="locked">
+
+<div class="cover" id="cover">
+  <div class="eyebrow" id="coverEyebrow"></div>
+  <div class="who" id="who"></div>
+  <div class="news" id="news"></div>
+  <button class="stage" id="stage" type="button">
+    <div class="rays"></div>
+    <div class="box">
+      <div class="base"><div class="cushion"></div></div>
+      <svg class="gem" viewBox="0 0 100 110" aria-hidden="true"></svg>
+      <div class="lid"><div class="out"></div><div class="in"></div></div>
+    </div>
+  </button>
+  <div class="headline" id="headline"></div>
+  <div class="tap" id="tap"></div>
+</div>
+
+<main class="page">
+  <section class="hero" id="hero">
+    <div class="ringFrame"><div class="band"></div><div class="pic" id="pic"><b id="mono"></b></div><svg class="stone" viewBox="0 0 100 70" aria-hidden="true"></svg></div>
+    <div class="eyebrow" id="heroEyebrow"></div>
+    <h1 class="shine" id="title"></h1>
+    <div class="names" id="names"></div>
+    <div class="when" id="when"></div>
+  </section>
+  <section id="storySec">
+    <div class="letter"><span class="stamp">💍</span><div class="eyebrow" id="storyEyebrow"></div><p class="story" id="story"></p></div>
+    <div class="pics" id="pics"></div>
+  </section>
+  <section class="party" id="party">
+    <svg class="cheers" viewBox="0 0 120 90" aria-hidden="true">
+      <g class="gl l"><path d="M40 10 h22 l-3 26 a8 8 0 0 1 -16 0 z" fill="color-mix(in srgb, currentColor 20%, transparent)" stroke="currentColor" stroke-width="2"/><path d="M51 44 v28 M42 74 h18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></g>
+      <g class="gl r"><path d="M58 10 h22 l-3 26 a8 8 0 0 1 -16 0 z" fill="color-mix(in srgb, currentColor 20%, transparent)" stroke="currentColor" stroke-width="2"/><path d="M69 44 v28 M60 74 h18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></g>
+      <circle class="bub" cx="56" cy="10" r="2.2"/><circle class="bub" cx="62" cy="8" r="1.6"/><circle class="bub" cx="66" cy="12" r="1.9"/>
+    </svg>
+    <h2 id="partyTitle"></h2>
+    <p class="partyText" id="partyText"></p>
+    <div class="count" id="count"></div>
+    <div class="tiles">
+      <div class="tile"><span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>
+        <div><h3 id="whenTitle"></h3><p class="big" id="dateText"></p><p id="timeText"></p><div class="btns" id="cal"></div></div></div>
+      <div class="tile"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span>
+        <div><h3 id="whereTitle"></h3><p class="big" id="venue"></p><p id="address"></p><div class="btns" id="maps"></div></div></div>
+      <div class="tile" id="dressBlock"><span class="ic"><svg viewBox="0 0 24 24"><path d="M9 3l3 3 3-3 4 3-2 4-2-1v12H9V9L7 10 5 6z"/></svg></span>
+        <div><h3 id="dressTitle"></h3><p id="dress"></p></div></div>
+    </div>
+    <div class="rsvp"><h3>RSVP</h3><div id="rsvpBody"></div></div>
+  </section>
+  <section class="end" id="end">
+    <p class="closing" id="closing"></p>
+    <div class="names shine" id="endNames"></div>
+  </section>
+</main>
+
+<!-- JTS:DATA -->
+<script src="../../shared/runtime.js"></script>
+<script src="../../shared/invite.js"></script>
+<script src="schema.js"></script>
+<script>
+(function () {
+  const F = JTS.load(), L = JTS.L, Lf = JTS.Lf, esc = JTS.esc, $ = (id) => document.getElementById(id), I = JTS.invite;
+  const P = JTS.preview, body = document.body;
+  const A = F.boy || '', B = F.girl || '';
+  const COL = ['#ffffff', '#f3e3c3', '#e9c46a', '#d9b26f', '#f4c2c2'];
+  document.title = (F.title || '') + ' · ' + A + ' & ' + B;
+
+  // ---- 戒指：金圈 + 钻石（开场的盒子里、照片框上面都用） ----
+  const DEFS = '<defs><linearGradient id="band" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff1c2"/><stop offset=".45" stop-color="#d9b26f"/><stop offset="1" stop-color="#9c7537"/></linearGradient>' +
+    '<linearGradient id="gemc" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#d7ecff"/><stop offset="1" stop-color="#93bce9"/></linearGradient></defs>';
+  const STONE = (dx, dy) => '<g transform="translate(' + dx + ' ' + dy + ')"><path d="M34 32 L41 23 H59 L66 32 L50 48 Z" fill="url(#gemc)" stroke="#fff" stroke-width=".8"/>' +
+    '<path d="M34 32 H66 M41 23 L45 32 L50 48 M59 23 L55 32 L50 48 M45 32 L50 23 L55 32" stroke="#fff" stroke-width=".6" fill="none" opacity=".85"/></g>';
+  const GLINTS = '<path class="glint" d="M64 16 l1.6 4.2 4.2 1.6 -4.2 1.6 -1.6 4.2 -1.6 -4.2 -4.2 -1.6 4.2 -1.6z" fill="#fff"/><path class="glint" d="M30 20 l1 3 3 1 -3 1 -1 3 -1 -3 -3 -1 3 -1z" fill="#fff"/><path class="glint" d="M76 40 l1 3 3 1 -3 1 -1 3 -1 -3 -3 -1 3 -1z" fill="#fff"/>';
+  document.querySelector('.gem').innerHTML = DEFS + '<ellipse cx="50" cy="74" rx="30" ry="28" fill="none" stroke="url(#band)" stroke-width="7"/><path d="M42 44 h16 l-2 6 h-12 z" fill="url(#band)"/>' + STONE(0, 0) + GLINTS;
+  document.querySelector('.stone').innerHTML = DEFS.replace(/id="(band|gemc)"/g, 'id="$1b"') + '<path d="M40 56 h20 l-3 10 h-14 z" fill="url(#bandb)"/>' + STONE(0, 10).replace('url(#gemc)', 'url(#gemcb)') + GLINTS;
+
+  // ---- 开场 ----
+  $('coverEyebrow').textContent = L('一个好消息', 'Some happy news');
+  $('who').textContent = A + ' & ' + B;
+  $('news').textContent = L('有件事想第一个告诉你', 'have something to tell you');
+  $('stage').setAttribute('aria-label', L('打开戒指盒', 'Open the ring box'));
+  $('tap').textContent = L('轻触打开戒指盒', 'Tap to open the box');
+
+  // ---- 主照片、标题 ----
+  if (F.photo) { $('pic').style.backgroundImage = 'url("' + F.photo + '")'; $('mono').remove(); }
+  else $('mono').textContent = JTS.initial(A) + '&' + JTS.initial(B);
+  $('heroEyebrow').textContent = L('一个好消息', 'Some happy news');
+  $('title').textContent = F.title || '';
+  $('names').textContent = A + ' & ' + B;
+  const on = JTS.parseDate(F.proposedOn);
+  $('when').textContent = [on ? JTS.fmtDate(on) : '', F.proposedAt || ''].filter(Boolean).join(' · ');
+  if (!$('when').textContent) $('when').remove();
+
+  // ---- 故事 ----
+  $('storyEyebrow').textContent = L('求婚的故事', 'How it happened');
+  $('story').innerHTML = JTS.rich(F.story || '');
+  const nPics = I.photos($('pics'), F.photos, 2);
+  if (!F.story) $('storySec').querySelector('.letter').remove();
+  if (!nPics && !F.story) $('storySec').remove();
+
+  // ---- 派对（选了"只宣布"就整块拿掉） ----
+  if (F.mode === 'announce') $('party').remove();
+  else {
+    const W = I.when(F.date, F.time);
+    $('partyTitle').textContent = L('一起来庆祝吧', 'Come celebrate with us');
+    $('partyText').innerHTML = JTS.rich(F.partyText || '');
+    I.countdown($('count'), W.at, L('就是今天！', "It's today!"), L('谢谢你来 ♥', 'Thank you for coming ♥'));
+    $('whenTitle').textContent = L('时间', 'When');
+    $('dateText').textContent = W.day ? W.date + ' · ' + W.weekday : L('日期待定', 'Date to be announced');
+    $('timeText').textContent = W.time;
+    $('whereTitle').textContent = L('地点', 'Where');
+    $('venue').textContent = F.venue || '';
+    $('address').innerHTML = JTS.rich(F.address || '');
+    I.maps($('maps'), F.venue, F.address);
+    const title = Lf('{a} & {b} 的订婚派对', "{a} & {b}'s engagement party", { a: A, b: B });
+    I.calendar($('cal'), { when: W, title, where: [F.venue, F.address].filter(Boolean).join(', '), hours: 4, file: 'engagement' });
+    $('dressTitle').textContent = L('服装', 'Dress code');
+    $('dress').textContent = F.dress || '';
+    if (!F.dress) $('dressBlock').remove();
+    I.rsvp($('rsvpBody'), { key: 'jts-rsvp:' + A + ':' + B, title, by: F.rsvpBy, max: F.maxGuests, phone: F.phone, colors: COL, shapes: ['heart', 'star', 'dot'],
+      hostErr: L('暂时送不出去，请直接告诉新人 ♥', "Couldn't send it. Please tell the couple directly ♥") });
+  }
+
+  $('closing').innerHTML = JTS.rich(F.closing || '');
+  $('endNames').textContent = A + ' & ' + B;
+
+  // ---- 打开：盒盖翻开 → 戒指升起、发光 → 大标题一个字一个字出来 → 进正文 ----
+  I.reveal();
+  JTS.music.init(JTS.musicCfg);
+  let opened = false;
+  function open(instant) {
+    if (opened) return;
+    opened = true;
+    JTS.music.start();
+    const go = () => { $('cover').classList.add('gone'); body.classList.remove('locked'); };
+    if (instant || JTS.reduce) { $('stage').classList.add('open'); go(); return; }
+    $('stage').classList.add('open');
+    $('cover').classList.add('said');
+    setTimeout(() => {
+      const r = $('stage').getBoundingClientRect();
+      JTS.fx.burst(r.left + r.width / 2, r.top + r.height * 0.4, { n: 120, colors: COL, shapes: ['star', 'heart', 'dot'], speed: 8 });
+      $('headline').innerHTML = JTS.letters(F.title || '', 0.07);
+    }, 1100);
+    setTimeout(go, 1100 + 900 + Array.from(F.title || '').length * 70 + 900);
+    setTimeout(() => JTS.fx.rain({ colors: COL, shapes: ['star', 'dot'], ms: 2400, rate: 4 }), 3600);
+  }
+  $('stage').addEventListener('click', () => open(false));
+  if (P && P.step && P.step !== 'cover') {
+    open(true);
+    const target = { story: 'storySec', party: 'party' }[P.step];
+    if (target && $(target)) $(target).scrollIntoView({ block: 'start', behavior: 'instant' });
+  }
+})();
+</script>
+</body>
+</html>

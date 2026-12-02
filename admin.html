@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2a1f2d">
+<meta name="robots" content="noindex, nofollow">
+<title>Say Oh My! 店主后台</title>
+<style>
+  :root { --bg: #f4f1ee; --ink: #2a1f2d; --soft: #7d6f78; --line: #e4dbd4; --rose: #e2678a; --ok: #23794a; }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; background: var(--bg); color: var(--ink); font-size: 15px; }
+  header { background: var(--ink); color: #fff; padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  header b { font-size: 16px; } header small { opacity: .7; }
+  main { max-width: 980px; margin: 0 auto; padding: 20px; display: grid; gap: 16px; }
+  .box { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 18px; }
+  .box h2 { margin: 0 0 12px; font-size: 16px; display: flex; align-items: center; gap: 10px; }
+  .box h2 .right { margin-left: auto; display: flex; gap: 8px; }
+  .row { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; }
+  label { display: block; font-size: 12px; color: var(--soft); margin-bottom: 4px; }
+  input, select, textarea { width: 100%; font: inherit; border: 1px solid var(--line); border-radius: 10px; padding: 9px 11px; background: #fffdfb; }
+  textarea { min-height: 220px; line-height: 1.6; resize: vertical; }
+  .code { font-family: ui-monospace, Menlo, monospace; font-size: 32px; letter-spacing: .14em; font-weight: 700; color: var(--rose); margin: 12px 0 4px; }
+  .muted { color: var(--soft); font-size: 13px; }
+  button { font: inherit; border: none; border-radius: 999px; padding: 9px 16px; cursor: pointer; background: var(--ink); color: #fff; }
+  button:disabled { opacity: .5; cursor: default; }
+  button.ghost { background: #fff; color: var(--ink); border: 1px solid var(--line); }
+  button.pink { background: var(--rose); }
+  button.sm { padding: 4px 10px; font-size: 12px; }
+  button.danger { color: #b3261e; }
+  .btns { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+  .table { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--line); vertical-align: top; white-space: nowrap; }
+  td.note { white-space: normal; min-width: 140px; }
+  td.mono { font-family: ui-monospace, Menlo, monospace; font-weight: 700; }
+  .pill { display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: #f1ece8; color: var(--soft); }
+  .pill.bound { background: #fff1d6; color: #9a6a12; }
+  .pill.live { background: #dcf3e4; color: var(--ok); }
+  .pill.wait { background: #ffe9a8; color: #8a5a00; }
+  select.sm { font: inherit; font-size: 12px; padding: 3px 6px; border-radius: 8px; border: 1px solid #ddd; }
+  .detail { background: #faf7f4; border-radius: 10px; padding: 10px 12px; margin: 6px 0; white-space: normal; line-height: 1.7; }
+  .detail a { color: var(--rose); word-break: break-all; }
+  .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: var(--ink); color: #fff; padding: 9px 16px; border-radius: 999px; font-size: 14px; z-index: 9; }
+  .warn { background: #fff4e0; border: 1px solid #f2d39a; border-radius: 12px; padding: 10px 12px; font-size: 13px; line-height: 1.6; }
+  .err { background: #fdecea; border-color: #f3b8b2; }
+  .stats { display: flex; gap: 18px; flex-wrap: wrap; font-size: 13px; color: var(--soft); margin-bottom: 10px; }
+  .stats b { color: var(--ink); font-size: 18px; margin-right: 4px; }
+  /* 客人从哪里来：每个来源几张单、多少钱（已付款的） */
+  .srcs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; font-size: 13px; }
+  .srcs:empty { display: none; }
+  .srcs .t { width: 100%; color: var(--soft); }
+  .srcs span { background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; }
+  .srcs span b { margin-right: 4px; }
+  header .out { background: rgba(255,255,255,.12); color: #fff; padding: 6px 12px; font-size: 13px; }
+  .login { max-width: 420px; margin: 12vh auto 0; }
+  .login h2 { font-size: 20px; }
+  .login input { font-size: 16px; }
+  .login .err-line { color: #b3261e; font-size: 13px; min-height: 1.2em; margin-top: 8px; }
+  input, select, textarea { font-size: 16px; }   /* 手机上小于 16px 会自动放大 */
+  /* 手机：订单表变成一张一张卡片 */
+  @media (max-width: 700px) {
+    main { padding: 12px; }
+    header { padding: 12px 14px; } header .tag { display: none; }
+    table, thead, tbody, tr, td { display: block; width: 100%; }
+    thead { display: none; }
+    tr { background: #faf7f4; border-radius: 14px; padding: 10px 12px; margin-bottom: 10px; }
+    td { border: 0; padding: 3px 0; white-space: normal; }
+    td.mono { font-size: 17px; }
+    td:last-child { padding-top: 8px; display: flex; gap: 6px; flex-wrap: wrap; }
+    tr.more td { padding: 0; }
+    button.sm { padding: 8px 12px; font-size: 13px; }
+  }
+</style>
+</head>
+<body>
+<header><div><b>Say Oh My! 店主后台</b> <small class="tag">· 只给你自己用，别把登录链接给别人</small></div><button class="out" id="logout" type="button" hidden>登出</button></header>
+<main id="loginBox" hidden>
+  <section class="box login">
+    <h2>店主登录</h2>
+    <p class="muted" style="margin:0 0 12px">在电脑终端跑 <code>./publish.sh admin-link</code>，用手机打开它给的链接就会自动登录。也可以把后台密码（<code>jts_admin/admin-token.js</code> 里的 token）贴在这里：</p>
+    <form id="loginForm" autocomplete="off"><input id="pw" type="password" placeholder="后台密码" autocomplete="current-password"><div class="btns"><button class="pink" type="submit">登录</button></div></form>
+    <div class="err-line" id="loginErr"></div>
+  </section>
+</main>
+<main id="app" hidden>
+
+  <section class="box">
+    <h2>① 收到付款 → 开一个订单码</h2>
+    <p class="muted" style="margin:0 0 12px">一个码 = 一个网页。客人第一次用码时，码会绑在他开着的那个模板上；之后想改几次都可以，作品也存在码里，换手机输入码就回来。</p>
+    <div class="row">
+      <div><label for="plan">套餐</label><select id="plan">
+        <option value="link" selected>任何一款模板 · RM10</option>
+        <option value="rsvp">邀请函 + 出席回复名单 · RM49</option>
+        <option value="group">大家一起签的卡 · RM19（有签名链接）</option>
+        <option value="bundle3">3 个网页套装 · RM25（一次开 3 个码）</option>
+      </select></div>
+      <div><label for="tpl">模板（可不选：客人第一次用时自动绑）</label><select id="tpl"></select></div>
+      <div><label for="note">备注（客人名字、电话，方便你以后找）</label><input id="note" maxlength="80" placeholder="例：Jason 0123456789"></div>
+      <div><label for="src">客人从哪里来</label><select id="src"><option value="">WhatsApp / 网站</option><option value="shopee">Shopee</option><option value="tiktokshop">TikTok Shop</option><option value="tiktok">TikTok 视频 / 私讯</option><option value="instagram">Instagram</option><option value="xhs">小红书</option><option value="facebook">Facebook</option><option value="friend">朋友介绍</option><option value="other">其他</option></select></div>
+      <div><label for="lang">客人的语言（编辑器用这个语言打开；回复用中文 / 英文 / 马来文）</label><select id="lang">
+        <option value="ms">Bahasa Melayu</option><option value="zh">简体中文</option><option value="zh-Hant">繁體中文</option><option value="en">English</option>
+        <option value="id">Bahasa Indonesia</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="es">Español</option><option value="pt">Português</option><option value="fr">Français</option><option value="de">Deutsch</option>
+      </select></div>
+    </div>
+    <div class="btns"><button class="pink" id="make" type="button">开一个新码</button></div>
+    <div id="made" hidden>
+      <div class="code" id="code"></div>
+      <label for="reply" style="margin-top:10px">回复（贴到 WhatsApp / Shopee / TikTok 聊天里，可以直接改）</label>
+      <textarea id="reply"></textarea>
+      <div class="btns"><button class="pink" id="copyReply" type="button">复制回复</button><button class="ghost" id="copyCode" type="button">只复制码</button><button class="ghost" id="copyLink" type="button">只复制链接</button></div>
+    </div>
+  </section>
+
+  <section class="box">
+    <h2>② 全部订单 <span class="right"><button class="ghost sm" id="csv" type="button">下载 CSV</button><button class="ghost sm" id="refresh" type="button">刷新</button></span></h2>
+    <div class="stats" id="stats"></div>
+    <div class="srcs" id="srcs"></div>
+    <input id="search" placeholder="搜码、备注、模板…" style="margin-bottom:10px">
+    <div class="table"><table><thead><tr><th>日期</th><th>订单码</th><th>套餐</th><th>模板</th><th>状态</th><th>备注</th><th></th></tr></thead><tbody id="rows"></tbody></table></div>
+    <p class="muted">「未使用」= 客人还没输入码；「已绑模板」= 在做了；「已放上网」= 有专属链接了。客人用 Stripe 在线付款的单会自动变成已付款（标「Stripe」），不用你按确认。<br>退款：按「作废」，码、存着的作品、网上的网页一起删掉。</p>
+  </section>
+</main>
+
+<script src="templates/registry.js"></script>
+<script>
+(function () {
+  const $ = (id) => document.getElementById(id);
+  // 后台密码只存在这台手机 / 电脑的浏览器里（网站的文件里没有密码）
+  // 登录链接 sayohmy.com/admin#t=密码：# 后面的东西不会传到服务器，打开后马上从网址拿掉
+  const KEY = 'jts-admin-token';
+  const store = { get() { try { return localStorage.getItem(KEY) || ''; } catch (e) { return ''; } }, set(v) { try { v ? localStorage.setItem(KEY, v) : localStorage.removeItem(KEY); } catch (e) {} } };
+  const A = { token: store.get() };
+  const hashT = (location.hash.match(/[#&]t=([A-Za-z0-9]{20,})/) || [])[1];
+  if (hashT) { A.token = hashT; history.replaceState(null, '', location.pathname); }
+  const SITE = location.origin;
+
+  // 模板名字（加新模板时在这里加一行；没写的就显示英文 id）。INVITE 跟 lib/server.js 的 INVITE_TPLS 一致
+  const NAMES = {
+    confession: '星空告白', chat: '聊天告白', anniversary: '纪念日时间线', jar: '回忆罐', proposal: '戒指盒求婚', birthday: '生日惊喜',
+    balloons: '气球派对', apology: '小乌云道歉', longdistance: '异地恋倒计时', reasons: '爱你的 N 个理由', story: '我们的电影',
+    festival: '节日刮刮卡', packet: '节日红包', letter: '一封情书', openwhen: '当你……时打开', wheel: '幸运转盘', jigsaw: '照片拼图', groupcard: '大家一起签的卡', date: '约会邀请', polaroid: '拍立得回忆墙', vinyl: '我们的唱片', quiz: '恋爱小测验', farewell: '告别留言板', thanks: '感谢花束', congrats: '恭喜你！', wedding: '婚礼邀请函', engagement: '我们订婚啦', party: '生日派对邀请函', reveal: '性别揭晓', baby: '宝宝报喜',
+  };
+  const INVITE = ['wedding', 'engagement', 'party', 'reveal', 'baby'];
+  const GROUP = ['groupcard'];   // 跟 lib/server.js 的 GROUP_TPLS 一致
+  const PLAN = { link: 'RM10', invite: 'RM10 · 邀请函', rsvp: 'RM49 · 邀请函+出席名单', group: 'RM19 · 一起签' };
+  const PRICE = { link: 10, invite: 10, rsvp: 49, group: 19 };
+  const tierOf = (plan) => (plan === 'rsvp' || plan === 'invite' ? 'invite' : plan === 'group' ? 'group' : 'link');
+  const tplTier = (id) => (INVITE.includes(id) ? 'invite' : 'link');
+  const name = (id) => (id ? NAMES[id] || id : '');
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const day = (ms) => (ms ? new Date(ms).toLocaleDateString('zh-CN') : '');
+  const when = (ms) => (ms ? new Date(ms).toLocaleString('zh-CN', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' }) : '');
+  // 选了模板：直接打开那一款；没选：去首页（码已经填好），客人先选模板，码才会固定给那一款
+  // lang：带上客人的语言（Shopee / TikTok 的客人），编辑器就用那个语言打开
+  const link = (code, tpl, lang) => (tpl ? SITE + '/editor?t=' + tpl + '&c=' + code : SITE + '/?code=' + code) + (lang ? '&lang=' + lang : '');
+
+  async function api(action, extra) {
+    const res = await fetch('/api/admin', { method: 'POST', headers: { 'content-type': 'text/plain' }, body: JSON.stringify(Object.assign({ token: A.token, action }, extra || {})) });
+    const j = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(j.error || res.status);
+    return j;
+  }
+  const why = (e) => ({ denied: '后台密码不对，请重新登录', not_configured: '网站还没设置好（先跑一次 ./publish.sh）', not_found: '找不到这个码' }[e.message] || '连不上网站：' + e.message);
+
+  // ---- ① 开码 ----
+  function paintTpl() {
+    const tier = tierOf($('plan').value), keep = $('tpl').value;
+    // RM10 的码：哪一款都可以；RM49（出席名单）：只有邀请函；RM19（一起签）：只有一起签的卡
+    const ids = (window.JTS_TEMPLATES || Object.keys(NAMES)).filter((id) => tier === 'link' || (tier === 'group' ? GROUP.includes(id) : tplTier(id) === 'invite'));
+    $('tpl').disabled = $('plan').value === 'bundle3';   // 套装的码先不绑模板，客人（或收到礼物的朋友）自己选
+    $('tpl').innerHTML = '<option value="">（客人自己选）</option>' + ids.map((id) => '<option value="' + id + '">' + esc(name(id)) + '</option>').join('');
+    if (ids.includes(keep)) $('tpl').value = keep;
+  }
+  $('plan').addEventListener('change', paintTpl);
+  let made = null, madeList = [];
+  function paintReply() {
+    if (!made) return;
+    // 套装：几个码一起回
+    if (madeList.length > 1) {
+      const cl = $('lang').value, lg = /^zh/.test(cl) ? 'zh' : cl === 'ms' ? 'ms' : 'en';
+      const lines = madeList.map((o, i) => (i + 1) + '. ' + o.code + '\n   ' + link(o.code, null, cl)).join('\n');
+      $('code').textContent = madeList.map((o) => o.code).join('  ');
+      $('reply').value = lg === 'zh' ? '收到付款啦，谢谢你！♥\n\n你的 3 个订单码（每个码做一个网页，哪一款模板都可以）：\n' + lines + '\n\n自己用，或者把其中一个码和链接转发给朋友当礼物。码不会过期 ♥\n\nSay Oh My! ♥'
+        : lg === 'ms' ? 'Bayaran diterima, terima kasih! ♥\n\n3 kod pesanan anda (satu kod satu page, mana-mana templat):\n' + lines + '\n\nGuna sendiri, atau hantar satu kod dan link kepada kawan sebagai hadiah. Kod tidak luput ♥\n\nSay Oh My! ♥'
+        : "Payment received, thank you! ♥\n\nYour 3 order codes (one page each, any template):\n" + lines + "\n\nUse them yourself, or forward a code and its link to a friend as a gift. Codes never expire ♥\n\nSay Oh My! ♥";
+      return;
+    }
+    // 回复只写了中文、英文、马来文三种：繁体中文用中文，其他语言用英文
+    const o = made, cl = $('lang').value, lang = /^zh/.test(cl) ? 'zh' : cl === 'ms' ? 'ms' : 'en', en = lang === 'en', url = link(o.code, o.tpl, cl);
+    const tpl = o.tpl ? (en ? '' : '「' + name(o.tpl) + '」') : '';
+    $('code').textContent = o.code;
+    $('reply').value = lang === 'ms'
+      ? 'Bayaran diterima, terima kasih! ♥\n\nKod pesanan anda: ' + o.code + '\n(RM' + PRICE[o.plan] + ', satu page)\n\nKetik link ini' + (o.tpl ? ' dan page anda terus dibuka kunci' : ', pilih templat anda dan ketik "Guna ini". Kod akan dikunci pada templat tu') + ':\n' + url +
+        '\n\nLepas tu ketik "🌐 Terbitkan" untuk dapat link peribadi, dan hantar kepada dia ♥' +
+        '\n\nSelepas anda ketik "Terbitkan", page anda disimpan dengan kod ini. Bila-bila masa, masukkan kod di sayohmy.com (kotak 🔑) untuk sambung edit, walaupun guna telefon lain. Simpan kod ini sendiri, jangan forward.\n\nSay Oh My! ♥'
+      : en
+      ? 'Payment received, thank you! ♥\n\nYour order code: ' + o.code + '\n(RM' + PRICE[o.plan] + (o.plan === 'rsvp' ? ' with RSVP list' : o.plan === 'group' ? ' with group signing' : '') + ', one page)\n\nTap this link and your page unlocks automatically:\n' + url +
+        '\n\n1. Open the link' + (o.tpl ? '' : ', pick your template and tap "Use this" (the code gets locked to it)') + '\n2. Tap "🌐 Put it online" to get your private link, then send it ♥' +
+        '\n\nOnce you tap "Put it online", your page is saved with this code. Any time, enter it at sayohmy.com (the 🔑 box) to keep editing, on any phone. Keep it private: anyone with the code can edit your page.\n\nSay Oh My! ♥'
+      : '收到付款啦，谢谢你！♥\n\n你的订单码：' + o.code + '\n（RM' + PRICE[o.plan] + (o.plan === 'rsvp' ? ' · 含出席名单' : o.plan === 'group' ? ' · 朋友可以一起签' : '') + ' · 一个网页' + (tpl ? ' · ' + tpl : '') + '）\n\n点这个链接，就会自动解锁：\n' + url +
+        '\n\n1. 打开链接' + (o.tpl ? '' : '，选你要的模板，按「用这个做」（码会固定给那一款）') + '\n2. 按「🌐 一键放上网」拿专属链接，发给 TA ♥' +
+        '\n\n按「一键放上网」以后，作品就存在这个码里。随时到 sayohmy.com 首页（🔑 那一格）输入码，换手机也能继续改。请保管好，别转发：拿到码的人可以改你的网页。\n\nSay Oh My! ♥';
+  }
+  $('lang').addEventListener('change', paintReply);
+  $('make').addEventListener('click', async () => {
+    $('make').disabled = true;
+    try {
+      const src = $('src').value, note = $('note').value.trim();
+      const bundle = $('plan').value === 'bundle3';
+      const j = await api('new', { plan: bundle ? 'link' : $('plan').value, tpl: bundle ? '' : $('tpl').value, count: bundle ? 3 : 1, src, note: (src ? '[' + $('src').selectedOptions[0].textContent + '] ' : '') + note });
+      made = j.order; madeList = j.orders || [j.order]; $('made').hidden = false; paintReply();
+      $('note').value = '';
+      toast('开好了：' + made.code);
+      load();
+    } catch (e) { toast(why(e)); } finally { $('make').disabled = false; }
+  });
+
+  function copy(text) {
+    const done = () => toast('已复制');
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, fallback); else fallback();
+    function fallback() { const ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); done(); }
+  }
+  function toast(msg) { const t = document.createElement('div'); t.className = 'toast'; t.textContent = msg; document.body.appendChild(t); setTimeout(() => t.remove(), 2200); }
+  $('copyReply').addEventListener('click', () => copy($('reply').value));
+  $('copyCode').addEventListener('click', () => made && copy(madeList.length > 1 ? madeList.map((o) => o.code).join('\n') : made.code));
+  $('copyLink').addEventListener('click', () => made && copy(link(made.code, made.tpl, $('lang').value)));
+
+  // ---- ② 订单表（在网站上，换电脑也一样） ----
+  let list = [];
+  // paid 0 = 客人自己"存草稿"拿到的码，还没付款（60 天没动会自动删掉）
+  const unpaid = (o) => o.paid === 0;
+  const state = (o) => (o.sc ? '<span class="pill live">🌟 可展示</span> ' : '') + (unpaid(o) ? '<span class="pill wait">未付款 · 草稿</span>' + (o.drafted ? '<br><small class="muted">' + when(o.drafted) + ' 存的</small>' : '') : o.pub ? '<span class="pill live">已放上网</span>' : o.tpl ? '<span class="pill bound">已付款 · 已绑模板</span>' : '<span class="pill">已付款 · 未使用</span>');
+  // 还没付款的那一行：确认已付款（邀请函可以选 RM10 / RM49 出席名单，一起签的卡 RM10 / RM19）、看草稿
+  const actions = (o) => unpaid(o)
+    ? (tplTier(o.tpl) === 'invite' ? '<select class="sm" data-plan><option value="invite">RM10</option><option value="rsvp">RM49 · 出席名单</option></select> '
+      : GROUP.includes(o.tpl) ? '<select class="sm" data-plan><option value="link">RM10</option><option value="group">RM19 · 一起签</option></select> ' : '') +
+      '<button class="pink sm" data-a="approve">确认已付款</button> <button class="ghost sm" data-a="draft">看草稿</button> <button class="ghost sm danger" data-a="void">删掉</button>'
+    : '<button class="ghost sm" data-a="link">复制链接</button> <button class="ghost sm" data-a="get">详情</button> <button class="ghost sm danger" data-a="void">作废</button>';
+  function paint() {
+    const q = $('search').value.trim().toLowerCase();
+    const show = list.filter((o) => !q || [o.code, o.note, o.names, o.src, name(o.tpl), o.tpl, PLAN[o.plan], unpaid(o) ? '未付款 草稿' : '已付款'].join(' ').toLowerCase().includes(q));
+    const month = new Date(); month.setDate(1); month.setHours(0, 0, 0, 0);
+    const paidList = list.filter((o) => !unpaid(o)), thisMonth = paidList.filter((o) => o.at >= +month);
+    $('stats').innerHTML = '<span><b>' + list.filter(unpaid).length + '</b>草稿等付款</span><span><b>' + paidList.length + '</b>张已付款</span><span><b>' + thisMonth.length + '</b>这个月</span><span><b>RM' + thisMonth.reduce((n, o) => n + (PRICE[o.plan] || 0), 0) + '</b>这个月（按定价算）</span><span><b>' + list.filter((o) => o.pub).length + '</b>已放上网</span>';
+    // 客人从哪里来（购买页 ?ref= 记的；手动开的码看上面"客人从哪里来"选的）
+    const by = {};
+    for (const o of paidList) { const k = o.src || '没标来源'; const b = by[k] || (by[k] = { n: 0, m: 0, rm: 0 }); b.n++; b.rm += PRICE[o.plan] || 0; if (o.at >= +month) b.m++; }
+    const srcRows = Object.entries(by).sort((a, c) => c[1].n - a[1].n);
+    $('srcs').innerHTML = srcRows.length > 1 || (srcRows[0] && srcRows[0][0] !== '没标来源')
+      ? '<div class="t">已付款的单从哪里来（总共 · 这个月 · 按定价算）</div>' + srcRows.map(([k, b]) => '<span><b>' + esc(k) + '</b>' + b.n + ' 张 · 本月 ' + b.m + ' · RM' + b.rm + '</span>').join('') : '';
+    $('rows').innerHTML = show.map((o) => '<tr data-code="' + o.code + '"><td>' + day(o.at) + '</td><td class="mono">' + o.code + '</td><td>' + (PLAN[o.plan] || o.plan) + (o.src ? ' <span class="pill">📣 ' + esc(o.src) + '</span>' : '') + (o.by === 'stripe' || o.by === 'hitpay' ? ' <span class="pill">Stripe</span>' : '') + '</td><td>' + esc(name(o.tpl)) + '</td><td>' + state(o) + '</td><td class="note">' + esc(o.note || o.names) + '</td>' +
+      '<td>' + actions(o) + '</td></tr>').join('') ||
+      '<tr><td colspan="7" class="muted">还没有订单</td></tr>';
+  }
+  async function load() {
+    try { list = (await api('list')).orders || []; paint(); }
+    catch (e) { if (e.message === 'denied') return logout('后台密码不对，请重新登录'); $('rows').innerHTML = '<tr><td colspan="7" class="muted">' + esc(why(e)) + '</td></tr>'; }
+  }
+  $('refresh').addEventListener('click', load);
+  $('search').addEventListener('input', paint);
+  $('rows').addEventListener('click', async (e) => {
+    const b = e.target.closest('button[data-a]'); if (!b) return;
+    const tr = b.closest('tr'), code = tr.dataset.code, a = b.dataset.a;
+    if (a === 'link') return copy(link(code));
+    const row = list.find((o) => o.code === code) || {};
+    if (a === 'draft') { window.open(link(code, row.tpl), '_blank'); return; }
+    if (a === 'approve') {
+      const sel = tr.querySelector('select[data-plan]'), plan = sel ? sel.value : row.plan || 'link';
+      if (!confirm('确认收到 ' + code + ' 的付款 RM' + PRICE[plan] + '？\n\n' + (row.names || row.note || '') + ' · ' + name(row.tpl) + '\n\n确认后客人的编辑器会自动解锁，可以放上网拿链接和二维码。')) return;
+      try {
+        const j = await api('approve', { code, plan });
+        made = j.order; madeList = [j.order]; $('made').hidden = false; paintReply();
+        $('made').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        toast('已确认付款：' + code + '，把回复复制给客人');
+        load();
+      } catch (err) { toast(why(err)); }
+      return;
+    }
+    if (a === 'void') {
+      if (!confirm('作废 ' + code + '？\n\n码会失效，客人存着的作品和网上的网页都会删掉，不能恢复。（退款时用）')) return;
+      try { await api('void', { code }); toast('已作废'); list = list.filter((o) => o.code !== code); paint(); } catch (err) { toast(why(err)); }
+      return;
+    }
+    // 详情：在这一行下面展开
+    const next = tr.nextElementSibling;
+    if (next && next.classList.contains('more')) { next.remove(); return; }
+    try {
+      const j = await api('get', { code });
+      const st = j.status || {};
+      const row = document.createElement('tr'); row.className = 'more';
+      row.innerHTML = '<td colspan="7"><div class="detail">' +
+        '专属链接：' + (j.url ? '<a href="' + esc(j.url) + '?me" target="_blank" rel="noopener">' + esc(j.url) + '</a>（到 ' + day(j.until) + '）' : '还没放上网') + '<br>' +
+        'TA 打开了：' + (st.seen ? when(st.seen) : '还没') + (st.yes ? ' · 答应了：' + when(st.yes) : '') + '<br>' +
+        '作品存在码里：' + (j.project ? '有（最后存的时间 ' + when(j.project.at) + '）' : '还没有') + '<br>' +
+        (j.order && j.order.showcase ? '🌟 客人同意当作品展示（展示前记得遮住名字）<br>' : '') +
+        ((j.replies || []).length ? 'TA 回的话：' + j.replies.map((r) => esc((r.e || '') + ' ' + (r.m || '')) + '（' + when(r.t) + '）').join('；') + '<br>' : '') +
+        '客人的编辑器链接：<a href="' + esc(link(code)) + '" target="_blank" rel="noopener">' + esc(link(code)) + '</a>' + (j.ref ? '<br>Stripe 付款单：<a href="https://dashboard.stripe.com/' + (/^cs_test_/.test(j.ref) ? 'test/' : '') + 'checkout/sessions/' + esc(j.ref) + '" target="_blank" rel="noopener">' + esc(j.ref) + '</a>' : '') +
+        '</div></td>';
+      tr.after(row);
+    } catch (err) { toast(why(err)); }
+  });
+  $('csv').addEventListener('click', () => {
+    const csv = '﻿日期,订单码,套餐,模板,状态,备注,付款,客人从哪里来\n' + list.map((o) => [day(o.at), o.code, PLAN[o.plan] || o.plan, name(o.tpl), o.pub ? '已放上网' : o.tpl ? '已绑模板' : '未使用', o.note, o.by === 'stripe' || o.by === 'hitpay' ? 'Stripe' : '手动', o.src].map((v) => '"' + String(v || '').replace(/"/g, '""') + '"').join(',')).join('\n');
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+    a.download = 'sayohmy-orders-' + new Date().toISOString().slice(0, 10) + '.csv';
+    a.click();
+  });
+
+  // ---- 登录 / 登出 ----
+  function showApp() { $('loginBox').hidden = true; $('app').hidden = false; $('logout').hidden = false; paintTpl(); load(); }
+  function logout(msg) { store.set(''); A.token = ''; $('app').hidden = true; $('logout').hidden = true; $('loginBox').hidden = false; $('loginErr').textContent = msg || ''; $('pw').value = ''; }
+  $('logout').addEventListener('click', () => { if (confirm('在这台设备上登出？')) logout(); });
+  $('loginForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    A.token = $('pw').value.trim();
+    if (!A.token) return;
+    try { await api('list'); store.set(A.token); showApp(); }
+    catch (err) { $('loginErr').textContent = err.message === 'denied' ? '密码不对' : why(err); }
+  });
+  // 打开时：有存着的密码（或登录链接带来的）就先验证一次
+  (async () => {
+    if (!A.token) { logout(); return; }
+    try { await api('list'); store.set(A.token); showApp(); }
+    catch (err) { logout(err.message === 'denied' ? '这个登录链接 / 密码已经失效，请重新登录' : why(err)); }
+  })();
+  // 在手机上开着：回到这个页面时自动刷新订单
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && !$('app').hidden) load(); });
+})();
+</script>
+</body>
+</html>

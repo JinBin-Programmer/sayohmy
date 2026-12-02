@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Say Oh My! · How to use · 教程</title>
+<meta name="description" content="Step by step: pick a template, add your words, preview free, unlock, put it online and get your private link and QR card. 一步一步教你做。">
+<meta property="og:title" content="Say Oh My! · How to use · 教程">
+<meta property="og:description" content="Pick a template, add your words, get a private link + QR code. 5 minutes, on your phone.">
+<meta property="og:url" content="https://sayohmy.com/guide.html">
+<meta property="og:image" content="https://sayohmy.com/og.png">
+<meta name="theme-color" content="#faf6f1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 40 40%27%3E%3Cpath d=%27M20 8c12 0 17 9 17 17 0 7-7 10-17 10S3 32 3 25C3 17 8 8 20 8z%27 fill=%27%23fff4f6%27 stroke=%27%23f08aa8%27 stroke-width=%271.6%27/%3E%3Ccircle cx=%2714.5%27 cy=%2723%27 r=%272%27 fill=%27%232a1f2d%27/%3E%3Ccircle cx=%2725.5%27 cy=%2723%27 r=%272%27 fill=%27%232a1f2d%27/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,500&family=Noto+Serif+SC:wght@600;700&display=swap">
+<style>
+  :root {
+    --bg: #faf6f1; --card: #fff; --ink: #2a1f2d; --ink-soft: #7d6f78; --line: #ece3dc;
+    --rose: #e2678a; --rose-deep: #c94a72; --rose-soft: #fde8ee; --mint: #8eddd6; --lemon: #ffd166;
+    --ui: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+    --display: "Noto Serif SC", "Fraunces", Georgia, serif;
+  }
+  :root[data-lang="en"] { --display: "Fraunces", "Noto Serif SC", Georgia, serif; }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { scroll-behavior: smooth; scroll-padding-top: 74px; }
+  body { margin: 0; font-family: var(--ui); color: var(--ink); background: var(--bg); font-size: 16px; line-height: 1.65; -webkit-tap-highlight-color: transparent; overflow-x: hidden; }
+  a { color: inherit; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; border-radius: 999px; padding: 12px 22px; font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; border: 1.5px solid transparent; }
+  .btn.primary { background: var(--rose); color: #fff; box-shadow: 0 8px 20px rgba(226, 103, 138, .35); }
+  .btn.primary:hover { background: var(--rose-deep); }
+  .btn.ghost { background: #fff; border-color: var(--line); }
+  .btn.wa { background: #25d366; color: #fff; }
+
+  /* ---- 顶栏（跟购买页一样） ---- */
+  .nav { position: sticky; top: 0; z-index: 30; background: rgba(250, 246, 241, .9); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+  .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 62px; gap: 12px; }
+  .logo { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 17px; text-decoration: none; white-space: nowrap; }
+  .logo svg { width: 36px; height: 36px; }
+  .nav .links { display: flex; gap: 4px; align-items: center; }
+  .nav .links a.txt { text-decoration: none; padding: 8px 12px; border-radius: 999px; font-size: 14.5px; color: var(--ink-soft); }
+  .nav .links a.txt:hover, .nav .links a.txt.on { background: #fff; color: var(--ink); }
+  .nav .links .btn { padding: 9px 16px; font-size: 14px; }
+  .lang { font: inherit; font-size: 13.5px; border: 1px solid var(--line); border-radius: 999px; padding: 7px 10px; background: #fff; color: var(--ink); max-width: 130px; }
+
+  /* ---- 开头：标题 + 教程视频 ---- */
+  .hero { padding: 46px 0 20px; }
+  .hero .wrap { display: grid; grid-template-columns: 1.15fr .85fr; gap: 40px; align-items: center; }
+  .eyebrow { display: inline-block; font-size: 13px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--rose-deep); }
+  h1 { margin: 8px 0 12px; font-family: var(--display); font-size: clamp(32px, 5vw, 50px); line-height: 1.15; }
+  h1 em { font-style: normal; color: var(--rose); background: linear-gradient(transparent 62%, rgba(255, 209, 102, .55) 62%); }
+  .lead { margin: 0 0 18px; font-size: 18px; color: var(--ink-soft); }
+  .facts { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 22px; padding: 0; list-style: none; }
+  .facts li { background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; font-size: 14px; font-weight: 700; }
+  .ctas { display: flex; flex-wrap: wrap; gap: 10px; }
+  .vid { position: relative; width: min(100%, 320px); margin: 0 auto; aspect-ratio: 9 / 16; border-radius: 30px; overflow: hidden; background: #1c1720;
+    box-shadow: 0 30px 60px rgba(80, 30, 60, .25), 0 0 0 8px #1c1720; }
+  .vid video { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .vidcap { text-align: center; margin-top: 18px; font-size: 14px; color: var(--ink-soft); }
+
+  /* ---- 目录 ---- */
+  .toc { position: sticky; top: 62px; z-index: 20; background: rgba(250, 246, 241, .94); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+  .toc .wrap { display: flex; gap: 8px; overflow-x: auto; padding-top: 10px; padding-bottom: 10px; scrollbar-width: none; }
+  .toc .wrap::-webkit-scrollbar { display: none; }
+  .toc a { flex: none; text-decoration: none; font-size: 14px; font-weight: 700; padding: 7px 14px; border-radius: 999px; background: #fff; border: 1px solid var(--line); color: var(--ink-soft); }
+  .toc a b { color: var(--rose); margin-right: 4px; }
+  .toc a.on { background: var(--rose); border-color: var(--rose); color: #fff; }
+  .toc a.on b { color: #fff; }
+
+  /* ---- 每一步 ---- */
+  .steps { padding: 30px 0 10px; }
+  .step { display: grid; grid-template-columns: 1fr 300px; gap: 36px; align-items: center; background: var(--card); border: 1px solid var(--line); border-radius: 28px; padding: 30px 34px; margin-bottom: 22px; }
+  .step:nth-child(even) { grid-template-columns: 300px 1fr; }
+  .step:nth-child(even) .shot { order: -1; }
+  .num { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--rose); color: #fff; font-weight: 800; font-size: 20px; box-shadow: 0 8px 18px rgba(226, 103, 138, .35); }
+  .step h2 { margin: 14px 0 8px; font-family: var(--display); font-size: clamp(24px, 3vw, 30px); line-height: 1.25; }
+  .step p { margin: 0 0 10px; }
+  .step ul { margin: 6px 0 10px; padding-left: 20px; } .step li { margin: 4px 0; }
+  .tip { margin-top: 12px; background: #fff8e8; border: 1px solid #f6e3b4; border-radius: 16px; padding: 12px 16px; font-size: 15px; }
+  .tip b { color: #a77b0b; }
+  .ways { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 12px 0; }
+  .way { border: 1.5px solid var(--line); border-radius: 18px; padding: 14px 16px; background: #fffdfb; font-size: 15px; }
+  .way h3 { margin: 0 0 6px; font-size: 16px; }
+  .way ol { margin: 0; padding-left: 18px; } .way li { margin: 3px 0; }
+  .price { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+  .price span { background: var(--rose-soft); color: var(--rose-deep); font-weight: 800; border-radius: 12px; padding: 6px 12px; font-size: 14px; }
+  .shot { position: relative; width: 100%; max-width: 300px; margin: 0 auto; }
+  .shot .ph { border-radius: 34px; padding: 9px; background: #1c1720; box-shadow: 0 24px 50px rgba(80, 30, 60, .22); }
+  .shot img { display: block; width: 100%; aspect-ratio: 1170 / 2532; object-fit: cover; border-radius: 26px; background: #f3ece6; }
+  .shot.card img { aspect-ratio: 3 / 4; border-radius: 18px; }
+  .shot.card .ph { background: #fff; padding: 10px; border-radius: 26px; }
+
+  /* ---- 小提示 ---- */
+  .tips { padding: 30px 0; }
+  .tips h2, .more h2 { text-align: center; font-family: var(--display); font-size: clamp(26px, 3.4vw, 34px); margin: 0 0 20px; }
+  .tgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .t { background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 18px 20px; }
+  .t .ic { font-size: 28px; } .t h3 { margin: 6px 0 4px; font-size: 17px; } .t p { margin: 0; font-size: 15px; color: var(--ink-soft); }
+  .more { padding: 10px 0 40px; text-align: center; }
+  .more p { color: var(--ink-soft); margin: -8px 0 18px; }
+  .end { margin: 10px auto 60px; max-width: 760px; text-align: center; background: linear-gradient(160deg, #fff1f4, #ffe4ec); border-radius: 30px; padding: 36px 24px; }
+  .end h2 { margin: 0 0 8px; font-family: var(--display); font-size: clamp(26px, 3.6vw, 36px); }
+  .end p { margin: 0 0 20px; color: var(--ink-soft); }
+  footer { text-align: center; padding: 26px 0 100px; color: var(--ink-soft); font-size: 14px; border-top: 1px solid var(--line); }
+
+  @media (max-width: 820px) {
+    .hero .wrap { grid-template-columns: 1fr; gap: 26px; }
+    .step, .step:nth-child(even) { grid-template-columns: 1fr; padding: 24px 20px; gap: 18px; }
+    .step:nth-child(even) .shot { order: 0; }
+    .shot { max-width: 250px; }
+    .ways, .tgrid { grid-template-columns: 1fr; }
+    .nav .links a.txt, .nav .links .btn.primary { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<nav class="nav"><div class="wrap">
+  <a class="logo" href="index.html" id="logo"></a>
+  <div class="links">
+    <a class="txt" href="index.html#templates" data-t="navTemplates"></a>
+    <a class="txt" href="index.html#videos" data-t="navVideos"></a>
+    <a class="txt" href="index.html#pricing" data-t="navPricing"></a>
+    <a class="txt on" href="guide.html" data-t="navGuide"></a>
+    <a class="btn primary" href="editor.html" data-t="tryFree"></a>
+    <select class="lang" id="lang" aria-label="Language"></select>
+  </div>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <div>
+    <span class="eyebrow" data-t="eyebrow"></span>
+    <h1 data-t="title" data-html></h1>
+    <p class="lead" data-t="lead"></p>
+    <ul class="facts" id="facts"></ul>
+    <div class="ctas"><a class="btn primary" href="editor.html" data-t="startNow"></a><a class="btn ghost" href="#s1" data-t="readSteps"></a></div>
+  </div>
+  <div>
+    <div class="vid"><video id="tut" controls playsinline preload="metadata"></video></div>
+    <div class="vidcap" data-t="vidCap"></div>
+  </div>
+</div></header>
+
+<div class="toc"><div class="wrap" id="toc"></div></div>
+
+<main class="wrap">
+  <section class="steps" id="steps"></section>
+
+  <section class="tips">
+    <h2 data-t="tipsTitle"></h2>
+    <div class="tgrid" id="tips"></div>
+  </section>
+
+  <section class="more">
+    <h2 data-t="moreTitle"></h2>
+    <p data-t="moreSub"></p>
+    <a class="btn ghost" href="index.html#videos" data-t="moreBtn"></a>
+  </section>
+
+  <section class="end">
+    <h2 data-t="endTitle"></h2>
+    <p data-t="endSub"></p>
+    <div class="ctas" style="justify-content:center"><a class="btn primary" href="editor.html" data-t="startNow"></a><a class="btn wa" id="wa" href="#" target="_blank" rel="noopener" data-t="askUs"></a></div>
+  </section>
+</main>
+<footer><div data-t="footer"></div></footer>
+
+<script src="shared/runtime.js"></script>
+<script src="shop/config.js"></script>
+<script>
+(function () {
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => JTS.esc(s);
+  const S = window.SHOP;
+  // 教程每一步：图片在 shop/guide/<en|zh|ms>/<文件>.jpg（编辑器真的截图，模板是"戒指盒求婚"）
+  const SHOTS = ['1-shop', '2-edit', '3-look', '4-preview', '5-lock', '6-unlocked', '7-online', '8-qrcard', '9-status'];
+  const T = {
+    zh: {
+      navTemplates: '模板', navVideos: '视频', navPricing: '价格', navGuide: '教程', tryFree: '免费试做',
+      eyebrow: '使用教程', title: '手机 5 分钟，<em>做好一个会动的网页</em>',
+      lead: '从选模板、写字、付款，到拿到专属链接和二维码，一步一步看图跟着做。不用下载 App，不用会电脑。',
+      facts: ['📱 手机就能做', '👀 预览免费', '🔗 专属链接 + 二维码', '✏️ 送出后还能改'],
+      startNow: '现在开始做 →', readSteps: '看图文步骤 ↓', vidCap: '47 秒看完整个过程（以"戒指盒求婚"为例）',
+      steps: [
+        { toc: '选模板', h: '选一款模板', p: ['打开 sayohmy.com，在"模板"区按场合筛选：告白、生日、纪念日、求婚、感谢、告别、恭喜、婚礼……', '先按"看样品"自己玩一次，喜欢就按"用这个做"。'], tip: '每款都能改颜色和装饰，不用担心"跟别人一样"。' },
+        { toc: '写内容', h: '填名字、写你想说的话', p: ['编辑器会一组一组列出要填的东西：名字、每一句话、照片、视频（60 秒内）。', '背景音乐可以用自带的音乐盒，也可以上传你们的歌。'], tip: '全部会自动存在这支手机上，关掉再开还在。' },
+        { toc: '挑样子', h: '挑你喜欢的样子', p: ['打开"🎨 外观"那一组：配色、空中飘的小东西（爱心、花瓣、星星……），还有每款模板自己的选项，例如星空告白可以连成爱心、星星、无限、戒指、月亮或钻石。'] },
+        { toc: '免费预览', h: '免费预览，想看几次都可以', p: ['按下面的"预览"，就会看到对方打开时的样子。上面的按钮可以直接跳到某一步。', '还可以切换手机、平板、电脑看看。预览会有"预览版"字样，付款解锁后就没有了。'] },
+        { toc: '付款解锁', h: '满意了再付款解锁', p: ['价钱：'], price: ['每一款模板：RM10', '邀请函 + 出席名单（可选）：RM49'],
+          ways: [
+            { h: '⚡ 在编辑器里直接付', li: ['按"立即付款"', '用 TNG、DuitNow、网银（FPX）或信用卡付', '付完自动回到编辑器，马上解锁'] },
+            { h: '💬 WhatsApp 下单', li: ['按「💾 存草稿」拿你的订单码', '按「💬 付 RM10，把码 WhatsApp 给我们」，扫我们的 DuitNow / TNG 二维码付款', '在 WhatsApp 把收据发给我们（讯息里已经有你的码）', '我们确认后，你的编辑器会自动解锁'] },
+          ], tip: '净价，没有隐藏费用。' },
+        { toc: '订单码', h: '收好你的订单码', p: ['订单码长这样：ABC-DEF-GHJ。第一次「存草稿」起，文字和选项就存在这个码里；付款、按「一键放上网」以后，照片和视频也会存进去。', '换手机、换电脑，打开"我的链接"或输入订单码，作品就回来了，可以继续改。'], tip: '订单码等于钥匙，只给自己，不要转发给别人。' },
+        { toc: '放上网', h: '按"一键放上网"，拿到专属链接', p: ['按 🌐 一键放上网，几秒后就有一条只属于你们的链接：for.sayohmy.com/xxxxxxxxx。', '按"发到 WhatsApp"直接传给 TA。之后改了内容，再按一次就更新，链接不变。'], tip: '链接保留 1 年，搜索引擎找不到，只有拿到链接的人能看。' },
+        { toc: '二维码卡片', h: '下载二维码卡片', p: ['按"🖨 二维码卡片"，会下载一张印好名字的卡片。', '印出来放进花束、蛋糕盒、礼物里，TA 用手机一扫就打开，不用下载任何 App。'], card: true },
+        { toc: 'TA 打开了', h: 'TA 打开了、答应了，你都会知道', p: ['链接下面会显示"还没打开"→"打开了"。告白、求婚、道歉这几款，TA 按了"愿意"也会显示。', '你自己按"打开看看"不会算进去。'] },
+      ],
+      tipsTitle: '小提示',
+      tips: [
+        ['🔊', '记得开声音', '音乐在 TA 第一次点画面以后才开始，这是手机浏览器的规定。'],
+        ['🖼️', '照片会自动压缩', '直接选原图就好，编辑器会帮你缩小，网页打开很快。'],
+        ['🌏', '11 种语言', '"网页语言"可以选中文、英文、马来文等 11 种，按钮和提示会跟着换。'],
+        ['💌', '邀请函收出席回复', '婚礼、派对邀请函选 RM49 的套餐，宾客直接在网页回复，名单在编辑器里看。'],
+        ['✏️', '送出去以后还能改', '打错字？改好再按一次"更新网上的版本"，同一条链接。'],
+        ['🙋', '不会弄？问我们', 'WhatsApp 我们，我们一步一步教你。'],
+      ],
+      moreTitle: '每款模板都有介绍视频', moreSub: '先看模板怎么玩，再看那一款怎么做。', moreBtn: '看全部视频 →',
+      endTitle: '准备好了吗？', endSub: '先免费做、免费预览，满意了再付款。', askUs: 'WhatsApp 问我们',
+      waMsg: '你好！我在看 Say Oh My! 的教程，想问一下：',
+      footer: '© Say Oh My! · by JIN TECH SOLUTION',
+    },
+    en: {
+      navTemplates: 'Templates', navVideos: 'Videos', navPricing: 'Pricing', navGuide: 'Guide', tryFree: 'Try free',
+      eyebrow: 'How to use', title: 'Make a page that moves, <em>in 5 minutes on your phone</em>',
+      lead: 'From picking a template and writing your words to paying and getting your private link and QR code, step by step with pictures. No app, no computer skills needed.',
+      facts: ['📱 Made on your phone', '👀 Free preview', '🔗 Private link + QR code', '✏️ Edit even after sending'],
+      startNow: 'Start making →', readSteps: 'See the steps ↓', vidCap: 'The whole process in 47 seconds (using The Ring Box)',
+      steps: [
+        { toc: 'Pick', h: 'Pick a template', p: ['Go to sayohmy.com and browse the templates by occasion: confession, birthday, anniversary, proposal, thank you, farewell, congrats, wedding…', 'Tap "Demo" to try one yourself. When you like it, tap "Use this".'], tip: 'Every template has its own colours and effects, so yours won\'t look like anyone else\'s.' },
+        { toc: 'Write', h: 'Add your names and your words', p: ['The editor lists everything to fill in, group by group: names, every line of text, photos and videos (up to 60 seconds).', 'For music, use the built-in music box or upload your own song.'], tip: 'Everything saves automatically on this phone, even if you close the page.' },
+        { toc: 'Style', h: 'Choose the look', p: ['Open the "🎨 Look & style" group: colour theme, what floats in the air (hearts, petals, stars…) and each template\'s own options. For example, Written in the Stars can form a heart, a star, infinity, a ring, the moon or a diamond.'] },
+        { toc: 'Preview', h: 'Preview it free, as often as you like', p: ['Tap "Preview" at the bottom to see exactly what they will see. The buttons at the top jump to any step.', 'Switch between phone, tablet and desktop too. The preview shows a "PREVIEW" mark until you unlock it.'] },
+        { toc: 'Unlock', h: 'Happy with it? Unlock it', p: ['Prices:'], price: ['Every template: RM10', 'Invitation + RSVP list (optional): RM49'],
+          ways: [
+            { h: '⚡ Pay in the editor', li: ['Tap "Pay now"', 'Pay with TNG, DuitNow, online banking (FPX) or card', 'You come straight back to the editor, unlocked'] },
+            { h: '💬 Order on WhatsApp', li: ['Tap "💾 Save draft" to get your order code', 'Tap "💬 Pay RM10 & WhatsApp us the code" and scan our DuitNow / TNG QR', 'Send us the receipt on WhatsApp (your code is already in the message)', 'Once we confirm, your editor unlocks by itself'] },
+          ], tip: 'Nett price, no hidden costs.' },
+        { toc: 'Order code', h: 'Keep your order code', p: ['An order code looks like ABC-DEF-GHJ. From your first "Save draft", your words and choices are saved with it; once you pay and tap "Put it online", your photos and videos are saved too.', 'On a new phone or computer, open your link or enter the code and your page comes back, ready to edit.'], tip: 'Your order code is a key. Keep it to yourself; don\'t forward it.' },
+        { toc: 'Go online', h: 'Tap "Put it online" for your private link', p: ['Tap 🌐 Put it online and a few seconds later you have a link that is only yours: for.sayohmy.com/xxxxxxxxx.', 'Tap "Send on WhatsApp" to send it to them. If you change something later, tap again to update; the link stays the same.'], tip: 'The link is kept for 1 year and hidden from search engines. Only people with the link can open it.' },
+        { toc: 'QR card', h: 'Download the QR card', p: ['Tap "🖨 QR card" to download a printable card with your names on it.', 'Print it and tuck it into flowers, a cake box or a gift. They scan it with their phone and the page opens. No app needed.'], card: true },
+        { toc: 'They opened it', h: 'Know when they open it, and when they say yes', p: ['Under your link it changes from "Not opened yet" to "Opened". For confession, proposal and apology pages you also see when they say yes.', 'Opening it yourself with "Open it" doesn\'t count.'] },
+      ],
+      tipsTitle: 'Good to know',
+      tips: [
+        ['🔊', 'Sound on', 'Music starts after their first tap on the page. That is how phone browsers work.'],
+        ['🖼️', 'Photos are compressed for you', 'Just pick the original photos. The editor shrinks them so the page opens fast.'],
+        ['🌏', '11 languages', 'Pick the "Page language": Chinese, English, Malay and more. Buttons and hints follow it.'],
+        ['💌', 'RSVPs for invitations', 'Choose the RM49 plan for weddings and parties: guests reply on the page and you see the list in the editor.'],
+        ['✏️', 'Edit after sending', 'Spotted a typo? Fix it and tap "Update the online version". Same link.'],
+        ['🙋', 'Stuck? Ask us', 'WhatsApp us and we will walk you through it, step by step.'],
+      ],
+      moreTitle: 'Every template has a video', moreSub: 'See how each one plays, then how to make that exact one.', moreBtn: 'Watch all videos →',
+      endTitle: 'Ready?', endSub: 'Make it and preview it free. Pay only when you are happy.', askUs: 'Ask us on WhatsApp',
+      waMsg: "Hi! I'm reading the Say Oh My! guide and have a question:",
+      footer: '© Say Oh My! · by JIN TECH SOLUTION',
+    },
+  };
+  let lang = JTS.guessLang();
+  try { lang = JTS.langOk(localStorage.getItem('jts-ui')) || lang; } catch (e) {}
+  const t = (k) => JTS.pick(T.zh[k], T.en[k], lang);
+  // 翻译分两包（界面、网页内文）：有些句子（例如 "Good to know"）在网页那包，两包都要
+  const loadDicts = (l) => Promise.all([JTS.loadDict(l, 'ui'), JTS.loadDict(l, 'page')]);
+  // 截图、视频只做了中文、英文、马来文三种；其他语言看英文的
+  const media = () => (/^zh/.test(lang) ? 'zh' : lang === 'ms' ? 'ms' : 'en');
+
+  $('logo').innerHTML = '<svg viewBox="0 0 120 110" aria-hidden="true"><path d="M60 22 C 96 22, 112 52, 112 76 C 112 98, 90 104, 60 104 C 30 104, 8 98, 8 76 C 8 52, 24 22, 60 22 Z" fill="#fff4f6" stroke="#f3c4d2" stroke-width="2.4"/>' +
+    '<path d="M60 22 C 60 14, 60 10, 60 6" stroke="#7cc47f" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M60 8 C 50 0, 40 5, 42 12 C 50 14, 57 12, 60 8 Z" fill="#8fd18f"/>' +
+    '<ellipse cx="33" cy="76" rx="8.5" ry="5" fill="#ffb3c7" opacity=".7"/><ellipse cx="87" cy="76" rx="8.5" ry="5" fill="#ffb3c7" opacity=".7"/>' +
+    '<ellipse cx="45" cy="66" rx="5" ry="6" fill="#2a1f2d"/><ellipse cx="75" cy="66" rx="5" ry="6" fill="#2a1f2d"/><path d="M55 76 q5 5 10 0" stroke="#2a1f2d" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg><span>Say Oh My!</span>';
+
+  function paint() {
+    document.documentElement.lang = JTS.langInfo(lang).html || lang;
+    document.documentElement.dataset.lang = JTS.langInfo(lang).base;
+    document.title = 'Say Oh My! · ' + t('eyebrow');   // 浏览器分页上的名字跟着语言
+    $('lang').value = lang;
+    document.querySelectorAll('[data-t]').forEach((el) => { if (el.hasAttribute('data-html')) el.innerHTML = t(el.dataset.t); else el.textContent = t(el.dataset.t); });
+    $('facts').innerHTML = t('facts').map((f) => '<li>' + esc(f) + '</li>').join('');
+    const m = media(), steps = t('steps');
+    $('toc').innerHTML = steps.map((s, i) => '<a href="#s' + (i + 1) + '"><b>' + (i + 1) + '</b>' + esc(s.toc) + '</a>').join('');
+    $('steps').innerHTML = steps.map((s, i) => '<article class="step" id="s' + (i + 1) + '"><div>' +
+      '<span class="num">' + (i + 1) + '</span><h2>' + esc(s.h) + '</h2>' + s.p.map((x) => '<p>' + esc(x) + '</p>').join('') +
+      (s.price ? '<div class="price">' + s.price.map((x) => '<span>' + esc(x) + '</span>').join('') + '</div>' : '') +
+      (s.ways ? '<div class="ways">' + s.ways.map((w) => '<div class="way"><h3>' + esc(w.h) + '</h3><ol>' + w.li.map((x) => '<li>' + esc(x) + '</li>').join('') + '</ol></div>').join('') + '</div>' : '') +
+      (s.tip ? '<div class="tip"><b>💡</b> ' + esc(s.tip) + '</div>' : '') +
+      '</div><div class="shot' + (s.card ? ' card' : '') + '"><div class="ph"><img loading="lazy" alt="" src="shop/guide/' + m + '/' + SHOTS[i] + '.jpg"></div></div></article>').join('');
+    $('tips').innerHTML = t('tips').map(([ic, h, p]) => '<div class="t"><div class="ic">' + ic + '</div><h3>' + esc(h) + '</h3><p>' + esc(p) + '</p></div>').join('');
+    $('wa').href = 'https://wa.me/' + String(S.whatsapp).replace(/\D/g, '') + '?text=' + encodeURIComponent(t('waMsg'));
+    const v = $('tut'), src = 'shop/videos/' + m + '/proposal';
+    if (v.dataset.src !== src) { v.poster = src + '.jpg'; v.src = src + '.mp4'; v.dataset.src = src; }
+    watchToc();
+  }
+  // 目录：滑到哪一步，那一颗就亮
+  let io = null;
+  function watchToc() {
+    if (io) io.disconnect();
+    if (!('IntersectionObserver' in window)) return;
+    io = new IntersectionObserver((es) => es.forEach((e) => {
+      if (!e.isIntersecting) return;
+      document.querySelectorAll('.toc a').forEach((a) => { const on = a.getAttribute('href') === '#' + e.target.id; a.classList.toggle('on', on); if (on) a.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' }); });
+    }), { rootMargin: '-45% 0px -50% 0px' });
+    document.querySelectorAll('.step').forEach((s) => io.observe(s));
+  }
+
+  $('lang').innerHTML = JTS.LANGS.map((l) => '<option value="' + l.id + '">' + l.name + '</option>').join('');
+  $('lang').addEventListener('change', async (e) => {
+    lang = JTS.langOk(e.target.value) || 'en';
+    try { localStorage.setItem('jts-ui', lang); } catch (e2) {}
+    await loadDicts(lang);
+    paint();
+  });
+  loadDicts(lang).then(paint, paint);
+})();
+</script>
+</body>
+</html>

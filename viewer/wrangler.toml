@@ -1,0 +1,8 @@
+# 由 publish.sh 自动生成：客人页面那个项目的设置
+name = "sayohmy-for-you"
+pages_build_output_dir = "public"
+compatibility_date = "2025-01-01"
+
+[[kv_namespaces]]
+binding = "PAGES_KV"
+id = "e2e547991cb74d229bd9f2b64613c3e6"

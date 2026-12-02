@@ -1,0 +1,1268 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Say Oh My! · Small Price, Big Surprises · 小小价钱，大大惊喜</title>
+<meta name="description" content="Say Oh My! Small Price, Big Surprises. Turn your feelings into a page that moves. 把心意做成一个会动的网页：告白、求婚、纪念日、生日……30 templates, 11 languages, photos, videos and your song.">
+<meta property="og:title" content="Say Oh My! · Small Price, Big Surprises · 小小价钱，大大惊喜">
+<meta property="og:description" content="小小价钱，大大惊喜。把心意做成一个会动的网页。30 款模板，几分钟做好，一条链接送给 TA。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sayohmy.pages.dev/">
+<meta property="og:image" content="https://sayohmy.pages.dev/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 40 40%27%3E%3Cpath d=%27M20 8c12 0 17 9 17 17 0 7-7 10-17 10S3 32 3 25C3 17 8 8 20 8z%27 fill=%27%23fff4f6%27 stroke=%27%23f08aa8%27 stroke-width=%272%27/%3E%3Ccircle cx=%2714.5%27 cy=%2723%27 r=%272%27 fill=%27%232a1f2d%27/%3E%3Ccircle cx=%2725.5%27 cy=%2723%27 r=%272%27 fill=%27%232a1f2d%27/%3E%3Cellipse cx=%2711%27 cy=%2727.5%27 rx=%272.6%27 ry=%271.5%27 fill=%27%23ffb3c7%27/%3E%3Cellipse cx=%2729%27 cy=%2727.5%27 rx=%272.6%27 ry=%271.5%27 fill=%27%23ffb3c7%27/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=ZCOOL+KuaiLe&family=Fraunces:opsz,wght@9..144,700&family=Noto+Serif+SC:wght@700&display=swap">
+<link rel="stylesheet" href="editor/mascot.css">
+<style>
+  :root {
+    --ground: #ffffff; --ink: #24172b; --ink-2: #4a3d52; --ink-3: #625569; --line: #ebe4ee;
+    --berry: #cc2f68; --berry-dark: #a82356; --berry-soft: #ffe9f0;
+    --butter: #ffe27a; --butter-soft: #fff3c2; --lilac-soft: #f0eaff; --mint-soft: #e3f7ee; --sky-soft: #e4f0ff;
+    --plum: #3a2342; --tone: #f6f1f7; --wa: #1a7f45;
+    --heart: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23cc2f68' d='M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.2 0 3.6 1.3 5.3 3.2 1.7-1.9 3.1-3.2 5.3-3.2 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z'/%3E%3C/svg%3E");
+    --ui: ui-rounded, "SF Pro Rounded", system-ui, -apple-system, "Segoe UI", Roboto, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans", sans-serif;
+    --display: "Fredoka", ui-rounded, system-ui, sans-serif;
+    --r: 24px;
+  }
+  /* 中文的大字用站酷快乐体（跟宣传片一样）；日文、韩文用系统的粗体 */
+  :root:lang(zh-CN) { --display: "ZCOOL KuaiLe", "Fredoka", ui-rounded, sans-serif; }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+  body { margin: 0; font-family: var(--ui); color: var(--ink); background: var(--ground); font-size: 17px; line-height: 1.55; -webkit-tap-highlight-color: transparent; overflow-x: hidden; }
+  a { color: inherit; }
+  ::selection { background: var(--butter); color: var(--ink); }
+  input, textarea { caret-color: var(--berry); }
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 0 28px; }
+  h1, h2, h3 { font-family: var(--display); color: var(--ink); text-wrap: balance; }
+  :root:lang(zh-CN) h1, :root:lang(zh-CN) h2 { font-weight: 400; letter-spacing: .01em; }
+
+  /* ---- 按钮：一种颜色、圆胶囊、没有阴影 ---- */
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; border-radius: 999px; padding: 13px 26px; font: inherit; font-weight: 700; font-size: 17px; text-decoration: none; cursor: pointer; border: 2px solid transparent; transition: transform .18s, background .18s, border-color .18s, color .18s; white-space: nowrap; }
+  .btn:active { transform: scale(.97); }
+  .btn.primary { background: var(--berry); color: #fff; }
+  .btn.primary:hover { background: var(--berry-dark); }
+  .btn.ghost { background: var(--ground); border-color: var(--line); color: var(--ink); }
+  .btn.ghost:hover { border-color: var(--berry); color: var(--berry); }
+  .btn.wa { background: var(--wa); color: #fff; }
+  .btn.wa:hover { background: #136536; }
+  .btn:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, button:focus-visible, a:focus-visible { outline: 3px solid var(--berry); outline-offset: 3px; }
+
+  .floaties { display: none; }
+  main, nav, footer { position: relative; z-index: 1; }
+
+  /* ---- 顶栏 ---- */
+  .season { display: block; text-align: center; padding: 10px 16px; font-size: 15px; font-weight: 700; text-decoration: none; color: #fff; background: var(--berry); position: relative; z-index: 31; }
+  .season::after { content: " →"; }
+  .nav { position: sticky; top: 0; z-index: 30; background: rgba(255, 255, 255, .96); }
+  .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 72px; gap: 16px; }
+  .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; white-space: nowrap; }
+  .logo svg { width: 42px; height: 42px; }
+  .logo .lgt { display: grid; line-height: 1.15; } .logo .lgt b { font-family: "Fredoka", var(--ui); font-size: 21px; font-weight: 700; }
+  .logo .lgt small { font-size: 13px; font-weight: 600; color: var(--berry); }
+  .nav .links { display: flex; gap: 2px; align-items: center; }
+  .nav .links a.txt { text-decoration: none; padding: 10px 13px; border-radius: 999px; font-size: 16px; font-weight: 600; color: var(--ink-2); }
+  .nav .links a.txt:hover { background: var(--tone); color: var(--ink); }
+  .nav .links .btn { min-height: 44px; padding: 9px 20px; font-size: 16px; margin-left: 6px; }
+  .lang { font: inherit; font-size: 15px; color: var(--ink); border: 2px solid var(--line); border-radius: 999px; padding: 8px 32px 8px 14px; cursor: pointer; margin-left: 6px; max-width: 150px;
+    appearance: none; -webkit-appearance: none; background-color: #fff;
+    background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%); background-position: calc(100% - 17px) 52%, calc(100% - 12px) 52%; background-size: 5px 5px; background-repeat: no-repeat; }
+  .lang:hover { border-color: var(--berry); }
+  .usd { display: block; font-family: var(--ui); font-size: 15px; color: var(--ink-3); font-weight: 600; margin-top: 2px; }
+
+  /* ---- 首屏：左边大字 + 按钮，右边黄色底的手机 ---- */
+  .hero { padding: 40px 0 72px; }
+  .hero .wrap { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr); gap: 56px; align-items: center; }
+  h1 { font-weight: 700; font-size: clamp(42px, 6vw, 80px); line-height: 1.02; letter-spacing: -.02em; margin: 0 0 22px; }
+  :root:lang(zh-CN) h1 { font-size: clamp(40px, 5vw, 60px); line-height: 1.14; }
+  :root:lang(zh-Hant) h1, :root:lang(ja) h1, :root:lang(ko) h1 { font-size: clamp(36px, 4.6vw, 56px); line-height: 1.18; }
+  h1 em { font-style: normal; color: var(--berry); }
+  .lead { font-size: 20px; color: var(--ink-2); margin: 0 0 32px; max-width: 32em; line-height: 1.5; }
+  .ctas { display: flex; gap: 12px 14px; flex-wrap: wrap; align-items: center; }
+  .ctas .btn { min-height: 58px; padding: 15px 30px; font-size: 18px; }
+  .trust { list-style: none; display: flex; gap: 10px 26px; flex-wrap: wrap; margin: 30px 0 0; padding: 0; font-size: 16px; font-weight: 600; color: var(--ink-2); }
+  .trust span { display: inline-flex; align-items: center; gap: 8px; }
+  .trust span::before { content: ""; width: 20px; height: 20px; border-radius: 50%; background: var(--mint-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.5l3 3 6-7' fill='none' stroke='%231a7f45' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 20px no-repeat; flex: none; }
+  .stagebox { position: relative; display: grid; justify-items: center; }
+  /* 手机框：--pw / --ph 是外框的宽高（px，不带单位）。里面的网页用真手机的宽度（390px）来排，再整个缩小放进屏幕 */
+  .phone { --pw: 290; --ph: 590; width: calc(var(--pw) * 1px); height: calc(var(--ph) * 1px); border-radius: 44px; background: #1a1220; padding: 11px; position: relative; }
+  .phone iframe { position: absolute; left: 11px; top: 11px; width: 390px; height: calc((var(--ph) - 22) * 390px / (var(--pw) - 22));
+    transform: scale(calc((var(--pw) - 22) / 390)); transform-origin: 0 0; border: 0; border-radius: calc(34px * 390 / (var(--pw) - 22)); display: block; background: #0b0a2a; transition: opacity .35s; }
+  .phone iframe.fade { opacity: 0; }
+  .phone .tapcatch { position: absolute; inset: 11px; border-radius: 34px; }
+  .switch { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-top: 20px; max-width: 520px; }
+  .switch button { font: inherit; font-size: 15px; font-weight: 700; border: 2px solid transparent; background: var(--tone); color: var(--ink); border-radius: 999px; padding: 8px 15px; cursor: pointer; transition: border-color .18s, background .18s; }
+  .switch button:hover { border-color: var(--berry); }
+  .switch button.on { background: var(--ink); color: #fff; border-color: var(--ink); }
+  /* 首屏的大只 Mochi */
+  .bigmochi { position: absolute; left: -96px; bottom: -18px; width: 150px; cursor: pointer; border: none; background: none; padding: 0; z-index: 2; -webkit-tap-highlight-color: transparent; }
+  .bigmochi svg, .endband .face svg, .custom-band .face svg { width: 100%; display: block; overflow: visible; transform-origin: 50% 100%; animation: squish 3s ease-in-out infinite; }
+  .bigmochi .arm, .custom-band .arm, .endband .arm { transform-box: fill-box; transform-origin: 20% 90%; animation: wave 1.6s ease-in-out infinite; }
+  .bigmochi .sprout, .custom-band .sprout, .endband .sprout { transform-box: fill-box; transform-origin: 50% 100%; animation: sprout 2.4s ease-in-out infinite; }
+  .bigmochi.hop svg, .custom-band .face.hop svg { animation: bighop .6s cubic-bezier(.3,1.6,.5,1); }
+  .bigmochi .eyes, .custom-band .eyes, .endband .eyes { transition: transform .15s ease-out; }
+  .happy, .glad .eyes { opacity: 0; } .glad .happy { opacity: 1; }
+  @keyframes squish { 0%, 100% { transform: scale(1, 1); } 50% { transform: scale(1.04, .95); } }
+  @keyframes wave { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-26deg); } }
+  @keyframes sprout { 0%, 100% { transform: rotate(-8deg); } 50% { transform: rotate(8deg); } }
+  @keyframes bighop { 0%, 100% { transform: translateY(0) scale(1, 1); } 30% { transform: translateY(-26px) scale(.94, 1.08); } 60% { transform: translateY(0) scale(1.1, .88); } }
+  .bigbubble { position: absolute; left: -110px; bottom: 136px; z-index: 3; max-width: 210px; padding: 10px 14px; border-radius: 18px 18px 18px 4px; background: #fff; font-size: 15px; font-weight: 700;
+    box-shadow: 0 12px 28px -10px rgba(36, 23, 43, .35); opacity: 0; transform: translateY(6px) scale(.9); transform-origin: 0 100%; transition: opacity .2s, transform .3s cubic-bezier(.2,1.4,.4,1); pointer-events: none; }
+  .bigbubble.show { opacity: 1; transform: none; }
+  .heartpop { position: fixed; z-index: 40; color: var(--berry); pointer-events: none; animation: hp 1.3s ease-out forwards; }
+  @keyframes hp { from { opacity: 1; transform: translate(0, 0) scale(.6); } to { opacity: 0; transform: translate(var(--dx), -90px) scale(1.3); } }
+  .tryqr { display: flex; align-items: center; gap: 12px; margin-top: 16px; padding: 10px 16px 10px 10px; background: var(--tone); border-radius: 18px; font-size: 15px; font-weight: 700; color: var(--ink-2); max-width: 320px; }
+  .tryqr #tryQrCode { width: 72px; height: 72px; flex: none; background: #fff; padding: 4px; border-radius: 8px; } .tryqr svg { width: 100%; height: 100%; display: block; }
+  @media (max-width: 899px) { .tryqr { display: none; } }
+
+  /* ---- 区块 ---- */
+  section { padding: 104px 0; }
+  section.field { margin: 0; }
+  .f-butter { background: var(--butter-soft); } .f-lilac { background: var(--lilac-soft); } .f-mint { background: var(--mint-soft); } .f-sky { background: var(--sky-soft); } .f-berry { background: var(--berry-soft); }
+  .head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px 56px; align-items: end; margin-bottom: 44px; }
+  .head.center { display: block; text-align: center; max-width: 780px; margin-left: auto; margin-right: auto; }
+  h2 { font-size: clamp(34px, 4.4vw, 54px); line-height: 1.06; margin: 0; letter-spacing: -.015em; font-weight: 700; }
+  .sub { color: var(--ink-2); margin: 0; font-size: 19px; max-width: 34em; }
+  .head.center .sub { margin: 16px auto 0; }
+  .center { text-align: center; }
+
+  /* ---- 模板：场合 + 一整面模板 ---- */
+  .occ { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 32px; }
+  .occ button { font: inherit; font-weight: 700; font-size: 16px; border: 2px solid transparent; background: var(--tone); color: var(--ink); border-radius: 999px; padding: 9px 17px; cursor: pointer; transition: border-color .18s, background .18s; }
+  .occ button b { font-weight: 600; color: var(--ink-3); margin-left: 6px; font-size: 14px; }
+  .occ button:hover { border-color: var(--berry); }
+  .occ button.on { background: var(--ink); border-color: var(--ink); color: #fff; } .occ button.on b { color: #fff; opacity: .75; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(255px, 1fr)); gap: 40px 24px; }
+  .tpl { display: flex; flex-direction: column; animation: fadeup .45s ease both; }
+  @keyframes fadeup { from { opacity: 0; transform: translateY(12px); } }
+  /* 图上的小标签：场合固定在左上角，"看介绍"和"视频"在下面一排，不会挤成两行 */
+  .tpl .sw { position: relative; aspect-ratio: 4 / 3; border-radius: var(--r); display: flex; align-items: flex-end; flex-wrap: nowrap; gap: 6px; padding: 12px; transition: transform .25s; }
+  .tpl:hover .sw { transform: translateY(-4px); }
+  .tpl .sw b { position: absolute; top: 12px; left: 12px; max-width: calc(100% - 24px); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; font-weight: 700; color: #fff; background: rgba(20, 12, 24, .62); border-radius: 999px; padding: 4px 10px; }
+  .tpl .sw i { font-style: normal; font-size: 13px; font-weight: 700; color: var(--ink); background: var(--butter); border-radius: 999px; padding: 4px 10px; margin-left: auto; white-space: nowrap; }
+  .tpl .sw .vplay { border: none; cursor: pointer; font: inherit; font-size: 13px; font-weight: 700; color: var(--ink); background: #fff; border-radius: 999px; padding: 4px 11px; white-space: nowrap; }
+  .tpl .sw .vplay:hover { background: var(--butter); }
+  .tpl .body { padding: 16px 2px 0; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+  .tpl h3 { margin: 0; font-size: 21px; font-weight: 600; line-height: 1.25; }
+  :root:lang(zh-CN) .tpl h3 { font-weight: 400; }
+  .tpl h3 .from { display: block; font-family: var(--ui); font-size: 15px; font-weight: 700; color: var(--berry); margin-top: 2px; }
+  .tpl p { margin: 0; font-size: 16px; line-height: 1.5; color: var(--ink-2); flex: 1; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .tpl .acts { display: flex; gap: 10px; margin-top: 8px; }
+  .tpl .acts .btn { flex: 1; min-height: 46px; padding: 10px; font-size: 16px; }
+  .tpl .acts .btn.ghost { background: var(--tone); border-color: transparent; }
+  .tpl .acts .btn.ghost:hover { border-color: var(--berry); }
+  .more { display: none; margin: 32px auto 0; }
+
+  /* ---- 介绍视频：一排横着滑 ---- */
+  .vrow { display: grid; grid-auto-flow: column; grid-auto-columns: 214px; gap: 20px; overflow-x: auto; padding: 4px 4px 20px; margin: 0 -4px 12px; scroll-snap-type: x mandatory; scrollbar-width: thin; scrollbar-color: var(--berry) transparent; }
+  .vcard { scroll-snap-align: start; border: none; padding: 0; background: none; cursor: pointer; text-align: left; font: inherit; color: inherit; }
+  .vcard .pv { position: relative; aspect-ratio: 9 / 16; border-radius: var(--r); overflow: hidden; background: #1c1720; transition: transform .25s; }
+  .vcard:hover .pv { transform: translateY(-4px); }
+  .vcard img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .vcard .pl { position: absolute; left: 50%; top: 50%; width: 60px; height: 60px; margin: -30px 0 0 -30px; border-radius: 50%; background: #fff; display: grid; place-items: center; font-size: 20px; color: var(--berry); padding-left: 4px; transition: transform .2s; }
+  .vcard:hover .pl { transform: scale(1.1); }
+  .vcard .len { position: absolute; right: 12px; bottom: 12px; font-size: 14px; font-weight: 700; color: #fff; background: rgba(20, 12, 24, .62); border-radius: 999px; padding: 3px 10px; }
+  .vcard b { display: block; margin-top: 12px; font-size: 17px; } .vcard small { color: var(--ink-3); font-size: 15px; }
+  .vmodal { position: fixed; inset: 0; z-index: 90; background: rgba(20, 12, 24, .86); display: grid; place-items: center; padding: 20px; }
+  .vbox { position: relative; height: min(86vh, 900px); aspect-ratio: 9 / 16; max-width: 100%; }
+  .vbox video { width: 100%; height: 100%; border-radius: 22px; background: #000; display: block; }
+  .vbox button { position: absolute; top: -14px; right: -14px; width: 44px; height: 44px; border-radius: 50%; border: none; background: #fff; font-size: 18px; cursor: pointer; }
+
+  /* ---- 想怎么改都可以：点选项，手机里的样品马上换 ---- */
+  .cusbox { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 64px; align-items: center; }
+  .phone.small { --pw: 280; --ph: 576; }
+  .custabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 24px; }
+  .custabs button { font: inherit; font-weight: 700; font-size: 16px; border: 2px solid transparent; background: #fff; color: var(--ink); border-radius: 999px; padding: 9px 18px; cursor: pointer; }
+  .custabs button:hover { border-color: var(--berry); }
+  .custabs button.on { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .cgroup { margin-bottom: 18px; }
+  .cgroup b { display: block; font-size: 15px; font-weight: 700; color: var(--ink-2); margin-bottom: 8px; }
+  .cchips { display: flex; gap: 8px; flex-wrap: wrap; }
+  .cchip { display: inline-flex; align-items: center; gap: 8px; font: inherit; font-size: 15px; font-weight: 700; border: 2px solid transparent; background: #fff; color: var(--ink); border-radius: 999px; padding: 7px 14px 7px 8px; cursor: pointer; transition: border-color .18s, transform .18s; }
+  .cchip:hover { border-color: var(--berry); }
+  .cchip:active { transform: scale(.96); }
+  .cchip i { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-size: 15px; background: var(--tone); }
+  .cchip.on { border-color: var(--berry); background: var(--berry-soft); }
+  #cusGo { margin-top: 14px; }
+
+  /* ---- 能放什么：六件事，图示 + 一句话 ---- */
+  .feats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 44px 48px; }
+  .feat { display: grid; grid-template-columns: 60px minmax(0, 1fr); gap: 4px 18px; align-items: start; }
+  .feat .ic { grid-row: span 2; width: 60px; height: 60px; border-radius: 20px; display: grid; place-items: center; background: var(--berry-soft); color: var(--berry); }
+  .feat:nth-child(3n+2) .ic { background: var(--butter-soft); color: #8a5a00; } .feat:nth-child(3n) .ic { background: var(--mint-soft); color: var(--wa); }
+  .feat .ic svg { width: 28px; height: 28px; }
+  .feat h3 { margin: 6px 0 2px; font-size: 22px; font-weight: 600; }
+  :root:lang(zh-CN) .feat h3 { font-weight: 400; }
+  .feat p { margin: 0; font-size: 17px; color: var(--ink-2); }
+
+  /* ---- 三种设备 ---- */
+  .devices { display: flex; align-items: flex-end; justify-content: center; gap: 32px; flex-wrap: wrap; }
+  .dev { position: relative; flex: none; }
+  .dev .scr { overflow: hidden; background: #0b0a2a; position: relative; box-sizing: content-box; }
+  .dev iframe { position: absolute; left: 0; top: 0; border: 0; transform-origin: 0 0; pointer-events: none; }
+  .dev.laptop .scr { width: 440px; height: 275px; border: 12px solid #1a1220; border-bottom-width: 14px; border-radius: 16px 16px 0 0; }
+  .dev.laptop iframe { width: 1366px; height: 854px; transform: scale(.3221); }
+  .dev.laptop::after { content: ""; display: block; width: 520px; height: 14px; margin-left: -28px; background: #b9b0bd; border-radius: 0 0 14px 14px; }
+  .dev.tablet .scr { width: 230px; height: 307px; border: 12px solid #1a1220; border-radius: 26px; }
+  .dev.tablet iframe { width: 820px; height: 1094px; transform: scale(.2805); }
+  .dev.mobile .scr { width: 134px; height: 282px; border: 8px solid #1a1220; border-radius: 26px; }
+  .dev.mobile iframe { width: 390px; height: 821px; transform: scale(.3436); }
+  .dev small { display: block; text-align: center; margin-top: 12px; font-size: 16px; font-weight: 700; color: var(--ink-2); }
+
+  /* ---- 怎么买：四步，一条线串起来 ---- */
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; counter-reset: s; position: relative; }
+  .steps::before { content: ""; position: absolute; left: 28px; right: 28px; top: 27px; height: 4px; border-radius: 4px; background: var(--butter); }
+  .step { position: relative; }
+  .step::before { counter-increment: s; content: counter(s); display: grid; place-items: center; width: 58px; height: 58px; border-radius: 50%; background: var(--berry); color: #fff; font-family: "Fredoka", var(--ui); font-size: 24px; font-weight: 700; margin-bottom: 20px; position: relative; }
+  .step h3 { margin: 0 0 8px; font-size: 22px; font-weight: 600; }
+  :root:lang(zh-CN) .step h3 { font-weight: 400; }
+  .step p { margin: 0; font-size: 17px; color: var(--ink-2); }
+  .howGuide { text-align: center; margin: 48px 0 0; }
+
+  /* ---- 价格 ---- */
+  .plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 440px)); justify-content: center; gap: 24px; align-items: stretch; text-align: left; }
+  .plan { position: relative; background: #fff; border: 3px solid transparent; border-radius: 32px; padding: 34px 32px; display: flex; flex-direction: column; }
+  .plan.pop { border-color: var(--berry); }
+  .plan.custom { background: var(--plum); color: #fff; }
+  .plan.custom h3, .plan.custom .price { color: #fff; }
+  .plan .tag { position: absolute; top: -15px; left: 30px; background: var(--berry); color: #fff; font-size: 14px; font-weight: 700; padding: 5px 14px; border-radius: 999px; }
+  .plan.custom .tag { background: var(--butter); color: var(--ink); }
+  .plan h3 { margin: 0; font-size: 24px; font-weight: 600; }
+  :root:lang(zh-CN) .plan h3 { font-weight: 400; }
+  .plan .price { font-family: "Fredoka", var(--ui); font-size: 64px; font-weight: 700; margin: 8px 0 20px; line-height: 1; color: var(--ink); }
+  .plan .price small { font-family: var(--ui); font-size: 20px; color: var(--ink-2); font-weight: 700; margin-right: 6px; }
+  .plan.custom .price { font-size: 36px; padding: 10px 0 6px; }
+  .plan ul { list-style: none; margin: 0 0 26px; padding: 0; display: grid; gap: 12px; flex: 1; font-size: 17px; }
+  .plan li, .getband li { position: relative; padding-left: 28px; }
+  .plan li::before, .getband li::before { content: ""; position: absolute; left: 0; top: .38em; width: 15px; height: 15px; background: var(--heart) center / contain no-repeat; }
+  .plan.custom li::before { filter: brightness(2.4) saturate(.5); }
+  .plan .btn { width: 100%; }
+  .getband { max-width: 904px; margin: 32px auto 0; background: #fff; border-radius: 32px; padding: 32px 36px; text-align: left; }
+  .getband h3 { margin: 0 0 18px; font-size: 26px; font-weight: 600; text-align: center; }
+  :root:lang(zh-CN) .getband h3 { font-weight: 400; }
+  .getband ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px 28px; }
+  .getband li { font-size: 17px; }
+  .cuLink { margin: 28px 0 0; font-size: 17px; } .cuLink a { color: var(--berry); font-weight: 700; }
+
+  /* ---- 全定制 ---- */
+  .custom-band { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 56px; align-items: center; }
+  .custom-band .face { width: 110px; margin-bottom: 14px; cursor: pointer; }
+  .custom-band .sub { margin-top: 14px; }
+  .custom-band ul { margin: 20px 0 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+  .custom-band li { position: relative; padding-left: 28px; font-size: 17px; }
+  .custom-band li::before { content: ""; position: absolute; left: 0; top: .38em; width: 15px; height: 15px; background: var(--heart) center / contain no-repeat; }
+  .box { background: #fff; border-radius: 28px; padding: 30px; }
+  .box h3 { margin: 0 0 18px; font-size: 24px; font-weight: 600; }
+  :root:lang(zh-CN) .box h3 { font-weight: 400; }
+  .f { margin-bottom: 16px; }
+  .f label { display: block; font-size: 15px; font-weight: 700; color: var(--ink-2); margin-bottom: 7px; }
+  .f input, .f select, .f textarea { width: 100%; border: 2px solid var(--line); border-radius: 16px; padding: 12px 14px; font: inherit; font-size: 17px; background: #fff; color: var(--ink); }
+  .f textarea { min-height: 100px; resize: vertical; }
+  .f input:hover, .f select:hover, .f textarea:hover { border-color: #d8cddd; }
+  .f input:focus, .f select:focus, .f textarea:focus { border-color: var(--berry); outline: none; }
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+  /* ---- 下单 ---- */
+  .fastpay { display: flex; align-items: center; gap: 16px; margin: 0 0 24px; padding: 20px 24px; border-radius: 24px; text-decoration: none; color: var(--ink); background: var(--butter); border: 3px solid transparent; transition: border-color .18s; }
+  .fastpay b { width: 44px; height: 44px; border-radius: 50%; background: #fff; display: grid; place-items: center; flex: none; }
+  .fastpay b svg { width: 22px; height: 22px; }
+  .fastpay span { flex: 1; display: grid; gap: 2px; } .fastpay strong { font-size: 18px; } .fastpay small { color: var(--ink-2); font-size: 16px; } .fastpay i { font-style: normal; font-weight: 700; color: var(--berry); font-size: 24px; }
+  .fastpay:hover { border-color: var(--berry); }
+  .order { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .order > *, .custom-band > *, .plans > *, .head > * { min-width: 0; }
+  .order .box { background: var(--tone); }
+  .order .f input, .order .f select { border-color: transparent; }
+  .order .f input:hover, .order .f select:hover { border-color: #d8cddd; }
+  .order .f input:focus, .order .f select:focus { border-color: var(--berry); }
+  .f select { max-width: 100%; text-overflow: ellipsis; }
+  .total { display: flex; justify-content: space-between; align-items: baseline; padding: 16px 0 0; margin-top: 6px; font-weight: 700; font-size: 18px; }
+  .total b { font-family: "Fredoka", var(--ui); font-size: 36px; color: var(--berry); }
+  .qrBox { text-align: center; }
+  .qr { width: min(250px, 100%); aspect-ratio: 1; margin: 8px auto 14px; border-radius: 20px; background: #fff; display: grid; place-items: center; overflow: hidden; }
+  .qr img { width: 100%; height: 100%; object-fit: contain; }
+  .qr.missing { background: #fff; color: var(--ink-2); font-size: 15px; padding: 20px; }
+  .payee { font-size: 16px; color: var(--ink-2); } .payee b { color: var(--ink); }
+  .wallets { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin: 10px 0 16px; }
+  .wallets span { font-size: 14px; font-weight: 700; border-radius: 999px; padding: 5px 12px; background: #fff; }
+  .note { font-size: 15px; color: var(--ink-2); margin: 12px 0; }
+  .note a { color: var(--berry); font-weight: 700; }
+  .err { color: #b3261e; font-size: 15px; font-weight: 700; min-height: 1.2em; margin-top: 10px; }
+  .order .btn.wa { width: 100%; }
+
+  /* ---- 问答：左边标题，右边一题一题 ---- */
+  .faqgrid { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 56px; align-items: start; }
+  .faqgrid .head { display: block; margin: 0; position: sticky; top: 100px; }
+  .faq details { border-radius: 20px; background: var(--tone); padding: 2px 24px; margin-bottom: 10px; transition: background .18s; }
+  .faq details[open] { background: var(--butter-soft); }
+  .faq summary { cursor: pointer; font-weight: 700; font-size: 18px; padding: 18px 0; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: "+"; flex: none; width: 32px; height: 32px; border-radius: 50%; background: #fff; color: var(--berry); display: grid; place-items: center; font-size: 22px; line-height: 1; transition: transform .2s; }
+  .faq details[open] summary::after { transform: rotate(45deg); }
+  .faq details p { margin: 0 0 20px; color: var(--ink-2); font-size: 17px; max-width: 64ch; }
+
+  /* ---- 结尾：莓果色的一大块 ---- */
+  .endband { background: var(--berry); color: #fff; padding: 88px 0; }
+  .endband .wrap { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 40px; align-items: center; }
+  .endband .face { width: 150px; }
+  .endband h2 { color: #fff; font-size: clamp(36px, 5vw, 64px); }
+  .endband .btn.primary { background: #fff; color: var(--berry); min-height: 60px; padding: 16px 34px; font-size: 19px; }
+  .endband .btn.primary:hover { background: var(--butter); color: var(--ink); }
+  footer { padding: 44px 0 120px; text-align: center; font-size: 15px; color: var(--ink-3); }
+  footer .wrap > div { margin-bottom: 6px; }
+  .legal { margin-top: 10px; display: flex; gap: 18px; justify-content: center; flex-wrap: wrap; } .legal a { color: var(--ink-2); }
+  .cuLink a, .legal a { text-underline-offset: 3px; }
+  .dock { display: none; }
+  .revs { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; text-align: left; }
+  .rev { background: #fff; border-radius: var(--r); overflow: hidden; }
+  .rev img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; background: var(--berry-soft); }
+  .rev p { margin: 0; padding: 18px 20px 4px; font-size: 17px; }
+  .rev b { display: block; padding: 0 20px 18px; font-size: 15px; color: var(--ink-3); }
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s cubic-bezier(.2,.7,.2,1), transform .7s cubic-bezier(.2,.7,.2,1); }
+  .reveal.in { opacity: 1; transform: none; }
+
+  /* ---- 顶栏 + 首屏：保留旧版的样子（淡粉底、衬线大字、黄色荧光笔、首屏里的订单码），下面的区块用新版 ---- */
+  .classic { --c-bg: #fcf7f6; --c-tone: #f6ecea; --c-ink-2: #4a3d46; --c-rose: #e2678a; --c-btn: #c23f6a; --c-btn-h: #a8325a; --c-line: #ece3dc; --c-lemon: #ffd166;
+    --c-serif: "Fraunces", "Noto Serif SC", Georgia, serif; --c-ui: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif; font-family: var(--c-ui); }
+  :root:lang(zh) .classic, :root:lang(ja) .classic, :root:lang(ko) .classic { --c-serif: "Noto Serif SC", "Fraunces", Georgia, serif; }
+  .nav.classic { background: rgba(252, 247, 246, .94); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+  .nav.classic .wrap { height: 62px; gap: 12px; }
+  .classic .logo { gap: 8px; } .classic .logo svg { width: 36px; height: 36px; }
+  .classic .logo .lgt { line-height: 1.1; } .classic .logo .lgt b { font-family: var(--c-ui); font-size: 17px; font-weight: 800; }
+  .classic .logo .lgt small { font-size: 12px; font-weight: 700; color: var(--c-btn); letter-spacing: .02em; }
+  .nav.classic .links { gap: 4px; }
+  .nav.classic .links a.txt { padding: 8px 12px; font-size: 15px; font-weight: 400; color: var(--c-ink-2); }
+  .nav.classic .links a.txt:hover { background: #fff; color: var(--ink); }
+  .classic .btn { min-height: 0; padding: 12px 22px; font-size: 16px; border-width: 1.5px; }
+  .classic .btn.primary { background: var(--c-btn); } .classic .btn.primary:hover { background: var(--c-btn-h); }
+  .classic .btn.ghost { border-color: var(--c-line); } .classic .btn.ghost:hover { border-color: var(--c-btn); color: var(--c-btn); }
+  .nav.classic .links .btn { padding: 9px 16px; font-size: 14px; margin-left: 0; }
+  .classic .lang { font-size: 13px; border: 1px solid var(--c-line); padding: 6px 26px 6px 12px; margin-left: 4px; max-width: 140px; background-position: calc(100% - 15px) 52%, calc(100% - 10px) 52%; }
+  .hero.classic { background: var(--c-bg); padding: 28px 0 64px; }
+  /* 字跟手机都从上面开始排：不再因为手机很高，把大字推到中间、上面空一大块 */
+  .hero.classic .wrap { grid-template-columns: minmax(0, 1.3fr) minmax(0, .9fr); gap: 40px; align-items: start; }
+  .hero.classic .herotext { padding-top: 28px; }
+  .classic .slogan { display: inline-block; font-family: var(--c-serif); font-weight: 700; font-size: clamp(18px, 2.4vw, 22px); color: var(--c-btn); margin-bottom: 12px;
+    background: linear-gradient(transparent 62%, rgba(255, 209, 102, .55) 62%); padding: 0 4px; }
+  .classic h1 { font-family: var(--c-serif); font-weight: 700; font-size: clamp(36px, 6.2vw, 68px); line-height: 1.06; margin: 8px 0 22px; letter-spacing: -.025em; }
+  :root:lang(zh) .classic h1, :root:lang(ja) .classic h1, :root:lang(ko) .classic h1 { font-size: clamp(34px, 5.6vw, 60px); font-weight: 700; letter-spacing: 0; line-height: 1.12; }
+  .classic h1 em { font-style: normal; color: var(--c-rose); position: relative; white-space: nowrap; z-index: 0; }
+  :root:lang(en) .classic h1 em, :root:lang(ms) .classic h1 em, :root:lang(id) .classic h1 em, :root:lang(es) .classic h1 em, :root:lang(pt) .classic h1 em, :root:lang(fr) .classic h1 em, :root:lang(de) .classic h1 em { white-space: normal; }
+  .classic h1 em::after { content: ""; position: absolute; left: 0; right: 0; bottom: .06em; height: .18em; background: var(--c-lemon); opacity: .55; z-index: -1; border-radius: 4px; }
+  .classic .lead { font-size: 19px; color: var(--c-ink-2); margin: 0 0 28px; max-width: 34em; line-height: 1.55; }
+  .classic .ctas { gap: 12px; }
+  .classic #watchBtn span[aria-hidden] { font-size: 13px; }
+  .classic .trust { gap: 8px 20px; margin-top: 22px; font-size: 15px; font-weight: 400; color: var(--c-ink-2); }
+  .classic .trust span::before { content: "✓"; width: auto; height: auto; background: none; color: var(--c-btn); font-weight: 800; }
+  .classic .phone { background: #111; box-shadow: 0 24px 50px -18px rgba(42, 31, 45, .35), inset 0 0 0 2px #333; }
+  .classic .switch { gap: 6px; margin-top: 14px; max-width: 460px; }
+  .classic .switch button { font-size: 13px; border-width: 1px; background: var(--c-tone); padding: 5px 11px; }
+  .classic .switch button:hover { border-color: var(--c-btn); }
+  .classic .switch button.on { background: #2a1f2d; border-color: #2a1f2d; }
+  .classic .bigmochi { left: -118px; bottom: -14px; }
+  .classic .bigbubble { left: -96px; bottom: 132px; max-width: 200px; padding: 9px 13px; font-size: 14px; font-weight: 600; }
+  /* 电脑上扫码试玩：放在左边 ✓ 下面那块空位，一行就好 */
+  .classic .tryqr { display: inline-flex; margin-top: 22px; padding: 8px 16px 8px 8px; gap: 12px; background: #fff; border-radius: 14px; font-size: 14px; max-width: 360px; }
+  .classic .tryqr #tryQrCode { width: 56px; height: 56px; padding: 0; }
+  .classic .codebox { display: block; margin: 22px 0 4px; max-width: 470px; background: var(--c-tone); border-radius: 20px; padding: 14px 16px; }
+  .classic .codebox label { display: block; font-family: var(--c-ui); font-weight: 700; font-size: 15px; margin-bottom: 8px; color: var(--c-ink-2); }
+  .classic .codebox .cbrow { display: flex; gap: 8px; max-width: none; }
+  .classic .codebox input { flex: 1; width: 0; min-width: 0; font: inherit; font-family: Menlo, Consolas, monospace; font-size: 17px; letter-spacing: .08em; text-transform: uppercase; border: 1.5px solid transparent; border-radius: 999px; padding: 10px 16px; background: #fff; color: var(--ink); }
+  .classic .codebox input::placeholder { color: #776a7c; }
+  .classic .codebox small:empty { display: none; }
+  .classic .codebox small.ok { color: #2f9e68; font-weight: 700; } .classic .codebox small.bad { color: #c0392b; font-weight: 700; }
+  .classic .codebox input:focus { border-color: var(--c-rose); }
+  .classic .codebox .btn { padding: 10px 18px; }
+  .classic .codebox small { display: block; margin-top: 6px; font-size: 14px; }
+
+  /* ================= 平板 ================= */
+  @media (max-width: 980px) {
+    .hero .wrap { grid-template-columns: 1fr; gap: 40px; }
+    .stagebox { margin: 0 auto; width: 100%; max-width: 520px; }
+    .head { grid-template-columns: 1fr; }
+    .feats { grid-template-columns: 1fr 1fr; }
+    .steps { grid-template-columns: 1fr 1fr; gap: 40px 32px; } .steps::before { display: none; }
+    .custom-band, .faqgrid, .cusbox { grid-template-columns: 1fr; }
+    .cusbox { justify-items: center; gap: 36px; } .cusctl { width: 100%; }
+    .faqgrid .head { position: static; }
+    .nav .links a.txt { display: none; }
+    .hero.classic .wrap { grid-template-columns: minmax(0, 1fr); }
+    .hero.classic .herotext { padding-top: 8px; }
+    .classic .stagebox { margin-top: 10px; }
+    .endband .wrap { grid-template-columns: 1fr; justify-items: center; text-align: center; gap: 24px; }
+    .dev.laptop .scr { width: 360px; height: 225px; } .dev.laptop iframe { transform: scale(.2635); } .dev.laptop::after { width: 424px; margin-left: -20px; }
+  }
+  /* ================= 手机 ================= */
+  @media (max-width: 640px) {
+    .wrap { padding: 0 20px; }
+    body { font-size: 16px; }
+    .logo .lgt small { display: none; }
+    section { padding: 72px 0; }
+    .hero { padding: 20px 0 56px; }
+    .lead { font-size: 18px; }
+    .ctas .btn { flex: 1 1 100%; }
+      .phone { --pw: 250; --ph: 510; }
+    .bigmochi { width: 92px; left: -6px; bottom: -22px; }
+    .bigbubble { left: 30px; bottom: 74px; max-width: 170px; font-size: 14px; }
+    .feats, .steps, .plans, .order, .row2 { grid-template-columns: 1fr; }
+    .feats { gap: 30px; }
+    .plan { padding: 28px 24px; } .plan .price { font-size: 56px; }
+    .getband { padding: 26px 22px; }
+    .box { padding: 24px 20px; }
+    .devices { gap: 16px; }
+    #devices { display: none; }
+    .grid { gap: 36px 18px; }
+    .grid.clip .tpl:nth-child(n+7) { display: none; }
+    .grid.clip + .more { display: flex; }
+    .codebox .cbrow { flex-basis: 100%; }
+    .endband { padding: 64px 0; }
+    .dock { display: flex; gap: 10px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 35; padding: 10px 14px calc(10px + env(safe-area-inset-bottom, 0px)); background: rgba(255, 255, 255, .97); }
+    .dock .btn { flex: 1; min-height: 50px; padding: 12px; font-size: 16px; }
+    .nav .links .btn.primary { display: none; }
+    .hero.classic { padding: 20px 0 48px; }
+    .classic .ctas .btn { flex: 1 1 auto; }
+    .classic .phone { --pw: 250; --ph: 510; }
+    .classic .bigmochi { width: 96px; left: -62px; bottom: -14px; }
+    .classic .bigbubble { left: -54px; bottom: 82px; max-width: 160px; font-size: 13px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .bigmochi svg, .bigmochi .arm, .bigmochi .sprout, .custom-band svg, .custom-band .arm, .endband svg, .endband .arm, .tpl { animation: none !important; }
+    .reveal { opacity: 1; transform: none; transition: none; }
+    html { scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body>
+<div class="floaties" id="floaties" aria-hidden="true"></div>
+
+<a class="season" id="season" href="editor.html" hidden></a>
+<nav class="nav classic" aria-label="Main"><div class="wrap">
+  <a class="logo" href="#" id="logo"></a>
+  <div class="links">
+    <a class="txt" href="#templates" data-t="navTemplates"></a>
+    <a class="txt" href="#videos" data-t="navVideos"></a>
+    <a class="txt" href="#custom" data-t="navCustom"></a>
+    <a class="txt" href="#pricing" data-t="navPricing"></a>
+    <a class="txt" href="#faq" data-t="navFaq"></a>
+    <a class="txt" href="guide.html" data-t="navGuide"></a>
+    <a class="txt" href="#codeForm" id="navCode" data-t="navCode"></a>
+    <a class="btn primary" href="editor.html" data-t="tryFree"></a>
+    <select class="lang" id="lang" aria-label="Language"></select>
+  </div>
+</div></nav>
+
+<main>
+<header class="hero classic"><div class="wrap">
+  <div class="herotext">
+    <div class="slogan" data-t="slogan"></div>
+    <h1 data-t="headline" data-html></h1>
+    <p class="lead" id="lead" data-t="lead"></p>
+    <div class="ctas">
+      <a class="btn primary" href="editor.html" data-t="tryFree2"></a>
+      <a class="btn ghost" href="#templates" data-t="seeTemplates"></a>
+      <button class="btn ghost" id="watchBtn" type="button"><span aria-hidden="true">▶</span><span data-t="watch"></span></button>
+    </div>
+    <form class="codebox" id="codeForm" autocomplete="off" novalidate>
+      <label for="codeIn" data-t="codeLabel"></label>
+      <div class="cbrow"><input id="codeIn" placeholder="ABC-DEF-GHJ" maxlength="14" autocapitalize="characters" spellcheck="false" inputmode="text"><button class="btn primary" type="submit" data-t="codeGo"></button></div>
+      <small id="codeMsg" role="status"></small>
+    </form>
+    <div class="trust"><span data-t="trust1"></span><span data-t="trust2"></span><span data-t="trust3"></span><span data-t="trust4"></span></div>
+    <div class="tryqr" id="tryQr"><div id="tryQrCode"></div><span data-t="tryQr"></span></div>
+  </div>
+  <div class="stagebox">
+    <div class="phone"><iframe id="demo" title="demo" tabindex="-1"></iframe><a class="tapcatch" id="demoLink" target="_blank" rel="noopener" aria-label="demo"></a>
+      <button class="bigmochi" id="bigMochi" type="button" aria-label="Mochi"></button>
+      <div class="bigbubble" id="bigBubble" role="status"></div>
+    </div>
+    <div class="switch" id="switch"></div>
+  </div>
+</div></header>
+
+<section id="templates"><div class="wrap">
+  <div class="head"><h2 data-t="tplTitle"></h2><p class="sub" data-t="tplSub"></p></div>
+  <div class="occ" id="occ"></div>
+  <div class="grid" id="grid"></div>
+  <button class="btn ghost more" id="moreTpl" type="button"></button>
+</div></section>
+
+<section id="videos" class="f-lilac"><div class="wrap reveal">
+  <div class="head"><h2 data-t="vidTitle"></h2><p class="sub" data-t="vidSub"></p></div>
+  <div class="vrow" id="vrow"></div>
+  <p class="center" style="margin:28px 0 0"><a class="btn ghost" href="guide.html" data-t="vidGuide"></a></p>
+</div></section>
+
+<section id="customize" class="f-mint"><div class="wrap reveal">
+  <div class="cusbox">
+    <div class="phone small"><iframe id="cusFrame" title="customize" tabindex="-1"></iframe></div>
+    <div class="cusctl">
+      <h2 data-t="cusTitle"></h2><p class="sub" data-t="cusSub" style="margin:16px 0 28px"></p>
+      <div class="custabs" id="cusTabs"></div><div id="cusOpts"></div><a class="btn primary" id="cusGo" data-t="cusGo"></a>
+    </div>
+  </div>
+</div></section>
+
+<section id="features"><div class="wrap reveal">
+  <div class="head"><h2 data-t="featTitle"></h2><p class="sub" data-t="featSub"></p></div>
+  <div class="feats" id="feats"></div>
+</div></section>
+
+<section id="reviews" hidden><div class="wrap reveal">
+  <div class="head center"><h2 data-t="revTitle"></h2><p class="sub" data-t="revSub"></p></div>
+  <div class="revs" id="revs"></div>
+</div></section>
+
+<section id="devices" class="f-sky"><div class="wrap center reveal">
+  <div class="head center"><h2 data-t="devTitle"></h2><p class="sub" data-t="devSub"></p></div>
+  <div class="devices">
+    <div class="dev laptop"><div class="scr"><iframe data-src="templates/confession/index.html" title="desktop" tabindex="-1"></iframe></div><small data-t="devPc"></small></div>
+    <div class="dev tablet"><div class="scr"><iframe data-src="templates/jar/index.html" title="tablet" tabindex="-1"></iframe></div><small data-t="devTab"></small></div>
+    <div class="dev mobile"><div class="scr"><iframe data-src="templates/balloons/index.html" title="mobile" tabindex="-1"></iframe></div><small data-t="devMob"></small></div>
+  </div>
+</div></section>
+
+<section id="how"><div class="wrap reveal">
+  <div class="head"><h2 data-t="howTitle"></h2><p class="sub" data-t="howSub"></p></div>
+  <ol class="steps">
+    <li class="step"><h3 data-t="s1t"></h3><p data-t="s1p"></p></li>
+    <li class="step"><h3 data-t="s2t"></h3><p data-t="s2p"></p></li>
+    <li class="step"><h3 data-t="s3t"></h3><p data-t="s3p"></p></li>
+    <li class="step"><h3 data-t="s4t"></h3><p data-t="s4p"></p></li>
+  </ol>
+  <p class="howGuide"><a class="btn ghost" href="guide.html" data-t="howGuide"></a></p>
+</div></section>
+
+<section id="pricing" class="f-butter"><div class="wrap center reveal">
+  <div class="head center"><h2 data-t="priceTitle"></h2><p class="sub" data-t="priceSub"></p></div>
+  <div class="plans" id="plans"></div>
+  <div class="getband"><h3 data-t="getTitle"></h3><ul id="getList"></ul></div>
+  <p class="cuLink"><a href="#custom" id="cuLink" data-t="cuLink"></a></p>
+</div></section>
+
+<section id="custom" class="f-lilac"><div class="wrap reveal">
+  <div class="custom-band">
+    <div>
+      <div class="face" id="customFace"></div>
+      <h2 data-t="cuTitle"></h2>
+      <p class="sub" data-t="cuSub"></p>
+      <ul id="cuList"></ul>
+    </div>
+    <div class="box">
+      <h3 data-t="cuForm"></h3>
+      <div class="row2">
+        <div class="f"><label for="cOcc" data-t="cuOcc"></label><select id="cOcc"></select></div>
+        <div class="f"><label for="cDate" data-t="cuDate"></label><input id="cDate" type="date"></div>
+      </div>
+      <div class="f"><label for="cBudget" data-t="cuBudget"></label><input id="cBudget" maxlength="30"></div>
+      <div class="f"><label for="cDesc" data-t="cuDesc"></label><textarea id="cDesc" maxlength="400"></textarea></div>
+      <a class="btn wa" id="cWa" href="#" target="_blank" rel="noopener" style="width:100%" data-t="cuSend"></a>
+    </div>
+  </div>
+</div></section>
+
+<section id="order"><div class="wrap reveal">
+  <div class="head"><h2 data-t="orderTitle"></h2><p class="sub" data-t="orderSub"></p></div>
+  <a class="fastpay" id="fastPay" href="editor.html" hidden><b aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z" fill="#cc2f68"/></svg></b><span><strong data-t="fastTitle"></strong><small data-t="fastText"></small></span><i aria-hidden="true">→</i></a>
+  <div class="order">
+    <div class="box">
+      <h3 data-t="orderForm"></h3>
+      <div class="f"><label for="oTpl" data-t="fTpl"></label><select id="oTpl"></select></div>
+      <div class="f" id="planField"><label for="oPlan" data-t="fPlan"></label><select id="oPlan"></select></div>
+      <div class="f" id="codeField"><label for="oCode" data-t="fCode"></label><input id="oCode" maxlength="14" placeholder="ABC-DEF-GHJ" autocapitalize="characters" autocomplete="off" spellcheck="false" style="font-weight:700;letter-spacing:.06em;text-transform:uppercase"><p class="note" id="codeNote"></p></div>
+      <div class="row2" id="namesRow">
+        <div class="f"><label for="oBoy"></label><input id="oBoy" maxlength="24"></div>
+        <div class="f"><label for="oGirl"></label><input id="oGirl" maxlength="24"></div>
+      </div>
+      <p class="note" id="nameNoteP" data-t="nameNote"></p>
+      <div class="total"><span data-t="total"></span><b id="total"></b></div>
+    </div>
+    <div class="box qrBox">
+      <h3 data-t="payTitle"></h3>
+      <div class="wallets"><span>Touch 'n Go eWallet</span><span>DuitNow QR</span><span data-t="anyBank"></span></div>
+      <div class="qr" id="qr"></div>
+      <div class="payee"><span data-t="payee"></span> <b id="payee"></b></div>
+      <p class="note" data-t="payNote"></p>
+      <p class="note" data-t="abroad"></p>
+      <a class="btn wa" id="wa" href="#" target="_blank" rel="noopener" data-t="sendWa"></a>
+      <div class="err" id="err" role="alert"></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="faq" id="faq"><div class="wrap reveal">
+  <div class="faqgrid">
+    <div class="head"><h2 data-t="faqTitle"></h2></div>
+    <div id="faqList"></div>
+  </div>
+</div></section>
+
+<div class="endband"><div class="wrap">
+  <div class="face" id="endFace" aria-hidden="true"></div>
+  <h2 data-t="slogan"></h2>
+  <a class="btn primary" href="editor.html" data-t="tryFree2"></a>
+</div></div>
+</main>
+
+<footer><div class="wrap"><div data-t="footer"></div><div id="ssmLine"></div>
+  <div class="legal"><a href="legal.html#terms" data-t="lTerms"></a><a href="legal.html#refund" data-t="lRefund"></a><a href="legal.html#privacy" data-t="lPrivacy"></a></div></div></footer>
+<div class="dock"><a class="btn primary" href="editor.html" data-t="tryFree"></a><a class="btn wa" id="dockWa" href="#" target="_blank" rel="noopener" data-t="dockWa"></a></div>
+
+<div class="vmodal" id="vModal" hidden><div class="vbox"><video id="vPlayer" controls playsinline preload="none"></video><button type="button" id="vClose" aria-label="close">✕</button></div></div>
+<script src="shared/runtime.js"></script>
+<script src="shared/ref.js"></script>
+<script src="templates/registry.js"></script>
+<script src="shop/config.js"></script>
+<script src="editor/vendor/qrcode.js"></script>
+<script src="editor/mascot.js"></script>
+<script>
+(function () {
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => JTS.esc(s);
+  const S = window.SHOP;
+  const T = {
+    zh: {
+      bundleBuy: '在线付款，马上拿 3 个码 →', bundleErr: '在线付款暂时打不开，可以用下面的扫码付款', waBundle: '你好 Say Oh My！我要买套装 ♥\n套餐：{plan}（RM{price}）\n我已经付款了，截图在下面：',
+      sChip_deepavali: '🪔 屠妖节精选', sH_deepavali: '屠妖节，<br>送一份<em>会发光的祝福</em>', sL_deepavali: '节日红包配上油灯和金盏花，放进你的祝福、照片和心意。RM10 净价，几分钟做好。', sT_deepavali: '屠妖节惊喜',
+      sChip_christmas: '🎄 圣诞精选', sH_christmas: '圣诞节，<br>送一个<em>会下雪的惊喜</em>', sL_christmas: '雪花飘下来，礼物一打开就是你的祝福和照片。RM10 净价，几分钟做好。', sT_christmas: '圣诞惊喜',
+      sChip_cny: '🧧 新年精选', sH_cny: '新年，<br>发一个<em>会动的红包</em>', sL_cny: '点一下封口，红包打开，祝福和照片滑出来，还能写上红包里放了多少。RM10 净价。', sT_cny: '新年红包',
+      sChip_raya: '🌙 开斋节精选', sH_raya: '开斋节，<br>送一个<em>有心意的青包</em>', sL_raya: '绿色青包配月亮星星，打开就是你的祝福和照片。RM10 净价，几分钟做好。', sT_raya: '开斋节青包',
+      sChip_valentine: '💘 情人节精选', sH_valentine: '情人节，<br>用<em>会动的网页</em>说爱', sL_valentine: '告白、求婚、情书、刮刮卡……选一款，放上你们的照片和话。RM10 净价。', sT_valentine: '情人节惊喜',
+      sChip_mothersday: '💐 母亲节精选', sH_mothersday: '母亲节，<br>送妈妈<em>会动的网页</em>', sL_mothersday: '感谢花束、情书、回忆罐……把想对妈妈说的话做成一个网页。RM10 净价。', sT_mothersday: '送妈妈的惊喜',
+      sChip_teachersday: '🍎 教师节精选', sH_teachersday: '教师节，<br>谢谢老师<em>做成网页</em>', sL_teachersday: '感谢花束、告别留言板、情书……全班一起，或者自己一个，把谢谢说给老师听。RM10 净价。', sT_teachersday: '送老师的谢谢',
+      navTemplates: '模板', navCustom: '全定制', navPricing: '价格', navFaq: '问答', navVideos: '视频', navGuide: '教程', navCode: '输入订单码',
+      codeLabel: '已经有订单码？输入码，继续改你的网页', codeGo: '继续 →', codeChecking: '检查中…',
+      codeBad: '码的格式不对，像这样：ABC-DEF-GHJ', codeNone: '找不到这个码，请检查一下，或 WhatsApp 我们', codeErr: '暂时连不上，请过一会儿再试',
+      codeFresh: '码可以用 ♥ 现在选你要做的模板，按"用这个做"，这个码就会固定给那一款。',
+      codeFreshInvite: '码可以用 ♥ 这是邀请函 / 宣布的码：选一款，按"用这个做"，这个码就会固定给那一款。',
+      vidEyebrow: '看视频', vidTitle: '每一款，动起来是这样', vidSub: '每支视频先完整播一次模板，再一步一步教你怎么做那一款，到拿到链接和二维码为止。',
+      vidGuide: '看图文教程 →', vidShort: '看视频', howGuide: '看完整教程（有截图）→',
+      tryFree: '免费试做', tryFree2: '免费开始做 →', seeTemplates: '看看全部模板', dockWa: 'WhatsApp 我们',
+      moreTpl: '看全部 {n} 款 ↓', revEyebrow: '真实反应', revTitle: 'TA 们打开以后', revSub: '客人分享给我们的（都问过同意才放）。',
+      cuLink: '想要独一无二、从零设计的？看看全定制 →', startMake: '免费开始做', lTerms: '服务条款', lRefund: '退款政策', lPrivacy: '隐私政策',
+      headline: '把心意，<br>做成一个<em>会动的网页</em>',
+      lead: '选一款模板，放上你们的名字、照片、视频和想说的话，几分钟做好。一条链接发给 TA，手机一点就开。',
+      trust1: '手机就能做', trust2: '能放照片和视频', trust3: '11 种语言', trust4: '一个网页 RM10 净价',
+      demoTip: '点手机可以全屏玩',
+      tplEyebrow: '模板', tplTitle: '每个场合，都有好几款', tplSub: '先按场合挑，点"看样品"玩一遍，喜欢就"用这个做"。',
+      all: '全部', demo: '看样品', use: '用这个做', video: '可放视频', fromPrice: 'RM{n} 净价',
+      waCode: '订单码：{code}',
+      waInv: '你好 Say Oh My！我要下单 ♥\n模板：{tpl}\n套餐：{plan}（RM{price}）\n名字：{boy} & {girl}\n我已经付款了，截图在下面：',
+      featEyebrow: '能放什么', featTitle: '你们的故事，全都放得进去', featSub: '不用会设计，填空就好。',
+      feats: [
+        ['📸', '你们的照片', '上传就自动压缩，放多少张都不卡。'],
+        ['🎬', '你们的视频', '1 分钟以内的视频，太大会自动帮你压小。'],
+        ['🎵', '你们的歌', '上传你们的歌，或用页面自带的"音乐盒"。'],
+        ['💌', '你想说的话', '每一句都能改，用什么语言写都可以。'],
+        ['📱', '手机、平板、电脑', '在哪里打开都好看，不用下载 App。'],
+        ['🔒', '私密专属链接', '一串随机网址，别人猜不到，也不会被搜到。'],
+      ],
+      devEyebrow: '哪里都好看', devTitle: '手机、平板、电脑，打开都漂亮', devSub: '每款模板都会跟着屏幕大小自己排好。',
+      devPc: '电脑', devTab: '平板', devMob: '手机',
+      howEyebrow: '怎么买', howTitle: '先免费做，满意再付款', howSub: '整个过程大概 10 分钟。',
+      s1t: '免费做好', s1p: '选模板、改字、放照片和视频，免费预览。按「存草稿」拿你的订单码。',
+      s2t: '扫码付款 RM10', s2p: '用 Touch \'n Go 或任何银行 App 扫 DuitNow 码。',
+      s3t: 'WhatsApp 发截图', s3p: '把付款截图和订单码 WhatsApp 给我们，我们确认后你的网页会自动解锁。',
+      s4t: '拿到专属链接', s4p: '按「一键放上网」，拿到专属链接和二维码。之后输入订单码，换手机也能继续改。',
+      s2tP: '在线付款 RM10', s2pP: '全球的信用卡 / 借记卡都可以，马来西亚还可以用 TNG、DuitNow、网银。就在编辑器里付。',
+      s3tP: '马上自动解锁', s3pP: '付完回到编辑器就解锁了，水印不见，不用等我们回复。',
+      s4tP: '一键放上网', s4pP: '按一下就拿到专属链接，WhatsApp 发给 TA。之后还能看到 TA 什么时候打开。',
+      orderSubP: '最快是在编辑器里在线付款（上面那个），付完马上解锁。想用 DuitNow / TNG 扫码也可以：填好资料、扫码付款，再按绿色按钮把截图发给我们。扫码付款是我们人工确认的，通常几个小时内解锁。',
+      priceEyebrow: '价格', priceTitle: '简单透明', priceSub: '净价，没有月费，没有隐藏收费。',
+      watch: '看 1 分钟介绍', tryQr: '用手机扫一扫，马上试玩这一款',
+      cusEyebrow: '想怎么改都可以', cusTitle: '每一款，都能变成你们的样子', cusSub: '点下面的选项试试看：颜色、蛋糕、气球、星星、空中飘的东西……全都在免费的编辑器里。',
+      cusGo: '用这一款开始做 →',
+      getTitle: 'RM10 净价，你会得到',
+      getList: [['🔗', '一条专属私人链接，我们帮你放上网'], ['📱', '一张二维码卡片，扫一下网页直接打开'], ['🎨', '颜色、装饰、照片、视频、音乐都能改'], ['💗', 'TA 打开了、答应了，你都会知道'], ['✏️', '之后想改随时改，链接不变'], ['🧾', '没有月费，没有隐藏收费']],
+      popular: '最多人选', choose: '选这个', customTag: '独一无二', pm: '私讯我们',
+      cuEyebrow: '全定制', cuTitle: '想要独一无二的？', cuSub: '求婚、周年、惊喜派对……告诉我们你的故事，我们从零开始帮你做。',
+      cuForm: '跟我们说说', cuOcc: '什么场合', cuDate: '哪天要用', cuBudget: '大概预算（可不填）', cuDesc: '想要的感觉、故事、颜色……随便写',
+      cuSend: 'WhatsApp 私讯我们', other: '其他',
+      cuWa: '你好 Say Oh My！我想要全定制网页 ♥\n场合：{occ}\n哪天要用：{date}\n预算：{budget}\n想要的感觉：{desc}',
+      orderEyebrow: '下单', orderTitle: '做好了？来下单', orderSub: '填好资料，扫码付款，再按绿色按钮把截图发给我们。我们人工确认付款，通常几个小时内解锁。',
+      fastTitle: '最快：在线付款，马上解锁', fastText: '在编辑器做好后按「导出」→「立即付款」，全球的信用卡 / 借记卡都可以（马来西亚还可以用 TNG、DuitNow、网银），付完自动解锁，不用等我们回复。',
+      orderForm: '你的订单', fTpl: '模板', fPlan: '套餐', fBoy: '你的名字', fGirl: 'TA 的名字',
+      nameNote: '一个订单码 = 一个网页：码会绑在你第一次用它的那个模板上。', total: '总共',
+      payTitle: '扫码付款（马来西亚）', anyBank: '任何银行 App',
+      abroad: '不在马来西亚？最快是在编辑器里用信用卡在线付款；或者 WhatsApp 我们，我们发付款链接给你。', usd: '约 US${n}', payee: '收款人：',
+      payNote: '付款时备注填你们的名字。付好之后按下面的按钮，在 WhatsApp 里附上付款截图。',
+      sendWa: '付好了，WhatsApp 发截图', qrMissing: '收款码准备中，请先按下面的按钮 WhatsApp 我们拿付款资料 ♥', needNames: '请先填好两个名字', fCode: '订单码', codeNeed: '还没有订单码？在编辑器按「💾 存草稿」就会有。', codeOpen: '去编辑器 →', needCode: '请填上订单码（在编辑器按「💾 存草稿」就会有）',
+      wa: '你好 Say Oh My！我要下单 ♥\n模板：{tpl}\n套餐：{plan}（RM{price}）\n我的名字：{boy}\nTA 的名字：{girl}\n我已经付款了，截图在下面：',
+      dockMsg: '你好 Say Oh My！我想问一下告白网页 ♥',
+      couple: '{b} ♥ {g}，好配！',
+      faqEyebrow: '问答', faqTitle: '常见问题',
+      faq: [
+        ['对方要下载什么吗？', '不用。就是一个网页，WhatsApp、微信、Instagram 发过去，点开就能看，手机、平板、电脑都可以。'],
+        ['可以放视频吗？', '可以，每段 1 分钟以内。太大的视频编辑器会自动帮你压小（压的时候别关掉页面）。'],
+        ['做好以后还能改吗？', '可以，想改几次都行。按「一键放上网」以后，作品就存进你的订单码：换手机、换电脑，输入码就能拿回来继续改；改好再按一下就更新，链接不变。'],
+        ['RM10 可以做几个网页？', '一个。一个订单码解锁一个模板，之后可以无限次修改、更新。想再做另一款（比如生日和纪念日各一个），再买一个码就好。'],
+        ['照片和视频安全吗？', '做的时候，照片、视频只在你的手机或电脑里处理。放上网以后，作品会私下存进你的订单码，只有拿到码的人才打得开。放上网以后，只有拿到专属链接的人才看得到：链接是一串随机字母，别人猜不到，也不会被搜索引擎收录。想拿掉随时 WhatsApp 我们。'],
+        ['可以放我们自己的歌吗？', '可以，编辑器里选"上传歌曲"。不想找歌的话，页面自带一首"音乐盒"背景音乐。'],
+        ['模板里没有我想要的？', '找我们做"全定制"：告诉我们你的故事和想要的感觉，我们从零帮你做，WhatsApp 私讯报价。'],
+        ['专属链接可以用多久？', '至少 1 年。纪念日想再看，链接还在。'],
+        ['我不在马来西亚，也可以买吗？', '可以。在编辑器里用任何国家的信用卡 / 借记卡在线付款，价钱是马币，你的银行会自动换算。网页全世界都打得开。'],
+        ['可以做婚礼邀请函、宝宝报喜吗？', '可以，一样 RM10：婚礼邀请函（倒数、加进日历、Google Maps / Waze 导航）、订婚、生日派对邀请函、性别揭晓（亲友先猜再揭晓）、宝宝报喜。链接可以发给所有亲友，几百人打开都没问题。'],
+        ['出席回复（RSVP）怎么收？', '一般（RM10）的邀请函，宾客会用 WhatsApp 回复你。想让宾客直接在网页上填名字、几位、留言，可以选 RM49 的"邀请函 + 出席回复名单"：你在编辑器里随时看名单，还能下载 Excel。'],
+        ['网页可以用别的语言吗？', '可以。编辑器里的"页面语言"有 11 种（简体、繁体、英文、西班牙文、葡萄牙文、法文、德文、印尼文、马来文、日文、韩文），决定按钮和提示的语言；你自己写的字用什么语言都可以。'],
+      ],
+      footer: '© Say Oh My! · by JIN TECH SOLUTION',
+      slogan: '小小价钱，大大惊喜',
+    },
+    en: {
+      bundleBuy: 'Pay online, get 3 codes now →', bundleErr: "Online payment isn't available right now; you can scan to pay below", waBundle: 'Hi Say Oh My! I\'d like the bundle ♥\nPlan: {plan} (RM{price})\nI\'ve paid, receipt below:',
+      sChip_deepavali: '🪔 Deepavali picks', sH_deepavali: 'A Deepavali surprise<br><em>that lights up</em>', sL_deepavali: 'A festive packet with oil lamps and marigolds, holding your wish, a photo and what\'s inside. RM10 nett, ready in minutes.', sT_deepavali: 'Deepavali surprise',
+      sChip_christmas: '🎄 Christmas picks', sH_christmas: 'A Christmas surprise<br><em>with falling snow</em>', sL_christmas: 'Snow drifts down, the gift opens, and there is your wish and your photo. RM10 nett, ready in minutes.', sT_christmas: 'Christmas surprise',
+      sChip_cny: '🧧 CNY picks', sH_cny: 'An angpow that<br><em>opens itself</em>', sL_cny: 'Tap the seal, the packet opens and your wish and photo slide out, with what\'s inside written on it. RM10 nett.', sT_cny: 'CNY angpow',
+      sChip_raya: '🌙 Raya picks', sH_raya: 'Duit raya,<br><em>with a message</em>', sL_raya: 'A green packet under the moon and stars that opens to your wish and photo. RM10 nett, ready in minutes.', sT_raya: 'Raya packet',
+      sChip_valentine: '💘 Valentine picks', sH_valentine: 'Valentine\'s Day,<br><em>say it with a page</em>', sL_valentine: 'Confession, proposal, love letter, scratch card: pick one and add your photos and words. RM10 nett.', sT_valentine: 'Valentine\'s surprise',
+      sChip_mothersday: '💐 Mother\'s Day picks', sH_mothersday: 'For Mum,<br><em>a page that moves</em>', sL_mothersday: 'A thank-you bouquet, a letter, a memory jar: turn what you want to tell Mum into a page. RM10 nett.', sT_mothersday: 'Mother\'s Day surprise',
+      sChip_teachersday: '🍎 Teachers\' Day picks', sH_teachersday: 'Teachers\' Day,<br><em>thank them with a page</em>', sL_teachersday: 'A thank-you bouquet, a farewell board, a letter: from the whole class or just you, tell your teacher thanks. RM10 nett.', sT_teachersday: 'A thank-you for Teacher',
+      navTemplates: 'Templates', navCustom: 'Custom', navPricing: 'Pricing', navFaq: 'FAQ',
+      navVideos: 'Videos', navGuide: 'Guide', navCode: 'Enter code',
+      codeLabel: 'Have an order code? Enter it to continue your page', codeGo: 'Continue →', codeChecking: 'Checking…',
+      codeBad: 'That doesn\'t look like a code. It looks like ABC-DEF-GHJ', codeNone: 'We can\'t find this code. Please check it, or WhatsApp us', codeErr: 'Can\'t connect right now, please try again',
+      codeFresh: 'Code accepted ♥ Now pick your template and tap "Use this". The code will be locked to that template.',
+      codeFreshInvite: 'Code accepted ♥ It\'s for an invitation or announcement: pick one and tap "Use this". The code will be locked to it.',
+      vidEyebrow: 'Watch', vidTitle: 'See each template in action', vidSub: 'Each video plays the template start to finish, then shows exactly how to make that one, all the way to your link and QR code.',
+      vidGuide: 'Read the step-by-step guide →', vidShort: 'Watch', howGuide: 'Read the full guide (with pictures) →',
+      tryFree: 'Try free', tryFree2: 'Start for free →', seeTemplates: 'See all templates', dockWa: 'WhatsApp us',
+      moreTpl: 'See all {n} ↓', revEyebrow: 'Real reactions', revTitle: 'When they opened it', revSub: 'Shared with us by customers, with their permission.',
+      cuLink: 'Want something one of a kind, designed from scratch? See full custom →', startMake: 'Start for free', lTerms: 'Terms', lRefund: 'Refunds', lPrivacy: 'Privacy',
+      headline: 'Say it with a<br><em>page that moves</em>',
+      lead: 'Pick a template, add your names, photos, videos and words, and it is ready in minutes. Send one link; it opens with a tap.',
+      trust1: 'Make it on your phone', trust2: 'Photos & videos', trust3: '11 languages', trust4: 'RM10 nett per page',
+      demoTip: 'Tap the phone to play full screen',
+      tplEyebrow: 'Templates', tplTitle: 'Several designs for every occasion', tplSub: 'Pick an occasion, tap "Demo" to try it, then "Use this".',
+      all: 'All', demo: 'Demo', use: 'Use this', video: 'Add videos', fromPrice: 'RM{n} nett',
+      waCode: 'Order code: {code}',
+      waInv: 'Hi Say Oh My! I would like to order ♥\nTemplate: {tpl}\nPlan: {plan} (RM{price})\nNames: {boy} & {girl}\nI have paid, receipt below:',
+      featEyebrow: 'What goes in', featTitle: 'Your whole story fits', featSub: 'No design skills needed, just fill in the blanks.',
+      feats: [
+        ['📸', 'Your photos', 'Compressed automatically, so it never feels slow.'],
+        ['🎬', 'Your videos', 'Up to 1 minute each; big files are shrunk for you.'],
+        ['🎵', 'Your song', 'Upload your song, or use the built-in music box.'],
+        ['💌', 'Your words', 'Every line is editable, in any language.'],
+        ['📱', 'Phone, tablet, desktop', 'Looks lovely anywhere; no app to download.'],
+        ['🔒', 'Private link', 'A random address nobody can guess or search.'],
+      ],
+      devEyebrow: 'Looks great anywhere', devTitle: 'Beautiful on phone, tablet and desktop', devSub: 'Every template rearranges itself to fit the screen.',
+      devPc: 'Desktop', devTab: 'Tablet', devMob: 'Phone',
+      howEyebrow: 'How it works', howTitle: 'Make it free, pay when you love it', howSub: 'About 10 minutes start to finish.',
+      s1t: 'Make it free', s1p: 'Choose a template, edit the words, add photos and videos, preview free. Tap "Save draft" to get your order code.',
+      s2t: 'Pay RM10', s2p: "Scan the DuitNow QR with Touch 'n Go or any banking app.",
+      s3t: 'WhatsApp the receipt', s3p: 'WhatsApp us the receipt and your order code. Once we confirm, your page unlocks automatically.',
+      s4t: 'Get your private link', s4p: 'Tap "Put it online" for your private link and QR code. Enter your code on any phone to keep editing.',
+      s2tP: 'Pay RM10 online', s2pP: 'Any credit or debit card worldwide, plus TNG, DuitNow and online banking in Malaysia, right inside the editor.',
+      s3tP: 'Unlocked instantly', s3pP: 'Back in the editor it is already unlocked and the watermark is gone. No waiting for us.',
+      s4tP: 'Put it online in one tap', s4pP: 'Get your private link and WhatsApp it. You can even see when they open it.',
+      orderSubP: 'Fastest is paying online in the editor (above): it unlocks instantly. Prefer DuitNow / TNG? Fill this in, scan to pay, then tap the green button to send us the receipt. We confirm QR payments by hand, usually within a few hours.',
+      priceEyebrow: 'Pricing', priceTitle: 'Simple and honest', priceSub: 'Nett prices. No subscription, no hidden fees.',
+      watch: 'Watch the 1-min video', tryQr: 'Scan with your phone to try this one',
+      cusEyebrow: 'Make it yours', cusTitle: 'Every template, your way', cusSub: 'Tap the options below and watch it change: colours, cake, balloons, stars, floating hearts and more. All in the free editor.',
+      cusGo: 'Start with this one →',
+      getTitle: 'RM10 nett. Here is what you get',
+      getList: [['🔗', 'Your own private link, hosted for you'], ['📱', 'A QR code card: scan it and the page opens'], ['🎨', 'Colours, decorations, photos, videos and music, all yours to change'], ['💗', 'See when they open it, and when they say yes'], ['✏️', 'Edit any time, the link stays the same'], ['🧾', 'No subscription, no hidden fees']],
+      popular: 'Most popular', choose: 'Choose', customTag: 'One of a kind', pm: 'Message us',
+      cuEyebrow: 'Full custom', cuTitle: 'Want something one of a kind?', cuSub: 'Proposals, anniversaries, surprise parties… tell us your story and we design it from scratch.',
+      cuForm: 'Tell us about it', cuOcc: 'Occasion', cuDate: 'Date needed', cuBudget: 'Budget (optional)', cuDesc: 'The feeling, story, colours… anything',
+      cuSend: 'Message us on WhatsApp', other: 'Other',
+      cuWa: 'Hi Say Oh My! I would like a fully custom page ♥\nOccasion: {occ}\nDate needed: {date}\nBudget: {budget}\nWhat I have in mind: {desc}',
+      orderEyebrow: 'Order', orderTitle: 'Ready? Order here', orderSub: 'Fill this in, scan to pay, then tap the green button to send us the receipt. We confirm payments by hand, usually within a few hours.',
+      fastTitle: 'Fastest: pay online, unlock instantly', fastText: "Finish your page in the editor, tap Export → Pay now. Any credit or debit card worldwide (plus TNG, DuitNow and online banking in Malaysia). It unlocks automatically, no waiting for us.",
+      orderForm: 'Your order', fTpl: 'Template', fPlan: 'Plan', fBoy: 'Your name', fGirl: 'Their name',
+      nameNote: 'One order code = one page: the code locks to the template you first use it on.', total: 'Total',
+      payTitle: 'Scan to pay (Malaysia)', anyBank: 'Any banking app',
+      abroad: 'Not in Malaysia? The fastest way is paying by card in the editor, or WhatsApp us and we will send you a payment link.', usd: 'about US${n}', payee: 'Payee:',
+      payNote: 'Put your names in the payment reference, then tap the button below and attach the receipt in WhatsApp.',
+      sendWa: 'Paid, send receipt on WhatsApp', qrMissing: 'QR coming soon. Tap the button below to WhatsApp us for payment details ♥', needNames: 'Please fill in both names first', fCode: 'Order code', codeNeed: 'No order code yet? Tap "💾 Save draft" in the editor to get one.', codeOpen: 'Open the editor →', needCode: 'Please add your order code (tap "💾 Save draft" in the editor to get one)',
+      wa: 'Hi Say Oh My! I would like to order ♥\nTemplate: {tpl}\nPlan: {plan} (RM{price})\nMy name: {boy}\nTheir name: {girl}\nI have paid, receipt below:',
+      dockMsg: 'Hi Say Oh My! I have a question about the love pages ♥',
+      couple: '{b} ♥ {g}, so cute!',
+      faqEyebrow: 'FAQ', faqTitle: 'Questions',
+      faq: [
+        ['Does my partner need to download anything?', 'No. It is just a web page: send it on WhatsApp, WeChat or Instagram and it opens with a tap on phone, tablet or computer.'],
+        ['Can I add videos?', 'Yes, up to 1 minute each. The editor shrinks big videos for you (keep the page open while it works).'],
+        ['Can I edit it afterwards?', 'Yes, as often as you like. Once you tap "Put it online", your page is saved with your order code, so you can pick it up and keep editing on any phone or computer. Tap once more to update it; the link stays the same.'],
+        ['How many pages does RM10 get me?', 'One. Each order code unlocks one template, and you can edit and update it as often as you like. Want another one (say, a birthday page and an anniversary page)? Just get another code.'],
+        ['Are my photos and videos safe?', 'While you edit, they stay on your own device. Once you put it online, it is saved privately with your order code, and only someone with the code can open it in the editor. Once the page is online, only people with the private link can see it: the link is random letters that cannot be guessed, and it is hidden from search engines. WhatsApp us any time to take it down.'],
+        ['Can we use our own song?', 'Yes, choose "Upload song" in the editor, or use the built-in music box.'],
+        ['None of the templates fit?', 'Ask us for a full custom page: tell us your story and the feeling you want, and we will design it from scratch. Message us for a quote.'],
+        ['How long does the private link last?', 'At least 1 year, so you can revisit it on your anniversary.'],
+        ['I am not in Malaysia. Can I still buy?', 'Yes. Pay online in the editor with a credit or debit card from any country. The price is in Malaysian ringgit and your bank converts it. The page opens anywhere in the world.'],
+        ['Can you do wedding invitations or baby announcements?', 'Yes, also RM10: wedding invitations (countdown, add-to-calendar, Google Maps / Waze), engagement and birthday party invitations, gender reveals (friends guess first) and baby announcements. Share the link with everyone; hundreds of guests is fine.'],
+        ['How do RSVPs work?', 'With a regular (RM10) invitation, guests reply to you on WhatsApp. To have guests RSVP right on the page with their name, how many people and a note, choose "Invitation + RSVP list" (RM49): you see the list live in the editor and can download it for Excel.'],
+        ['Can the page be in another language?', 'Yes. "Page language" in the editor has 11 options (Simplified and Traditional Chinese, English, Spanish, Portuguese, French, German, Indonesian, Malay, Japanese, Korean) for the built-in buttons and hints. Write your own text in any language.'],
+      ],
+      footer: '© Say Oh My! · by JIN TECH SOLUTION',
+      slogan: 'Small Price, Big Surprises',
+    },
+  };
+  // 语言：上次选的 > 浏览器的语言。中文、英文写在下面；其他语言翻英文那份（i18n/<语言>.ui.js）
+  let lang = JTS.guessLang();
+  let payOn = false;   // 在线付款（HitPay）开着没有
+  try { lang = JTS.langOk(localStorage.getItem('jts-ui')) || lang; } catch (e) {}
+  // 店主发的链接可以带 ?lang=（Shopee / TikTok 的客人）
+  const qLang = JTS.langOk(new URLSearchParams(location.search).get('lang'));
+  if (qLang) { lang = qLang; try { localStorage.setItem('jts-ui', lang); } catch (e) {} }
+  const t = (k) => JTS.pick(T.zh[k], T.en[k], lang);
+  const loadDicts = (l) => Promise.all([JTS.loadDict(l, 'ui'), JTS.loadDict(l, 'page')]);
+  const occName = (o) => JTS.pick(o.zh, o.en, lang);
+  // 在线付款开着的话，有 xxxP 版本的文字就用那个（怎么买的步骤、下单说明）
+  const tp = (k) => (payOn && T.en[k + 'P'] !== undefined ? t(k + 'P') : t(k));
+  const tx = (v) => JTS.resolve(v, lang);
+  const ids = window.JTS_TEMPLATES.slice();
+  // 有介绍视频的模板（shop/videos/<en|zh|ms>/<模板>.mp4，用 mochi_promo 做的）
+  const VID_LEN = { confession: '0:52' };   // 星空告白多了"6 种形状"那一幕，比其他长 5 秒
+  const VIDS = ['confession', 'chat', 'anniversary', 'proposal', 'birthday', 'balloons', 'apology', 'longdistance', 'letter', 'wedding'];
+  const OCC = window.JTS_OCCASIONS || [];
+  const reduce = JTS.reduce;
+  const wa = (text) => 'https://wa.me/' + String(S.whatsapp).replace(/\D/g, '') + '?text=' + encodeURIComponent(text);
+  const loadScript = (src) => new Promise((res) => { const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = res; document.head.appendChild(s); });
+
+  // ---- 小糯的样子（首屏的大只、logo、全定制那块都用它） ----
+  const mochiSvg = (arm) => '<svg viewBox="0 0 120 110" aria-hidden="true">' +
+    '<g class="sprout"><path d="M60 22 C 60 14, 60 10, 60 6" stroke="#7cc47f" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M60 8 C 50 0, 40 5, 42 12 C 50 14, 57 12, 60 8 Z" fill="#8fd18f"/><path d="M60 8 C 70 0, 80 5, 78 12 C 70 14, 63 12, 60 8 Z" fill="#7cc47f"/></g>' +
+    '<ellipse cx="60" cy="104" rx="38" ry="5" fill="#2a1f2d" opacity=".12"/>' +
+    (arm ? '<path class="arm" d="M100 72 C 114 64, 118 50, 112 44 C 106 42, 98 54, 94 64 Z" fill="#fff4f6" stroke="#f3c4d2" stroke-width="2"/>' : '') +
+    '<path d="M60 22 C 96 22, 112 52, 112 76 C 112 98, 90 104, 60 104 C 30 104, 8 98, 8 76 C 8 52, 24 22, 60 22 Z" fill="#fff4f6" stroke="#f3c4d2" stroke-width="2.4"/>' +
+    '<ellipse cx="40" cy="52" rx="12" ry="7" fill="#fff" opacity=".8"/>' +
+    '<ellipse cx="33" cy="76" rx="8.5" ry="5" fill="#ffb3c7" opacity=".7"/><ellipse cx="87" cy="76" rx="8.5" ry="5" fill="#ffb3c7" opacity=".7"/>' +
+    '<g class="eyes"><ellipse cx="45" cy="66" rx="5" ry="6" fill="#2a1f2d"/><ellipse cx="75" cy="66" rx="5" ry="6" fill="#2a1f2d"/><circle cx="47" cy="63.5" r="1.8" fill="#fff"/><circle cx="77" cy="63.5" r="1.8" fill="#fff"/></g>' +
+    '<g class="happy"><path d="M39 67 q6 -7 12 0 M69 67 q6 -7 12 0" stroke="#2a1f2d" stroke-width="2.8" fill="none" stroke-linecap="round"/></g>' +
+    '<path d="M55 76 q5 5 10 0" stroke="#2a1f2d" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>';
+  $('logo').innerHTML = mochiSvg(false) + '<span class="lgt"><b>Say Oh My!</b><small id="logoSlogan"></small></span>';
+  $('bigMochi').innerHTML = mochiSvg(true);
+  $('customFace').innerHTML = mochiSvg(true);
+  $('endFace').innerHTML = mochiSvg(true);
+
+  if (!reduce) $('floaties').innerHTML = Array.from({ length: 14 }, () => '<i style="left:' + (Math.random() * 100).toFixed(1) + '%;font-size:' + (12 + Math.random() * 18).toFixed(0) + 'px;animation-duration:' + (18 + Math.random() * 20).toFixed(0) + 's;animation-delay:-' + (Math.random() * 30).toFixed(0) + 's">♥</i>').join('');
+
+  // ---- 首屏手机：几款样品轮流切 ----
+  // ---- 节日专页：sayohmy.com/deepavali、/christmas、/cny、/raya、/valentine、/mothersday、/teachersday（也可以 ?season=）----
+  // tpls = 这个节日先推哪几款；fest / occasion = 打开模板时直接套上的外观
+  const SEASONS = {
+    deepavali: { tpls: ['packet', 'thanks', 'congrats', 'festival'], q: { packet: 'fest=deepavali' } },
+    christmas: { tpls: ['packet', 'wheel', 'balloons', 'thanks', 'confession', 'polaroid'], q: { packet: 'fest=christmas' } },
+    cny: { tpls: ['packet', 'thanks', 'congrats', 'polaroid'], q: { packet: 'fest=cny' } },
+    raya: { tpls: ['packet', 'thanks', 'farewell', 'polaroid'], q: { packet: 'fest=raya' } },
+    valentine: { tpls: ['festival', 'confession', 'openwhen', 'wheel', 'proposal', 'jigsaw', 'chat', 'letter', 'reasons', 'date'], q: { festival: 'occasion=valentine' } },
+    mothersday: { tpls: ['thanks', 'openwhen', 'jigsaw', 'letter', 'polaroid', 'jar'], q: { thanks: 'flower=carnation' } },
+    teachersday: { tpls: ['thanks', 'groupcard', 'farewell', 'letter', 'congrats'], q: { thanks: 'flower=sunflower&theme=sunny' } },
+  };
+  const seasonKey = [location.pathname.replace(/^\/+|\/+$/g, ''), new URLSearchParams(location.search).get('season')].map((k) => String(k || '').toLowerCase()).find((k) => SEASONS[k]) || '';
+  const SEASON = seasonKey ? SEASONS[seasonKey] : null;
+  const seasonQ = (id) => (SEASON && SEASON.q[id] ? '&' + SEASON.q[id] : '');
+  const DEMOS = SEASON ? SEASON.tpls.slice(0, 6) : ['confession', 'chat', 'proposal', 'balloons', 'jar', 'apology'];
+  let demoId = DEMOS[0], demoTimer = null;
+  function setDemo(id, user) {
+    const f = $('demo');
+    if (!f) return;
+    demoId = id;
+    f.classList.add('fade');
+    setTimeout(() => { f.onload = () => f.classList.remove('fade'); f.src = 'templates/' + id + '/index.html?lang=' + lang + seasonQ(id); }, 300);
+    $('demoLink').href = 'templates/' + id + '/index.html?lang=' + lang + seasonQ(id);
+    paintTryQr();
+    $('switch').querySelectorAll('button').forEach((b) => b.classList.toggle('on', b.dataset.id === id));
+    if (user) { clearInterval(demoTimer); demoTimer = null; bigSay(t('demoTip')); }
+  }
+  // 电脑上：扫码用手机试玩现在这一款
+  function paintTryQr() {
+    if (!window.qrcode || !$('tryQrCode')) return;
+    const q = qrcode(0, 'M');
+    q.addData(new URL('templates/' + demoId + '/index.html?lang=' + lang + seasonQ(demoId), location.href).href);
+    q.make();
+    $('tryQrCode').innerHTML = q.createSvgTag({ cellSize: 3, margin: 0, scalable: true });
+  }
+  function paintSwitch() {
+    $('switch').innerHTML = DEMOS.filter((id) => JTS.schemas[id]).map((id) => '<button type="button" data-id="' + id + '">' + esc(tx(JTS.schemas[id].name)) + '</button>').join('');
+    $('switch').querySelectorAll('button').forEach((b) => b.classList.toggle('on', b.dataset.id === demoId));
+  }
+  $('switch').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) setDemo(b.dataset.id, true); });
+
+  // ---- 首屏的大小糯：眼睛跟着转，点它会跳、会说话 ----
+  const BIG = {
+    zh: ['嗨！我是 Mochi ♥', '想告白？我帮你！', '点下面换一款看看', '戳我干嘛～', '做一个网页只要 RM10 哦', '会动的告白，比文字更心动', '放视频也可以！'],
+    en: ["Hi! I'm Mochi ♥", 'Planning a confession? I can help!', 'Try another design below', 'Hey, that tickles!', 'Only RM10 per page', 'A page that moves beats a text', 'Videos work too!'],
+  };
+  let bigN = 0, bigT = null;
+  function bigSay(text) {
+    const b = $('bigBubble');
+    b.textContent = text; b.classList.add('show');
+    clearTimeout(bigT); bigT = setTimeout(() => b.classList.remove('show'), 2800);
+  }
+  function hearts(x, y, n) {
+    if (reduce) return;
+    for (let i = 0; i < n; i++) {
+      const h = document.createElement('span');
+      h.className = 'heartpop'; h.textContent = '♥';
+      h.style.left = (x + (Math.random() - 0.5) * 50) + 'px'; h.style.top = y + 'px';
+      h.style.fontSize = (14 + Math.random() * 14) + 'px';
+      h.style.setProperty('--dx', ((Math.random() - 0.5) * 90).toFixed(0) + 'px');
+      h.style.animationDelay = (i * 0.07) + 's';
+      document.body.appendChild(h); setTimeout(() => h.remove(), 1500);
+    }
+  }
+  function poke(el, say) {
+    el.classList.remove('hop'); void el.offsetWidth; el.classList.add('hop', 'glad');
+    setTimeout(() => el.classList.remove('glad'), 900);
+    if (say) { const b = JTS.pick(BIG.zh, BIG.en, lang); bigSay(b[bigN++ % b.length]); }
+    const r = el.getBoundingClientRect(); hearts(r.left + r.width / 2, r.top + r.height * 0.2, 5);
+  }
+  $('bigMochi').addEventListener('click', () => poke($('bigMochi'), true));
+  $('customFace').addEventListener('click', () => { poke($('customFace'), false); mochi.say('custom', true); });
+  let raf = 0;
+  document.addEventListener('pointermove', (e) => {
+    if (raf) return;
+    raf = requestAnimationFrame(() => {
+      raf = 0;
+      document.querySelectorAll('.bigmochi .eyes, .custom-band .eyes, .endband .eyes').forEach((g) => {
+        const r = g.closest('svg').getBoundingClientRect();
+        const dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height * 0.6), d = Math.hypot(dx, dy) || 1, k = Math.min(1, d / 260);
+        g.style.transform = 'translate(' + (dx / d * 4 * k).toFixed(2) + 'px,' + (dy / d * 3.4 * k).toFixed(2) + 'px)';
+      });
+    });
+  }, { passive: true });
+
+  // ---- 模板：按场合筛 ----
+  let occ = SEASON ? 'season' : 'all', showAll = false;
+  // 卡片上面那张图：模板最精彩那一刻的真截图（shop/thumbs/<en|zh|ms>/<模板>.jpg，mochi_promo 的 tools/thumbs.sh 做的）；载入前先显示原本的颜色
+  const thumbLang = () => (/^zh/.test(lang) ? 'zh' : lang === 'ms' ? 'ms' : 'en');
+  const thumbBg = (id, s) => "url('shop/thumbs/" + thumbLang() + '/' + id + ".jpg') center / cover no-repeat, " + s.thumb;
+  // 客人在首屏输入了一个还没用过的码：之后按哪一款的"用这个做"，就把码带去编辑器，固定给那一款
+  let pendingCode = '';
+  try { pendingCode = sessionStorage.getItem('jts-pending-code') || ''; } catch (e) {}
+  function paintTemplates() {
+    const list = ids.filter((id) => JTS.schemas[id]);
+    const count = (o) => list.filter((id) => (JTS.schemas[id].occasions || []).includes(o)).length;
+    $('occ').innerHTML = (SEASON ? '<button type="button" data-o="season" class="' + (occ === 'season' ? 'on' : '') + '">' + esc(t('sChip_' + seasonKey)) + '<b>' + SEASON.tpls.filter((id) => JTS.schemas[id]).length + '</b></button>' : '') +
+      '<button type="button" data-o="all" class="' + (occ === 'all' ? 'on' : '') + '">' + t('all') + '<b>' + list.length + '</b></button>' +
+      OCC.filter((o) => count(o.id)).map((o) => '<button type="button" data-o="' + o.id + '" class="' + (occ === o.id ? 'on' : '') + '">' + esc(occName(o)) + '<b>' + count(o.id) + '</b></button>').join('');
+    const shown = occ === 'season' ? SEASON.tpls.filter((id) => JTS.schemas[id]) : list.filter((id) => occ === 'all' || (JTS.schemas[id].occasions || []).includes(occ));
+    $('grid').innerHTML = shown.map((id, k) => {
+      const s = JTS.schemas[id];
+      const hasVideo = JSON.stringify(s.fields).includes('"media"');
+      const from = (S.plans.find((p) => (p.tier || 'link') === (s.tier || 'link')) || S.plans[0]).price;
+      return '<article class="tpl" style="animation-delay:' + (k * 0.04).toFixed(2) + 's"><div class="sw" style="background:' + thumbBg(id, s) + '"><b>' + esc(tx(s.category)) + '</b>' + (VIDS.includes(id) ? '<button type="button" class="vplay" data-vid="' + id + '">▶ ' + esc(t('vidShort')) + '</button>' : '') + (hasVideo ? '<i>' + t('video') + '</i>' : '') + '</div><div class="body">' +
+        '<h3>' + esc(tx(s.name)) + ' <small class="from">' + esc(t('fromPrice').replace('{n}', from)) + '</small></h3><p>' + esc(tx(s.tagline)) + '</p><div class="acts">' +
+        '<a class="btn ghost" target="_blank" rel="noopener" data-demo="' + id + '" href="templates/' + id + '/index.html?lang=' + lang + '">' + t('demo') + '</a>' +
+        '<a class="btn primary" href="editor.html?t=' + id + seasonQ(id) + (pendingCode ? '&c=' + pendingCode : '') + '">' + t('use') + '</a></div></div></article>';
+    }).join('');
+    // 手机上先放 6 款，免得要滑很久（CSS 只在手机上收起来）
+    $('grid').classList.toggle('clip', !showAll && $('grid').children.length > 6);
+    $('moreTpl').textContent = t('moreTpl').replace('{n}', $('grid').children.length);
+  }
+  $('moreTpl').addEventListener('click', () => { showAll = true; paintTemplates(); });
+  $('occ').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; occ = b.dataset.o; paintTemplates(); mochi.say(occ === 'all' ? 'allTpl' : 'occPick', true); });
+  $('grid').addEventListener('click', (e) => { if (e.target.closest('[data-demo]')) mochi.say('demoGo', true); });
+
+  // ---- 价格 + 全定制卡 ----
+  // 第一个套餐是自己做 → 去编辑器；其他（我们帮你做）→ 下单；全定制在下面自己的区块
+  function paintPlans() {
+    const cu = S.custom, shown = S.plans.filter((p) => !p.hidden);   // hidden 的套餐只给下单表用
+    // 没有全定制（shop/config.js 的 custom 是 null）：那一区和菜单的"全定制"都藏起来
+    $('custom').hidden = !cu; document.querySelectorAll('a[href="#custom"]').forEach((a) => { a.hidden = !cu; });
+    $('plans').innerHTML = shown.map((p, i) => '<div class="plan' + (p.popular ? ' pop' : '') + '">' + (shown.length > 1 && p.popular ? '<span class="tag">' + t('popular') + '</span>' : '') +
+      '<h3>' + esc(tx(p.name)) + '</h3><div class="price"><small>RM</small>' + p.price.toFixed(2) + (S.usdRate && lang !== 'ms' ? '<span class="usd">' + esc(t('usd').replace('{n}', (p.price / S.usdRate).toFixed(2))) + '</span>' : '') + '</div><ul>' +
+      tx(p.features).map((f) => '<li>' + esc(f) + '</li>').join('') + '</ul>' +
+      (p.bundle ? (payOn ? '<button type="button" class="btn primary" data-bundle="' + p.id + '">' + t('bundleBuy') + '</button>' : '<a class="btn primary" href="#order" data-plan="' + p.id + '">' + t('choose') + '</a>')
+        : i === 0 ? '<a class="btn primary" href="editor.html">' + t('startMake') + ' →</a>'
+        : p.diy ? '<a class="btn primary" href="#templates" data-occ="' + esc(p.occ || 'all') + '">' + t('startMake') + ' →</a>'
+        : '<a class="btn ghost" href="#order" data-plan="' + p.id + '">' + t('choose') + '</a>') + '</div>').join('');
+    $('cuList').innerHTML = cu ? tx(cu.features).map((f) => '<li>' + esc(f) + '</li>').join('') : '';
+    $('cuLink').parentNode.hidden = !cu;
+  }
+  // ---- 节日横幅（shop/config.js 的 seasons） ----
+  function paintSeason() {
+    const now = new Date(), pad = (n) => String(n).padStart(2, '0');
+    const md = pad(now.getMonth() + 1) + '-' + pad(now.getDate()), ymd = now.getFullYear() + '-' + md;
+    const hit = (S.seasons || []).find((x) => (x.from.length > 5 ? ymd : md) >= x.from && (x.to.length > 5 ? ymd : md) <= x.to);
+    $('season').hidden = !hit;
+    if (hit) $('season').textContent = tx(hit.text);
+  }
+  // ---- 客人的反应（shop/config.js 的 reviews，空的就不显示） ----
+  function paintReviews() {
+    const list = S.reviews || [];
+    $('reviews').hidden = !list.length;
+    $('revs').innerHTML = list.map((r) => '<figure class="rev" style="margin:0">' + (r.img ? '<img loading="lazy" alt="" src="' + esc(r.img) + '">' : '') +
+      '<p>“' + esc(tx(r.text)) + '”</p><b>— ' + esc(r.name || '') + '</b></figure>').join('');
+  }
+  $('plans').addEventListener('click', async (e) => {
+    const bb = e.target.closest('[data-bundle]');
+    if (bb) {
+      bb.disabled = true;
+      try { const r = await fetch('api/bundle', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ kind: bb.dataset.bundle, src: window.JTS_REF ? JTS_REF() : '' }) }); const j = await r.json(); if (j.url) { location.href = j.url; return; } throw new Error(j.error); }
+      catch (err) { bb.disabled = false; mochi.say(t('bundleErr'), true); location.hash = 'order'; }
+      return;
+    }
+    const a = e.target.closest('[data-plan]'); if (a) { $('oPlan').value = a.dataset.plan; paintOrder(); }
+    const o = e.target.closest('[data-occ]'); if (o) { occ = OCC.some((x) => x.id === o.dataset.occ) ? o.dataset.occ : 'all'; showAll = true; paintTemplates(); }
+  });
+
+  // ---- 全定制的 WhatsApp ----
+  function paintCustom(rebuild) {
+    if (rebuild) {
+      const keep = $('cOcc').selectedIndex;
+      $('cOcc').innerHTML = OCC.map((o) => '<option>' + esc(occName(o)) + '</option>').join('') + '<option>' + t('other') + '</option>';
+      if (keep > 0) $('cOcc').selectedIndex = keep;
+    }
+    const msg = t('cuWa').replace('{occ}', $('cOcc').value).replace('{date}', $('cDate').value || '-').replace('{budget}', $('cBudget').value.trim() || '-').replace('{desc}', $('cDesc').value.trim() || '-');
+    $('cWa').href = wa(msg);
+  }
+  ['cOcc', 'cDate', 'cBudget', 'cDesc'].forEach((id) => $(id).addEventListener('input', () => paintCustom(false)));
+  $('cWa').addEventListener('click', () => mochi.say('pmGo', true));
+
+  // ---- 下单 ----
+  // 订单码：网址带来的（编辑器"付款、WhatsApp 我们"）> 已经填的 > 这台手机上这款模板存过草稿的码
+  const orderCode = () => { const c = cleanCode($('oCode').value); return /^[A-HJ-NP-Z2-9]{9}$/.test(c) ? showCode(c) : ''; };   // cleanCode / showCode 在下面"输入订单码"那段
+  function fillCode() {
+    if (orderCode()) return;
+    const q = new URLSearchParams(location.search).get('c');
+    let mine = null;
+    try { mine = Object.values(JSON.parse(localStorage.getItem('jts-codes') || '{}')).filter((o) => o.tpl === $('oTpl').value).sort((a, b) => (b.at || 0) - (a.at || 0))[0]; } catch (e) {}
+    $('oCode').value = q || (mine ? mine.code : '');
+    $('oCode').value = orderCode() || $('oCode').value;
+  }
+  function paintOrderForm() {
+    const keepTpl = $('oTpl').value, keepPlan = $('oPlan').value, q = new URLSearchParams(location.search);
+    $('oTpl').innerHTML = ids.filter((id) => JTS.schemas[id]).map((id) => '<option value="' + id + '">' + esc(tx(JTS.schemas[id].name)) + ' · ' + esc(tx(JTS.schemas[id].category)) + '</option>').join('');
+    if (keepTpl) $('oTpl').value = keepTpl; else if (q.get('t') && JTS.schemas[q.get('t')]) $('oTpl').value = q.get('t');
+    paintPlanOptions();
+    if (!$('oBoy').value && q.get('boy')) $('oBoy').value = q.get('boy');
+    if (!$('oGirl').value && q.get('girl')) $('oGirl').value = q.get('girl');
+    const want = keepPlan || q.get('plan');
+    if (want && manualPlans().some((p) => p.id === want)) $('oPlan').value = want;
+    $('payee').textContent = S.payee;
+    $('ssmLine').textContent = S.ssm ? 'JIN TECH SOLUTION · SSM ' + S.ssm : '';
+    fillCode(); paintQr(); paintOrder();
+  }
+  // 在线付款（HitPay）开着的话，提醒客人可以直接在编辑器付款
+  fetch('api/pay', { cache: 'no-store' }).then((r) => r.json()).then((j) => { if (j.enabled) { payOn = true; $('fastPay').hidden = false; paintStatic(); paintPlans(); } }).catch(() => {});
+  function paintQr() {
+    const box = $('qr'), img = new Image();
+    img.alt = 'DuitNow QR';
+    img.onload = () => { box.classList.remove('missing'); box.innerHTML = ''; box.appendChild(img); };
+    img.onerror = () => { box.classList.add('missing'); box.textContent = t('qrMissing'); };
+    img.src = S.qr;
+  }
+  // WhatsApp 下单：只列出这款模板那一类的套餐（情侣网页 / 邀请函），只能在线付的不列
+  const tplTier = () => { const s = JTS.schemas[$('oTpl').value]; return (s && s.tier) || 'link'; };
+  // only：只给某几款模板的套餐（RM19 一起签只给一起签的卡）
+  const manualPlans = () => { const l = S.plans.filter((p) => !p.online && (p.tier || 'link') === tplTier() && (!p.only || p.only.includes($('oTpl').value))); return l.length ? l : S.plans.slice(0, 1); };
+  function paintPlanOptions() {
+    const keep = $('oPlan').value, list = manualPlans();
+    $('oPlan').innerHTML = list.map((p) => '<option value="' + p.id + '">' + esc(tx(p.name)) + ' · RM' + p.price.toFixed(2) + '</option>').join('');
+    $('oPlan').value = list.some((p) => p.id === keep) ? keep : (list.find((p) => p.popular) || list[0]).id;
+    $('planField').hidden = list.length === 1;
+    // 邀请函类：两格名字跟着模板的说法（新郎 / 新娘、爸爸 / 妈妈……）
+    const s = JTS.schemas[$('oTpl').value], fb = s && s.tier && s.fields.find((f) => f.key === 'boy'), fg = s && s.tier && s.fields.find((f) => f.key === 'girl');
+    $('oBoy').previousElementSibling.textContent = fb ? tx(fb.label) : tp('fBoy');
+    $('oGirl').previousElementSibling.textContent = fg ? tx(fg.label) : tp('fGirl');
+  }
+  const plan = () => S.plans.find((p) => p.id === $('oPlan').value) || S.plans[0];
+  function paintOrder() {
+    const p = plan(), s = JTS.schemas[$('oTpl').value];
+    $('total').textContent = 'RM ' + p.price.toFixed(2);
+    // 套装：不用订单码、名字，我们收到钱就开 3 个码给你
+    $('codeField').hidden = $('namesRow').hidden = $('nameNoteP').hidden = !!p.bundle;
+    if (p.bundle) { $('wa').href = wa(t('waBundle').replace('{plan}', tx(p.name)).replace('{price}', p.price.toFixed(2))); return; }
+    const code = orderCode();
+    $('wa').href = wa(t(tplTier() === 'link' ? 'wa' : 'waInv').replace('{tpl}', s ? tx(s.name) : '').replace('{plan}', tx(p.name)).replace('{price}', p.price.toFixed(2))
+      .replace('{boy}', $('oBoy').value.trim()).replace('{girl}', $('oGirl').value.trim())
+      .replace(/^([^\n]*)\n/, (m, first) => first + (code ? '\n' + t('waCode').replace('{code}', code) : '') + '\n'));
+    // 还没有订单码：提醒先去编辑器"存草稿"
+    $('codeNote').innerHTML = code ? '' : esc(t('codeNeed')) + ' <a href="editor.html?t=' + esc($('oTpl').value) + '">' + esc(t('codeOpen')) + '</a>';
+  }
+  let coupleSaid = false;
+  $('oCode').addEventListener('input', () => { $('err').textContent = ''; paintOrder(); });
+  $('oTpl').addEventListener('change', () => { $('oCode').value = ''; fillCode(); paintOrder(); });
+  ['oTpl', 'oPlan', 'oBoy', 'oGirl'].forEach((id) => $(id).addEventListener('input', () => {
+    $('err').textContent = '';
+    if (id === 'oTpl') paintPlanOptions();
+    paintOrder();
+    const b = $('oBoy').value.trim(), g = $('oGirl').value.trim();
+    if (b && g && !coupleSaid && (id === 'oBoy' || id === 'oGirl')) { coupleSaid = true; setTimeout(() => mochi.say(t('couple').replace('{b}', b).replace('{g}', g), true), 700); }
+  }));
+  $('wa').addEventListener('click', (e) => {
+    if (plan().bundle) { mochi.say('paid', true); return; }
+    if (!$('oBoy').value.trim() || !$('oGirl').value.trim()) { e.preventDefault(); $('err').textContent = t('needNames'); ($('oBoy').value.trim() ? $('oGirl') : $('oBoy')).focus(); }
+    else if (!orderCode()) { e.preventDefault(); $('err').textContent = t('needCode'); $('oCode').focus(); }   // 没有码就不让发，店主才好对帐
+    else mochi.say('paid', true);
+  });
+
+  // ---- 固定文字 ----
+  function paintStatic() {
+    document.documentElement.lang = JTS.langInfo(lang).html || lang;
+    document.documentElement.dataset.lang = JTS.langInfo(lang).base;
+    $('lang').value = lang;
+    if ($('logoSlogan')) $('logoSlogan').textContent = t('slogan');
+    document.querySelectorAll('[data-t]').forEach((el) => { if (el.hasAttribute('data-html')) el.innerHTML = tp(el.dataset.t); else el.textContent = tp(el.dataset.t); });
+    // 节日专页：首屏的大字、说明换成那个节日的
+    if (SEASON) { document.querySelector('h1').innerHTML = t('sH_' + seasonKey); $('lead').textContent = t('sL_' + seasonKey); document.title = t('sT_' + seasonKey) + ' · Say Oh My!';
+      document.querySelector('.hero .ctas .btn.primary').href = 'editor.html?t=' + SEASON.tpls[0] + seasonQ(SEASON.tpls[0]); }
+    paintSeason(); paintReviews();
+    $('feats').innerHTML = t('feats').map(([, h, p], i) => '<div class="feat"><div class="ic" aria-hidden="true">' + (FEAT_IC[i] || '') + '</div><h3>' + esc(h) + '</h3><p>' + esc(p) + '</p></div>').join('');
+    $('faqList').innerHTML = t('faq').map(([q, a]) => '<details><summary>' + esc(q) + '</summary><p>' + esc(a) + '</p></details>').join('');
+    $('dockWa').href = wa(t('dockMsg'));
+  }
+
+  // 「能放什么」的六个小图：照片、视频、歌、文字、三种设备、私人链接（顺序跟 feats 一样）
+  const ic = (d) => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + d + '</svg>';
+  const FEAT_IC = [
+    ic('<rect x="3" y="5" width="18" height="15" rx="3"/><circle cx="9" cy="11" r="2"/><path d="M21 17l-5-5-8 8"/>'),
+    ic('<rect x="3" y="6" width="13" height="12" rx="3"/><path d="M16 10l5-3v10l-5-3"/>'),
+    ic('<path d="M9 18V6l11-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/>'),
+    ic('<path d="M4 5h16v11H9l-5 4z"/><path d="M12 13s-3-1.8-3-3.6a1.6 1.6 0 0 1 3-.8 1.6 1.6 0 0 1 3 .8c0 1.8-3 3.6-3 3.6z"/>'),
+    ic('<rect x="2" y="5" width="13" height="10" rx="2"/><path d="M5 19h7"/><rect x="17" y="8" width="5" height="11" rx="1.5"/>'),
+    ic('<rect x="5" y="11" width="14" height="10" rx="3"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>'),
+  ];
+
+  // ---- 角落的 Mochi（跟编辑器同一只） ----
+  const mochi = window.JTSMascot;
+  mochi.init({
+    ui: () => lang, helloDelay: 3500,
+    lines: {
+      zh: { hello: ['欢迎来到 Say Oh My! ♥', '嗨～要帮谁准备惊喜呀？'], tpl: '点"看样品"可以先玩玩看哦', allTpl: '全部模板都在这里', occPick: '这几款都很适合！',
+        demoGo: '去玩玩看，记得开声音 ♪', devices: '手机平板电脑都好看～', price: '一个网页只要 RM10！', custom: '想要特别一点的？私讯我们～',
+        order: '做好了就在这里下单', pmGo: '我们很快回你 ♥', paid: '收到会马上回你订单码！' },
+      en: { hello: ['Welcome to Say Oh My! ♥', 'Hi! Who are we surprising today?'], tpl: 'Tap "Demo" to try one first', allTpl: 'All templates are here', occPick: 'These all fit nicely!',
+        demoGo: 'Go play, turn the sound on ♪', devices: 'Looks lovely on every screen', price: 'Only RM10 per page!', custom: 'Want something special? Message us',
+        order: 'Order here when you are ready', pmGo: "We'll reply soon ♥", paid: "We'll send your code right away!" },
+    },
+  });
+
+  // ---- 三种设备：滑到才载入，省流量 ----
+  const devIo = new IntersectionObserver((es) => es.forEach((e) => {
+    if (!e.isIntersecting) return;
+    e.target.querySelectorAll('iframe[data-src]').forEach((f) => { f.src = f.dataset.src + '?lang=' + lang; f.removeAttribute('data-src'); });
+    devIo.unobserve(e.target);
+    mochi.say('devices');
+  }), { rootMargin: '200px' });
+  devIo.observe($('devices'));
+  // 滑到的区块慢慢出现；小糯跟着说话
+  const SECTION_LINE = { templates: 'tpl', pricing: 'price', custom: 'custom', order: 'order' }, said = {};
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add('in');
+    const sec = e.target.closest('section');
+    if (sec && SECTION_LINE[sec.id] && !said[sec.id]) { said[sec.id] = 1; mochi.say(SECTION_LINE[sec.id]); }
+  }), { threshold: 0.2 });
+  document.querySelectorAll('.reveal, #templates .wrap').forEach((el) => io.observe(el));
+
+  $('lang').innerHTML = JTS.LANGS.map((l) => '<option value="' + l.id + '">' + l.name + '</option>').join('');
+  $('lang').addEventListener('change', async (e) => {
+    lang = JTS.langOk(e.target.value) || 'en';
+    try { localStorage.setItem('jts-ui', lang); } catch (e2) {}
+    await loadDicts(lang);
+    paintAll(); setDemo(demoId);
+    document.querySelectorAll('.devices iframe').forEach((f) => { if (f.getAttribute('src')) f.src = f.src.replace(/lang=[\w-]+/, 'lang=' + lang); });
+  });
+  // ---- 想怎么改都可以：点选项，右边的样品马上换 ----
+  const CUS = [{ id: 'birthday', step: 'cake' }, { id: 'balloons', step: 'pop' }, { id: 'confession', step: 'ask' }];
+  let cusId = CUS[0].id, cusTimer = null;
+  const cusVals = {};
+  const cusFields = (id) => JTS.schemas[id] ? JTS.schemas[id].fields.filter((f) => f.type === 'choice' && f.step === 'look') : [];
+  function cusSrc() {
+    const c = CUS.find((x) => x.id === cusId), q = new URLSearchParams({ lang, step: c.step });
+    for (const f of cusFields(cusId)) { const v = (cusVals[cusId] || {})[f.key]; if (v && v !== f.default) q.set(f.key, v); }
+    return 'templates/' + cusId + '/index.html?' + q.toString();
+  }
+  function cusLoad() {
+    clearTimeout(cusTimer);
+    cusTimer = setTimeout(() => { const fr = $('cusFrame'); fr.classList.add('fade'); fr.onload = () => fr.classList.remove('fade'); fr.src = cusSrc(); }, 120);
+  }
+  function paintCustomize() {
+    const list = CUS.filter((c) => JTS.schemas[c.id]);
+    if (!list.length) { $('customize').hidden = true; return; }
+    $('cusTabs').innerHTML = list.map((c) => '<button type="button" data-id="' + c.id + '" class="' + (c.id === cusId ? 'on' : '') + '">' + esc(tx(JTS.schemas[c.id].name)) + '</button>').join('');
+    const vals = cusVals[cusId] || (cusVals[cusId] = {});
+    $('cusOpts').innerHTML = cusFields(cusId).map((f) => '<div class="cgroup"><b>' + esc(tx(f.label)) + '</b><div class="cchips">' +
+      f.options.map((o) => '<button type="button" class="cchip' + ((vals[f.key] || f.default) === o.v ? ' on' : '') + '" data-k="' + f.key + '" data-v="' + esc(o.v) + '"><i' +
+        (o.swatch ? ' style="background:' + esc(o.swatch) + '">' : '>' + esc(o.icon || '')) + '</i>' + esc(tx(o.label)) + '</button>').join('') + '</div></div>').join('');
+    $('cusGo').href = 'editor.html?t=' + cusId;
+  }
+  $('cusTabs').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b || b.dataset.id === cusId) return; cusId = b.dataset.id; paintCustomize(); cusLoad(); });
+  $('cusOpts').addEventListener('click', (e) => {
+    const b = e.target.closest('.cchip'); if (!b) return;
+    (cusVals[cusId] || (cusVals[cusId] = {}))[b.dataset.k] = b.dataset.v;
+    b.parentNode.querySelectorAll('.cchip').forEach((x) => x.classList.toggle('on', x === b));
+    cusLoad();
+  });
+  // 样品要滑到才载入，省流量
+  if ('IntersectionObserver' in window) new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { cusLoad(); o.disconnect(); } }, { rootMargin: '300px' }).observe($('customize'));
+  else cusLoad();
+
+  // ---- 输入订单码：码已经固定了模板 → 直接去编辑器拿回最新的作品；还没用过 → 请客人先选模板 ----
+  const cleanCode = (c) => String(c || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+  const showCode = (c) => c.slice(0, 3) + '-' + c.slice(3, 6) + '-' + c.slice(6);
+  const codeMsg = (k, cls) => { $('codeMsg').textContent = k ? t(k) : ''; $('codeMsg').className = cls || ''; };
+  $('codeForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const code = cleanCode($('codeIn').value);
+    if (!/^[A-HJ-NP-Z2-9]{9}$/.test(code)) { codeMsg('codeBad', 'bad'); return; }
+    codeMsg('codeChecking');
+    let res, j;
+    try { res = await fetch('api/order', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ code }) }); }
+    catch (err) { codeMsg('codeErr', 'bad'); return; }
+    // 本地 ./serve.sh 没有服务器：直接交给编辑器
+    if (!/json/.test(res.headers.get('content-type') || '')) { location.href = 'editor.html?c=' + showCode(code); return; }
+    j = await res.json().catch(() => ({}));
+    if (res.status === 404) { codeMsg('codeNone', 'bad'); return; }
+    if (!res.ok || !j.order) { codeMsg('codeErr', 'bad'); return; }
+    if (j.order.tpl) { location.href = 'editor.html?c=' + showCode(code); return; }
+    // 还没用过的码：记下来，模板卡片的"用这个做"会带着它
+    pendingCode = showCode(code);
+    try { sessionStorage.setItem('jts-pending-code', pendingCode); } catch (err) {}
+    const invite = j.order.plan === 'invite' || j.order.plan === 'rsvp';
+    codeMsg(invite ? 'codeFreshInvite' : 'codeFresh', 'ok');
+    if (invite) occ = 'invite';
+    paintTemplates();
+    setTimeout(() => $('templates').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }), 1200);
+  });
+  // 后台回复给客人的链接 sayohmy.com/?code=ABC-DEF-GHJ：码自动填好、自动检查（检查完从网址拿掉，免得截图转发出去）
+  const qCode = new URLSearchParams(location.search).get('code');
+  if (qCode) { history.replaceState(null, '', location.pathname + location.hash); $('codeIn').value = qCode; }
+  // 翻译、模板都载好以后才检查（不然提示会先用英文显示）
+  const autoCode = () => { if (qCode) { $('codeForm').scrollIntoView({ block: 'center' }); $('codeForm').requestSubmit(); } };
+  $('navCode').addEventListener('click', (e) => { e.preventDefault(); $('codeForm').scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' }); setTimeout(() => $('codeIn').focus(), 400); });
+
+  // ---- 视频：宣传片（1 分钟）和每款模板的介绍片。中文看中文、马来文看马来文，其他语言看英文 ----
+  const vLang = () => (/^zh/.test(lang) ? 'zh' : lang === 'ms' ? 'ms' : 'en');
+  const vSrc = () => 'shop/promo-' + vLang();
+  function playVideo(src) {
+    const v = $('vPlayer');
+    if (v.dataset.src !== src) { v.poster = src + '.jpg'; v.src = src + '.mp4'; v.dataset.src = src; }
+    $('vModal').hidden = false;
+    v.play().catch(() => {});
+  }
+  $('watchBtn').addEventListener('click', () => playVideo(vSrc()));
+  function paintVideos() {
+    $('vrow').innerHTML = VIDS.filter((id) => JTS.schemas[id]).map((id) => '<button type="button" class="vcard" data-vid="' + id + '"><div class="pv"><img loading="lazy" alt="" src="shop/videos/' + vLang() + '/' + id + '.jpg">' +
+      '<span class="pl">▶</span><span class="len">' + (VID_LEN[id] || '0:47') + '</span></div><b>' + esc(tx(JTS.schemas[id].name)) + '</b><small>' + esc(tx(JTS.schemas[id].category)) + '</small></button>').join('');
+  }
+  document.addEventListener('click', (e) => { const b = e.target.closest('[data-vid]'); if (b) { e.preventDefault(); playVideo('shop/videos/' + vLang() + '/' + b.dataset.vid); } });
+  const vClose = () => { $('vPlayer').pause(); $('vModal').hidden = true; };
+  $('vClose').addEventListener('click', vClose);
+  $('vModal').addEventListener('click', (e) => { if (e.target === $('vModal')) vClose(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('vModal').hidden) vClose(); });
+
+  function paintAll() { paintStatic(); paintSwitch(); paintTemplates(); paintVideos(); paintPlans(); paintCustom(true); paintOrderForm(); paintCustomize(); paintTryQr();
+    $('getList').innerHTML = t('getList').map(([, x]) => '<li>' + esc(x) + '</li>').join('');
+    if (!$('cusFrame').src) return; cusLoad(); }
+
+  Promise.all([loadDicts(lang), ...ids.map((id) => loadScript('templates/' + id + '/schema.js'))]).then(() => {
+    paintAll();
+    autoCode();
+    setDemo(demoId);
+    // 每 9 秒换一款样品，直到客人自己点了
+    if (!reduce) demoTimer = setInterval(() => { setDemo(DEMOS[(DEMOS.indexOf(demoId) + 1) % DEMOS.length]); }, 9000);
+    setTimeout(() => bigSay(JTS.pick(BIG.zh, BIG.en, lang)[0]), 1200);
+    if (location.hash) { const el = document.querySelector(location.hash); if (el) setTimeout(() => el.scrollIntoView(), 300); }
+  });
+})();
+</script>
+</body>
+</html>

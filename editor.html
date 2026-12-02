@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Say Oh My! · 编辑器</title>
+<meta name="theme-color" content="#2a1f2d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M20 8c12 0 17 9 17 17 0 7-7 10-17 10S3 32 3 25C3 17 8 8 20 8z' fill='%23fff4f6' stroke='%23f08aa8' stroke-width='2'/%3E%3Ccircle cx='14.5' cy='23' r='2' fill='%232a1f2d'/%3E%3Ccircle cx='25.5' cy='23' r='2' fill='%232a1f2d'/%3E%3Cellipse cx='11' cy='27.5' rx='2.6' ry='1.5' fill='%23ffb3c7'/%3E%3Cellipse cx='29' cy='27.5' rx='2.6' ry='1.5' fill='%23ffb3c7'/%3E%3Cpath d='M18 27.5q2 2 4 0' stroke='%232a1f2d' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3Cpath d='M20 8c0-3 2-5 5-5' stroke='%237cc47f' stroke-width='2.2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="editor/editor.css">
+<link rel="stylesheet" href="editor/mascot.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="index.html"><span class="logo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><path d="M20 8c12 0 17 9 17 17 0 7-7 10-17 10S3 32 3 25C3 17 8 8 20 8z" fill="#fff4f6" stroke="#f08aa8" stroke-width="2"/><circle cx="14.5" cy="23" r="2" fill="#2a1f2d"/><circle cx="25.5" cy="23" r="2" fill="#2a1f2d"/><ellipse cx="11" cy="27.5" rx="2.6" ry="1.5" fill="#ffb3c7"/><ellipse cx="29" cy="27.5" rx="2.6" ry="1.5" fill="#ffb3c7"/><path d="M18 27.5q2 2 4 0" stroke="#2a1f2d" stroke-width="1.5" fill="none" stroke-linecap="round"/><path d="M20 8c0-3 2-5 5-5" stroke="#7cc47f" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg></span><div><b>Say Oh My!</b><small data-t="subtitle"></small></div></a>
+  <div class="actions">
+    <a class="ghost hide-sm" href="index.html" data-t="shop"></a>
+    <select class="langSel" id="uiLang" aria-label="Language"></select>
+    <a class="ghost hide-sm" href="guide.html" target="_blank" rel="noopener" data-t="guide"></a>
+    <button type="button" class="ghost hide-sm" id="openProj" data-t="open"></button>
+    <button type="button" class="ghost hide-sm" id="saveProj" data-t="save"></button>
+    <button type="button" class="primary hide-sm" id="exportBtn" data-t="export"></button>
+  </div>
+  <input type="file" id="projFile" accept=".json,application/json" hidden>
+</header>
+
+<main class="app" id="app">
+  <section class="panel" id="panel">
+    <div class="block pick" id="pickBlock">
+      <h2><span>1</span><em data-t="pick"></em><button type="button" class="ghost pickToggle" id="pickToggle" aria-controls="pickBody"></button></h2>
+      <button type="button" class="pickNow" id="pickNow"><i id="pickSw"></i><span><b id="pickName"></b><small id="pickSub"></small></span></button>
+      <div class="pickBody" id="pickBody">
+        <div class="occ" id="occ"></div>
+        <div class="tpls" id="tpls"></div>
+      </div>
+    </div>
+    <div class="block">
+      <h2><span>2</span><em data-t="settings"></em></h2>
+      <div class="field">
+        <label data-t="pageLang"></label>
+        <select class="langSel wide" id="pageLang" aria-label="Page language"></select>
+        <p class="hint" data-t="pageLangHint"></p>
+      </div>
+      <div class="field">
+        <label for="openAt" data-t="openAt"></label>
+        <div class="openRow"><input type="datetime-local" id="openAt"><button type="button" class="ghost" id="openAtClear" data-t="openAtClear" hidden></button></div>
+        <p class="hint" data-t="openAtHint"></p>
+        <button type="button" class="ghost" id="openAtPreview" data-t="openAtPreview" hidden></button>
+        <label class="showcase credit"><input type="checkbox" id="credit"> <span data-t="creditLabel"></span></label>
+      </div>
+      <div class="field">
+        <label data-t="music"></label>
+        <div class="seg" id="musicMode">
+          <button type="button" data-v="none" data-t="musicNone"></button>
+          <button type="button" data-v="box" data-t="musicBox"></button>
+          <button type="button" data-v="file" data-t="musicFile"></button>
+          <button type="button" data-v="youtube" data-t="musicYt"></button>
+        </div>
+        <div class="musicyt" id="musicYtRow" hidden>
+          <input type="url" id="ytInput" inputmode="url" autocomplete="off" data-tp="ytPlaceholder">
+          <div class="ytprev" id="ytPrev" hidden><img id="ytThumb" alt=""><span id="ytOk"></span></div>
+          <p class="hint" data-t="ytHint"></p>
+        </div>
+        <div class="tunes" id="musicTunes" hidden><p class="hint" data-t="tuneHint"></p><div class="seg wrap" id="tuneList"></div></div>
+        <div class="musicfile" id="musicFileRow" hidden>
+          <button type="button" class="ghost" id="musicPick" data-t="musicPick"></button>
+          <span class="fname" id="musicName"></span>
+          <audio id="musicPreview" controls preload="none"></audio>
+        </div>
+        <p class="hint" data-t="musicHint"></p>
+        <input type="file" id="musicInput" accept="audio/*" hidden>
+      </div>
+      <div class="field">
+        <label data-t="voice"></label>
+        <div class="voiceRow"><button type="button" class="ghost" id="voiceRec"></button><button type="button" class="ghost" id="voiceDel" data-t="remove" hidden></button></div>
+        <audio id="voicePreview" controls preload="none" hidden></audio>
+        <p class="hint" data-t="voiceHint"></p>
+      </div>
+      <div class="field">
+        <label data-t="font"></label>
+        <div class="seg wrap fonts" id="fontList"></div>
+        <p class="hint" data-t="fontHint"></p>
+      </div>
+    </div>
+    <div class="block">
+      <h2><span>3</span><em data-t="content"></em></h2>
+      <div id="form"></div>
+    </div>
+    <div class="block unlock" id="unlockBlock">
+      <h2><span>4</span><em data-t="unlockTitle"></em><b class="badge" id="unlockBadge"></b></h2>
+      <p class="hint" id="unlockHint"></p>
+      <button type="button" class="ghost mine" id="unlockMine" hidden></button>
+      <div class="draftRow" id="draftRow"><button type="button" class="primary" id="saveDraft"></button><button type="button" class="primary pay" id="draftPayNow" hidden></button><a class="primary pay" id="draftPay" target="_blank" rel="noopener" hidden></a></div>
+      <div class="paidBox" id="paidBox" hidden>
+        <p class="paidLine" id="paidLine"></p>
+        <div class="myKey" id="myKey">
+          <b data-t="keyTitle"></b>
+          <button type="button" class="myCode" id="myCode" title="Copy"></button>
+          <p class="hint" data-t="keyHint"></p>
+          <code id="keyUrl"></code>
+          <div class="hostBtns"><button type="button" class="ghost" id="keyCopy" data-t="keyCopy"></button><a class="ghost" id="keyWa" target="_blank" rel="noopener" data-t="keyWa"></a></div>
+          <p class="hint cloud" id="cloudLine" role="status"></p>
+        </div>
+      </div>
+      <div class="unlockRow" id="unlockRow">
+        <input type="text" id="unlockInput" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABC-DEF-GHJ" maxlength="14">
+        <button type="button" class="primary" id="unlockBtn" data-t="unlockBtn"></button>
+      </div>
+      <div class="payRow">
+        <button type="button" class="primary pay" id="unlockPay" hidden></button>
+        <button type="button" class="primary pay rsvp" id="unlockPayRsvp" hidden></button>
+        <button type="button" class="ghost" id="unlockRecheck" data-t="payRecheck" hidden></button>
+      </div>
+      <div class="host" id="host" hidden>
+        <p class="hint" data-t="hostHint"></p>
+        <button type="button" class="primary pay" id="hostBtn"></button>
+        <div class="hostLink" id="hostLink" hidden>
+          <a id="hostUrl" target="_blank" rel="noopener"></a>
+          <div class="hostBtns"><button type="button" class="ghost" id="hostCopy" data-t="hostCopy"></button><a class="ghost" id="hostWa" target="_blank" rel="noopener" data-t="hostWa"></a>
+            <a class="ghost" id="hostOpen" target="_blank" rel="noopener" data-t="hostOpen"></a><button type="button" class="ghost" id="hostQr" data-t="hostQr"></button></div>
+          <p class="hostStatus" id="hostStatus" role="status"></p>
+          <div class="replies" id="replies" hidden><b data-t="repliesTitle"></b><ul id="replyList"></ul></div>
+          <label class="showcase"><input type="checkbox" id="showcase"> <span data-t="showcaseLabel"></span></label>
+        </div>
+        <div class="guests" id="guests" hidden>
+          <b data-t="guestsTitle"></b>
+          <div id="guestsBody"></div>
+          <button type="button" class="ghost" id="guestsCsv" data-t="guestsCsv" hidden></button>
+        </div>
+        <div class="guests signs" id="signs" hidden>
+          <b data-t="signsTitle"></b>
+          <div id="signsLink" hidden>
+            <p class="signsHelp" data-t="signsHelp"></p>
+            <code id="signsUrl"></code>
+            <div class="hostBtns"><button type="button" class="ghost" id="signsCopy" data-t="signsCopy"></button><a class="ghost" id="signsWa" target="_blank" rel="noopener" data-t="signsWa"></a></div>
+          </div>
+          <div id="signsBody"></div>
+        </div>
+      </div>
+      <a class="buyLink" href="index.html#order" data-t="howToBuy"></a>
+    </div>
+    <div class="block foot">
+      <button type="button" class="ghost danger" id="reset" data-t="reset"></button>
+      <span class="status" id="status"></span>
+    </div>
+  </section>
+
+  <section class="preview" id="preview">
+    <div class="steps" id="steps"></div>
+    <div class="phone-area" id="phoneArea">
+      <div class="phone" id="phone"><iframe id="frame" title="preview" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"></iframe></div>
+    </div>
+    <div class="pv-foot">
+      <div class="seg devices" id="devices">
+        <button type="button" data-d="phone" data-t="devPhone"></button><button type="button" data-d="tablet" data-t="devTablet"></button><button type="button" data-d="desktop" data-t="devDesktop"></button>
+      </div>
+      <button type="button" class="ghost" id="replay" data-t="replay"></button>
+      <span id="sizeInfo"></span>
+    </div>
+  </section>
+</main>
+
+<nav class="mobilebar">
+  <button type="button" data-view="edit" class="on" data-t="tabEdit"></button>
+  <button type="button" data-view="preview" data-t="tabPreview"></button>
+  <button type="button" data-view="more" data-t="tabMore"></button>
+</nav>
+<div class="sheet" id="sheet" hidden>
+  <div class="sheet-card">
+    <button type="button" class="primary" id="exportBtn2" data-t="export"></button>
+    <button type="button" class="ghost" id="saveProj2" data-t="save"></button>
+    <button type="button" class="ghost" id="openProj2" data-t="open"></button>
+    <a class="ghost" href="guide.html" target="_blank" rel="noopener" data-t="guide"></a>
+    <button type="button" class="ghost" id="sheetClose" data-t="close"></button>
+  </div>
+</div>
+<div class="toast" id="toast" hidden></div>
+<div class="lock" id="lock" hidden>
+  <div class="lock-card" role="dialog" aria-modal="true" aria-labelledby="lockTitle">
+    <div class="lock-face"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><path d="M20 8c12 0 17 9 17 17 0 7-7 10-17 10S3 32 3 25C3 17 8 8 20 8z" fill="#fff4f6" stroke="#f08aa8" stroke-width="2"/><circle cx="14.5" cy="23" r="2" fill="#2a1f2d"/><circle cx="25.5" cy="23" r="2" fill="#2a1f2d"/><ellipse cx="11" cy="27.5" rx="2.6" ry="1.5" fill="#ffb3c7"/><ellipse cx="29" cy="27.5" rx="2.6" ry="1.5" fill="#ffb3c7"/><path d="M18 27.5q2 2 4 0" stroke="#2a1f2d" stroke-width="1.5" fill="none" stroke-linecap="round"/><path d="M20 8c0-3 2-5 5-5" stroke="#7cc47f" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg></div>
+    <h3 id="lockTitle" data-t="lockTitle"></h3>
+    <p id="lockText" data-t="lockText"></p>
+    <button type="button" class="primary pay" id="lockPay" hidden></button>
+    <button type="button" class="primary pay rsvp" id="lockPayRsvp" hidden></button>
+    <button type="button" class="primary" id="lockDraft"></button>
+    <a class="primary" id="lockBuy" href="index.html#order" data-t="lockBuy"></a>
+    <button type="button" class="ghost" id="lockHave" data-t="lockHave"></button>
+    <button type="button" class="link" id="lockClose" data-t="close"></button>
+  </div>
+</div>
+
+<script src="shared/runtime.js"></script>
+<script src="shared/ref.js"></script>
+<script src="templates/registry.js"></script>
+<script src="editor/video.js"></script>
+<script src="editor/build.js"></script>
+<script src="editor/mascot.js"></script>
+<script src="editor/vendor/qrcode.js"></script>
+<script src="editor/editor.js"></script>
+</body>
+</html>

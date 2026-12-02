@@ -1,0 +1,11 @@
+# 由 publish.sh 自动生成：Cloudflare Pages 的设置（主网站）
+name = "sayohmy"
+pages_build_output_dir = ".dist"
+compatibility_date = "2025-01-01"
+
+[vars]
+VIEW_URL = "https://for.sayohmy.com"
+
+[[kv_namespaces]]
+binding = "PAGES_KV"
+id = "e2e547991cb74d229bd9f2b64613c3e6"

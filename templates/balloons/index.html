@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Happy Birthday</title>
+<meta name="theme-color" content="#8fd3ff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cellipse cx='20' cy='15' rx='11' ry='13' fill='%23ff6f91'/%3E%3Cpath d='M20 28q-3 5 0 10' stroke='%23999' fill='none'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@600;700&family=ZCOOL+KuaiLe&display=swap">
+<link rel="stylesheet" href="../../shared/runtime.css">
+<style>
+  :root { --ink: #24415e; --soft: #5f7d99; --display: "ZCOOL KuaiLe", "Baloo 2", sans-serif; --body: "Nunito", "PingFang SC", "Microsoft YaHei", sans-serif;
+    --music-fg: #24415e; --music-bg: rgba(255,255,255,.7); --music-line: rgba(36, 65, 94, .2); }
+  :root[data-lang="en"] { --display: "Baloo 2", "ZCOOL KuaiLe", sans-serif; }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body { margin: 0; overflow: hidden; color: var(--ink); font-family: var(--body); -webkit-tap-highlight-color: transparent;
+    background: var(--sky, linear-gradient(180deg, #6ec6ff 0%, #a9defc 45%, #e4f6ff 80%, #fff6e6 100%)); }
+  .stars { position: fixed; inset: 0 0 30vh; display: none; }
+  :root[data-theme="night"] .stars { display: block; }
+  .stars i { position: absolute; width: 2px; height: 2px; border-radius: 50%; background: #fff; animation: tw 3s ease-in-out infinite; }
+  @keyframes tw { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+  body.st-finale { overflow-y: auto; }
+  .sun { position: fixed; right: 9vw; top: 7vh; width: 90px; height: 90px; border-radius: 50%; background: radial-gradient(circle, var(--sun-a, #fff8d6) 0 35%, var(--sun-b, #ffd76a) 70%); box-shadow: 0 0 60px 20px var(--sun-glow, rgba(255, 215, 106, .5)); }
+  .cloud { position: fixed; left: 0; height: 40px; border-radius: 40px; background: var(--cloud, #fff); opacity: .85; animation: drift linear infinite; }
+  .cloud::before, .cloud::after { content: ""; position: absolute; background: var(--cloud, #fff); border-radius: 50%; }
+  .cloud::before { width: 50%; height: 140%; left: 14%; bottom: 20%; } .cloud::after { width: 38%; height: 110%; right: 14%; bottom: 25%; }
+  @keyframes drift { from { transform: translateX(-30vw); } to { transform: translateX(115vw); } }
+  .hills { position: fixed; left: 0; right: 0; bottom: 0; height: 16vh; background: radial-gradient(ellipse 60% 100% at 20% 100%, var(--hill-1, #8fd18f) 60%, transparent 61%), radial-gradient(ellipse 70% 100% at 80% 100%, var(--hill-2, #7cc47f) 60%, transparent 61%); }
+
+  /* ================= 开场 ================= */
+  .scene { position: fixed; inset: 0; display: grid; place-items: center; text-align: center; padding: 24px; z-index: 3; transition: opacity .6s, visibility 0s .6s; }   /* 开场要在气球天空（.sky，也是满版）上面，不然点不到"点我开始" */
+  .scene.off { opacity: 0; visibility: hidden; pointer-events: none; }
+  .cover h1 { margin: 0 0 6px; font-family: var(--display); font-weight: 800; font-size: clamp(26px, 7vw, 40px); line-height: 1.3; overflow-wrap: anywhere; text-shadow: 0 2px 0 var(--shadow, #fff); }
+  .cover p { margin: 0 0 22px; font-size: 16px; color: var(--soft); }
+  .starter { border: none; background: none; padding: 0; cursor: pointer; width: 140px; animation: bob 2.6s ease-in-out infinite; }
+  .starter span { display: block; margin-top: 4px; font-weight: 800; color: #ff4f7b; letter-spacing: .1em; }
+
+  /* ================= 气球 ================= */
+  .sky { position: fixed; inset: 0; }
+  .balloon { position: absolute; width: clamp(64px, 15vw, 110px); border: none; background: none; padding: 0; cursor: pointer; -webkit-tap-highlight-color: transparent;
+    transform: translate(-50%, -50%); animation: rise 1.4s cubic-bezier(.2,1,.3,1) both; }
+  .balloon svg { width: 100%; display: block; overflow: visible; animation: bob var(--bob, 3s) ease-in-out infinite; animation-delay: var(--d, 0s); }
+  @keyframes bob { 0%, 100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-12px) rotate(3deg); } }
+  @keyframes rise { from { transform: translate(-50%, 70vh); } }
+  .balloon.pop svg { animation: popIt .28s ease-out forwards; }
+  @keyframes popIt { 60% { transform: scale(1.35); opacity: .9; } 100% { transform: scale(1.6); opacity: 0; } }
+  .balloon.gone { visibility: hidden; }
+  .left { position: fixed; left: 0; right: 0; bottom: calc(5vh + env(safe-area-inset-bottom, 0px)); text-align: center; font-weight: 800; font-size: 15px; color: #fff; text-shadow: 0 1px 6px rgba(36, 65, 94, .45); pointer-events: none; }
+
+  /* ================= 祝福卡 ================= */
+  .modal { position: fixed; inset: 0; z-index: 30; display: grid; place-items: center; padding: 20px; background: rgba(36, 65, 94, .35); opacity: 0; visibility: hidden; transition: opacity .3s, visibility 0s .3s; }
+  .modal.on { opacity: 1; visibility: visible; transition: opacity .3s; }
+  .card { color: #24415e; width: min(100%, 380px); max-height: 86vh; overflow-y: auto; background: #fff; border-radius: 26px; padding: 22px 20px 18px; text-align: center; border-top: 10px solid var(--c, #ff6f91);
+    box-shadow: 0 30px 60px rgba(36, 65, 94, .35); transform: scale(.7) rotate(-4deg); transition: transform .5s cubic-bezier(.2,1.6,.4,1); }
+  .modal.on .card { transform: none; }
+  .card .num { font-family: var(--display); font-size: 14px; color: var(--c); letter-spacing: .1em; }
+  .card .media img, .card .media video { display: block; width: 100%; max-height: 50vh; object-fit: cover; border-radius: 16px; margin: 10px 0 4px; background: #000; }
+  .card p { margin: 12px 0 18px; font-family: var(--display); font-size: clamp(22px, 6vw, 28px); line-height: 1.45; overflow-wrap: anywhere; }
+  .card button { font: inherit; font-weight: 800; color: #fff; background: var(--c, #ff6f91); border: none; border-radius: 999px; padding: 11px 28px; cursor: pointer; }
+
+  /* ================= 祝福 ================= */
+  .finale { position: relative; z-index: 2; min-height: 100%; display: none; padding: calc(70px + env(safe-area-inset-top, 0px)) 20px calc(60px + env(safe-area-inset-bottom, 0px)); text-align: center; }
+  .st-finale .finale { display: block; }
+  .finale h1 { margin: 0; font-family: var(--display); font-weight: 800; font-size: clamp(46px, 14vw, 88px); line-height: 1.05; color: #ff4f7b; text-shadow: 3px 3px 0 #fff, 6px 6px 0 rgba(255, 79, 123, .2); overflow-wrap: anywhere; }
+  .finale h1 span { display: inline-block; animation: drop .7s cubic-bezier(.2,1.6,.4,1) both; }
+  @keyframes drop { from { transform: translateY(-60vh) rotate(-20deg); } }
+  .finale .name { margin-top: 8px; font-family: var(--display); font-size: clamp(26px, 8vw, 40px); }
+  .finale .media { max-width: 360px; margin: 22px auto 0; background: #fff; padding: 10px 10px 12px; border-radius: 6px; transform: rotate(-2deg); box-shadow: 0 14px 30px rgba(36, 65, 94, .25); }
+  .finale .media img, .finale .media video { width: 100%; display: block; border-radius: 3px; max-height: 60vh; object-fit: cover; background: #000; }
+  .finale .msg { max-width: 420px; margin: 24px auto 0; font-family: var(--display); font-size: clamp(20px, 5.6vw, 26px); line-height: 1.6; overflow-wrap: anywhere; }
+  .finale .sign { margin-top: 12px; font-weight: 800; color: var(--soft); }
+  .again { margin-top: 22px; font: inherit; font-size: 13px; color: var(--soft); background: rgba(255,255,255,.7); border: none; border-radius: 999px; padding: 8px 16px; cursor: pointer; }
+  @media (prefers-reduced-motion: reduce) { .cloud, .balloon, .balloon svg, .starter, .finale h1 span { animation: none !important; } }
+</style>
+</head>
+<body class="st-cover">
+<div class="stars" id="stars" aria-hidden="true"></div>
+<div class="sun" aria-hidden="true"></div>
+<div id="clouds" aria-hidden="true"></div>
+<div class="hills" aria-hidden="true"></div>
+
+<section class="scene cover" id="cover">
+  <div>
+    <h1 id="intro"></h1>
+    <p id="forLine"></p>
+    <button class="starter" id="starter" type="button"><span id="startLabel"></span></button>
+  </div>
+</section>
+
+<div class="sky" id="sky"></div>
+<div class="left" id="left"></div>
+
+<div class="modal" id="modal"><div class="card" id="card"><div class="num" id="num"></div><div class="media" id="cardMedia"></div><p id="cardText"></p><button type="button" id="cardNext"></button></div></div>
+
+<main class="finale" id="finale">
+  <h1 id="title"></h1>
+  <div class="name" id="name"></div>
+  <div class="media" id="finalMedia" hidden></div>
+  <div class="msg" id="msg"></div>
+  <div class="sign" id="sign"></div>
+  <button class="again" id="again" type="button"></button>
+</main>
+
+<!-- JTS:DATA -->
+<script src="../../shared/runtime.js"></script>
+<script src="schema.js"></script>
+<script>
+(function () {
+  const F = JTS.load(), L = JTS.L, esc = JTS.esc, $ = (id) => document.getElementById(id);
+  const P = JTS.preview, reduce = JTS.reduce, body = document.body;
+  const stage = (n) => { body.className = body.className.replace(/\bst-\w+/g, '').trim() + ' st-' + n; };
+  const PALETTES = {
+    rainbow: ['#ff6f91', '#ffc75f', '#4fc3f7', '#a78bfa', '#5ed6a0', '#ff9671', '#f9a8d4'],
+    pastel: ['#ffafcc', '#a2d2ff', '#b9fbc0', '#ffe5a0', '#cdb4db', '#ffd6a5'],
+    love: ['#e63950', '#ff8fab', '#f4f4f4', '#ff4d6d', '#ffb3c6'],
+    gold: ['#e3b448', '#c3c9d2', '#f1d58a', '#aeb6c1', '#d4a017'],
+    blue: ['#3a86ff', '#8ecae6', '#f1f6ff', '#219ebc', '#bde0fe'],
+    purple: ['#7b2cbf', '#c77dff', '#e0aaff', '#9d4edd', '#5a189a'],
+  };
+  const COLORS = PALETTES[F.colors] || PALETTES.rainbow;
+  const SHAPES = ['round', 'heart', 'star'];
+  const shapeOf = (i) => (F.shape === 'mix' ? SHAPES[i % 3] : SHAPES.includes(F.shape) ? F.shape : 'round');
+  $('stars').innerHTML = Array.from({ length: 50 }, () => '<i style="left:' + (Math.random() * 100).toFixed(1) + '%;top:' + (Math.random() * 100).toFixed(1) + '%;animation-delay:-' + (Math.random() * 3).toFixed(1) + 's"></i>').join('');
+  const wishes = (F.wishes || []).filter((w) => w && (w.text || w.media));
+
+  document.title = F.title + ' · ' + F.to;
+  $('intro').textContent = F.intro;
+  $('forLine').textContent = L('给 ', 'For ') + F.to;
+  $('startLabel').textContent = L('点我开始', 'TAP ME');
+  $('title').innerHTML = JTS.letters(F.title, 0.09);
+  $('name').textContent = F.to;
+  $('msg').innerHTML = JTS.rich(F.message);
+  $('sign').textContent = '—— ' + F.from;
+  $('again').textContent = L('再玩一次', 'Play again');
+  $('cardNext').textContent = L('继续 ›', 'Next ›');
+  if (F.photo) { $('finalMedia').innerHTML = JTS.media(F.photo); $('finalMedia').hidden = false; JTS.hydrateMedia($('finalMedia')); }
+
+  $('clouds').innerHTML = Array.from({ length: 5 }, (_, i) => {
+    const d = 50 + Math.random() * 40;
+    return '<i class="cloud" style="top:' + (6 + i * 9 + Math.random() * 5).toFixed(1) + 'vh;width:' + (90 + Math.random() * 90).toFixed(0) + 'px;animation-duration:' + d.toFixed(0) + 's;animation-delay:-' + (Math.random() * d).toFixed(0) + 's"></i>';
+  }).join('');
+
+  // 圆气球 / 爱心 / 星星（尖朝下，绳子接在下面那个尖上）
+  const STAR = Array.from({ length: 10 }, (_, k) => { const a = Math.PI / 2 + k * Math.PI / 5, r = k % 2 ? 22 : 50; return (50 + Math.cos(a) * r).toFixed(1) + ' ' + (52 + Math.sin(a) * r).toFixed(1); }).join(' L');
+  const BODY = {
+    round: 'M50 102 C 30 102, 8 80, 8 50 C 8 22, 28 4, 50 4 C 72 4, 92 22, 92 50 C 92 80, 70 102, 50 102 Z',
+    heart: 'M50 102 C 22 80, 2 60, 4 36 C 6 12, 34 4, 50 26 C 66 4, 94 12, 96 36 C 98 60, 78 80, 50 102 Z',
+    star: 'M' + STAR + ' Z',
+  };
+  const balloonSvg = (c, id, shape) => '<svg viewBox="0 0 100 150" aria-hidden="true"><defs><radialGradient id="g' + id + '" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#fff" stop-opacity=".7"/><stop offset=".25" stop-color="' + c + '"/><stop offset="1" stop-color="' + c + '" stop-opacity=".9"/></radialGradient></defs>' +
+    '<path d="' + BODY[shape || 'round'] + '" fill="url(#g' + id + ')" stroke-linejoin="round"' + (shape === 'star' ? ' stroke="' + c + '" stroke-width="6"' : '') + '/>' +
+    '<path d="M44 102 L56 102 L52 110 L48 110 Z" fill="' + c + '"/><path d="M50 110 C 42 122, 58 132, 48 148" stroke="rgba(36,65,94,.45)" stroke-width="1.5" fill="none"/>' +
+    '<ellipse cx="34" cy="32" rx="8" ry="13" fill="#fff" opacity=".35" transform="rotate(-25 34 32)"/></svg>';
+  $('starter').insertAdjacentHTML('afterbegin', balloonSvg(COLORS[0], 's', shapeOf(0)));
+
+  // ---- 把气球排成几排，带一点随机 ----
+  let left = wishes.length;
+  function layout() {
+    const n = wishes.length, cols = n <= 2 ? n : n <= 4 ? 2 : n <= 9 ? 3 : 4, rows = Math.ceil(n / cols);
+    $('sky').innerHTML = wishes.map((w, i) => {
+      const r = Math.floor(i / cols), c = i % cols, inRow = Math.min(cols, n - r * cols);
+      const x = (100 / (inRow + 1)) * (c + 1) + (Math.random() - 0.5) * 8;
+      const y = 22 + (r + 0.5) * (58 / rows) + (Math.random() - 0.5) * 6;
+      const col = COLORS[i % COLORS.length];
+      return '<button class="balloon" type="button" data-i="' + i + '" style="left:' + x.toFixed(1) + '%;top:' + y.toFixed(1) + '%;--bob:' + (2.6 + Math.random()).toFixed(2) + 's;--d:-' + (Math.random() * 2).toFixed(2) + 's;animation-delay:' + (i * 0.12).toFixed(2) + 's" aria-label="' + L('气球', 'Balloon') + ' ' + (i + 1) + '">' + balloonSvg(col, i, shapeOf(i)) + '</button>';
+    }).join('');
+    paintLeft();
+  }
+  const paintLeft = () => { $('left').textContent = left > 0 ? (left === 1 ? JTS.Lf('还有 {n} 个气球，戳戳看', '{n} balloon left, pop it!', { n: left }) : JTS.Lf('还有 {n} 个气球，戳戳看', '{n} balloons left, pop them!', { n: left })) : ''; };
+
+  // ---- 戳气球 ----
+  let current = null;
+  $('sky').addEventListener('click', (e) => {
+    const b = e.target.closest('.balloon');
+    if (!b || b.classList.contains('pop') || current !== null) return;
+    const i = +b.dataset.i, col = COLORS[i % COLORS.length];
+    b.classList.add('pop');
+    const r = b.getBoundingClientRect();
+    JTS.fx.burst(r.left + r.width / 2, r.top + r.height * 0.35, { n: 30, speed: 6, colors: [col, '#fff', '#ffd166'], shapes: ['rect', 'dot'] });
+    setTimeout(() => { b.classList.add('gone'); openCard(i); }, reduce ? 0 : 260);
+  });
+  function openCard(i) {
+    current = i;
+    const w = wishes[i], col = COLORS[i % COLORS.length];
+    $('card').style.setProperty('--c', col);
+    $('num').textContent = JTS.Lf('第 {n} 个气球', 'BALLOON {n}', { n: i + 1 });
+    $('cardMedia').innerHTML = w.media ? JTS.media(w.media) : '';
+    JTS.hydrateMedia($('cardMedia'));
+    $('cardText').innerHTML = w.text ? JTS.rich(w.text) : '♥';
+    left -= 1; paintLeft();
+    $('cardNext').textContent = left ? L('继续 ›', 'Next ›') : L('看看最后的惊喜 ›', 'One last surprise ›');
+    $('modal').classList.add('on');
+  }
+  $('cardNext').addEventListener('click', () => {
+    $('modal').classList.remove('on');
+    $('cardMedia').querySelectorAll('video').forEach((v) => v.pause());
+    current = null;
+    if (left <= 0) setTimeout(finale, reduce ? 0 : 400);
+  });
+
+  function finale() {
+    stage('finale');
+    $('sky').innerHTML = '';
+    if (P) return;
+    const c = COLORS.concat('#ffffff');
+    JTS.fx.rain({ colors: c, ms: 3500, rate: 6 });
+    setTimeout(() => JTS.fx.burst(innerWidth / 2, innerHeight * 0.25, { n: 120, colors: c, shapes: ['rect', 'star', 'heart'] }), 600);
+  }
+  $('again').addEventListener('click', () => location.reload());
+
+  JTS.music.init(JTS.musicCfg);
+  function start() {
+    JTS.music.start();
+    $('cover').classList.add('off');
+    stage('pop');
+    if (wishes.length) layout(); else finale();
+  }
+  $('starter').addEventListener('click', start);
+
+  if (P && P.step === 'pop') { $('cover').classList.add('off'); stage('pop'); layout(); if (P.index != null && wishes[P.index]) openCard(P.index); }
+  else if (P && P.step === 'finale') { $('cover').classList.add('off'); finale(); }
+})();
+</script>
+</body>
+</html>
