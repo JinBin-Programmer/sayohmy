@@ -190,10 +190,72 @@
 .pics figure { border-radius: 4px; }
 .title h2 { text-wrap: balance; }
 </style>
+<style>
+/* 3.0: Fine wedding stationery — framed hero, botanical details and editorial invitation sections. */
+:root { --bg:#FAF7F1;--bg-2:#EAE0D2;--card:#FFFDF9;--ink:#40382D;--soft:#746958;--accent:#A58B63;--accent-2:#856B45;--line:#DDD1C0; }
+body { background:var(--bg); }
+.cover { background:radial-gradient(ellipse at 50% 30%,var(--card),var(--bg-2) 95%);gap:clamp(16px,3.5vh,32px);padding:32px 22px; }
+.invite-frame { position:absolute;inset:clamp(14px,4vw,40px);border:1px solid var(--line);pointer-events:none; }
+.invite-frame::before { content:"";position:absolute;inset:6px;border:1px solid color-mix(in srgb,var(--accent) 24%,transparent); }
+.invite-frame .sprig { width:clamp(86px,25vw,170px);opacity:.6; }
+.invite-frame .sprig.tl { left:10px;top:10px; }.invite-frame .sprig.br{right:10px;bottom:10px}
+.cover .who { font-size:clamp(38px,10vw,70px);line-height:1.12;max-width:80vw; }
+.eyebrow,:root[data-lang="en"] .eyebrow { letter-spacing:.18em;color:var(--accent-2);line-height:1.6; }
+.env { width:min(78vw,410px); }
+.env .back { background:linear-gradient(125deg,color-mix(in srgb,var(--env) 70%,var(--card)),var(--env));border:1px solid var(--line);border-radius:4px;box-shadow:0 20px 40px color-mix(in srgb,var(--ink) 16%,transparent); }
+.env .front { border-radius:4px; }
+.env .front::before { background:linear-gradient(130deg,var(--env),color-mix(in srgb,var(--env) 84%,var(--ink))); }
+.env .front::after { background:linear-gradient(180deg,color-mix(in srgb,var(--env) 80%,var(--card)),var(--env)); }
+.seal { background:radial-gradient(circle at 34% 25%,color-mix(in srgb,var(--accent) 45%,#fff),var(--accent) 60%,var(--accent-2));box-shadow:0 6px 14px rgba(0,0,0,.2),inset 0 0 0 4px rgba(255,255,255,.15); }
+.seal::before { border-width:1px; }
+.cover .tap,:root[data-lang="en"] .cover .tap { letter-spacing:.08em;font-size:15px; }
+.hero { max-width:960px;margin:0 auto;min-height:100svh;padding:calc(68px + env(safe-area-inset-top,0px)) 30px 84px;isolation:isolate; }
+.hero::before { content:"";position:absolute;inset:30px 14px 34px;background:var(--card);border:1px solid var(--line);z-index:-1; }
+.hero::after { content:"";position:absolute;inset:37px 21px 41px;border:1px solid color-mix(in srgb,var(--accent) 24%,transparent);z-index:-1;pointer-events:none; }
+.hero > .sprig { opacity:.42; }
+.hero > .sprig.tl { left:27px;top:43px; }.hero > .sprig.br{right:27px;bottom:47px}
+.arch { width:min(62vw,240px,35vh);border:3px solid var(--card);outline-offset:4px;box-shadow:0 10px 28px color-mix(in srgb,var(--ink) 10%,transparent);margin-bottom:22px; }
+.hero .names { font-size:clamp(49px,13vw,94px);line-height:1.03;color:var(--ink); }
+.hero .names i { color:var(--accent-2);margin:3px 0; }
+.hero .invite,:root[data-lang="en"] .hero .invite { max-width:440px;line-height:1.65;margin:14px 0 23px;font-size:clamp(15px,3.9vw,20px); }
+.dateRow { padding:8px 0;gap:12px; }
+.dateRow b { letter-spacing:.08em; }
+.hero .when { font-size:13px;letter-spacing:.09em; }
+.hero .scrollCue { position:absolute;bottom:45px; }
+.page { max-width:780px;padding:30px 22px 70px;gap:52px; }
+.title { margin-bottom:22px; }
+.title h2,:root[data-lang="en"] .title h2 { font-size:clamp(36px,9vw,58px);line-height:1.14; }
+.page .card { border-radius:0;padding:34px 24px;box-shadow:0 8px 24px color-mix(in srgb,var(--ink) 5%,transparent); }
+.page .card::before { inset:6px;border-color:color-mix(in srgb,var(--accent) 20%,transparent); }
+#countSec { background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:30px 12px; }
+.count div { min-width:0; }
+.count b { font-size:clamp(29px,8vw,50px); }
+.count small { letter-spacing:.07em;font-size:10px;overflow-wrap:anywhere; }
+.story,:root[data-lang="en"] .story { line-height:1.75; }
+.pics { gap:12px;margin:12px -9px 0;padding:10px 9px 12px; }
+.pics figure { width:min(64vw,270px);transform:none;border:1px solid var(--line);border-radius:0;background:var(--card);box-shadow:none;padding:5px 5px 0; }
+.pics figcaption { color:var(--ink); }
+.info { display:grid;gap:12px; }
+.tile { border-radius:0;padding:22px 16px;grid-template-columns:40px minmax(0,1fr); }
+.tile .ic { width:40px;height:40px;border-color:var(--line); }
+.tile h3 { color:var(--accent-2);letter-spacing:.12em; }
+.tile .big { font-weight:600; }
+.btn { border-radius:4px;min-height:44px; }
+.rsvp input,.rsvp textarea { border:1px solid var(--line);border-radius:4px;padding:12px; }
+.rsvp input:focus,.rsvp textarea:focus { border:1px solid var(--accent-2);outline:2px solid color-mix(in srgb,var(--accent) 40%,transparent); }
+.pick button,.rsvp .send { border-radius:4px; }
+.rsvp .send { width:100%;min-height:48px; }
+.end { background:var(--card);border:1px solid var(--line);padding:48px 22px; }
+.end .names { color:var(--accent-2);background:none;animation:none; }
+@media(min-width:660px){ .page{gap:65px}.page .card{padding:42px 35px}.hero::before{inset:32px 40px 34px}.hero::after{inset:39px 47px 41px}.hero > .sprig.tl{left:52px}.hero > .sprig.br{right:52px}.info{grid-template-columns:repeat(2,minmax(0,1fr))}.tile:last-child:nth-child(odd){grid-column:1/-1} }
+@media(max-height:620px){ .cover{gap:12px}.cover .who{font-size:clamp(28px,8vw,44px)}.env{width:min(65vw,300px,53vh)}.seal{scale:.85}.hero{padding-block:58px 76px}.arch{width:min(45vw,170px,26vh)} }
+@media(prefers-reduced-motion:reduce){.seal::before{animation:none!important}}
+</style>
 </head>
 <body class="locked">
 
 <div class="cover" id="cover">
+  <div class="invite-frame" aria-hidden="true"><svg class="sprig tl" viewBox="0 0 150 150" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1"><path d="M8 142C14 82 62 42 142 8M15 114C46 104 70 81 81 50M25 91C21 56 39 27 63 13M51 60C84 60 109 42 121 20"/><path d="M25 91C10 78 9 59 18 45c13 12 17 30 7 46ZM40 74C31 55 38 35 53 27c6 18 1 34-13 47ZM62 53C64 33 78 19 95 17c-4 20-15 31-33 36ZM77 55C96 61 114 51 126 38c-17-4-35 2-49 17ZM38 100C54 104 68 95 75 80c-17-1-30 5-37 20Z"/></g><g fill="currentColor" opacity=".22"><circle cx="63" cy="13" r="3"/><circle cx="121" cy="20" r="4"/><circle cx="142" cy="8" r="3"/></g></svg><svg class="sprig br" viewBox="0 0 150 150" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1"><path d="M8 142C14 82 62 42 142 8M15 114C46 104 70 81 81 50M25 91C21 56 39 27 63 13M51 60C84 60 109 42 121 20"/><path d="M25 91C10 78 9 59 18 45c13 12 17 30 7 46ZM40 74C31 55 38 35 53 27c6 18 1 34-13 47ZM62 53C64 33 78 19 95 17c-4 20-15 31-33 36ZM77 55C96 61 114 51 126 38c-17-4-35 2-49 17ZM38 100C54 104 68 95 75 80c-17-1-30 5-37 20Z"/></g><g fill="currentColor" opacity=".22"><circle cx="63" cy="13" r="3"/><circle cx="121" cy="20" r="4"/><circle cx="142" cy="8" r="3"/></g></svg></div>
   <div class="eyebrow" id="coverEyebrow"></div>
   <div class="who" id="coverNames"></div>
   <div class="env" id="env">

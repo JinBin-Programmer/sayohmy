@@ -177,10 +177,66 @@
 .letter { border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 12px 36px rgba(59,47,42,.08); }
 .heartbtn { box-shadow: 0 8px 22px rgba(59,47,42,.18); }
 </style>
+<style>
+/* 3.0: Keepsake album — archival paper, editorial chapters and photographic rhythm. */
+:root { --paper:#FAF6EF;--paper-2:#EDE4D9;--card:#FFFCF7;--ink:#3B302D;--ink-soft:#74635C;--line:#D8C8BB;--accent:#98616A;--accent-soft:#E9CED0;--gold:#B59A6A; }
+body { background:var(--paper); }
+.cover { background:radial-gradient(ellipse at 50% 25%,var(--card),var(--paper-2) 90%); }
+.cover-frame { position:absolute;inset:clamp(14px,4vw,48px);border:1px solid var(--line);pointer-events:none; }
+.cover-frame::after { content:"";position:absolute;inset:6px;border:1px solid color-mix(in srgb,var(--accent) 25%,transparent); }
+.cover-frame .corner { position:absolute;width:36px;height:36px;color:var(--accent); }
+.cover-frame .corner:nth-child(1){top:8px;left:8px}.cover-frame .corner:nth-child(2){top:8px;right:8px;transform:rotate(90deg)}.cover-frame .corner:nth-child(3){bottom:8px;right:8px;transform:rotate(180deg)}.cover-frame .corner:nth-child(4){bottom:8px;left:8px;transform:rotate(270deg)}
+.ticket { width:min(420px,88vw); filter:drop-shadow(0 18px 30px rgba(68,49,38,.16)); }
+.ticket .main { padding:30px 18px 28px 25px; border-radius:5px 0 0 5px; background:var(--card); }
+.ticket .main::after { inset:8px;border:1px solid var(--line);border-right:0;border-radius:0; }
+.ticket .stub { width:clamp(64px,22vw,100px); background:var(--accent);color:var(--card);border-radius:0 5px 5px 0;border-left:1px dashed var(--card); }
+.ticket .stub .no { color:var(--card); }
+.ticket .kicker { letter-spacing:.18em;font-size:11px; }
+.ticket .title,:root[data-lang="en"] .ticket .title { font-family:var(--serif);font-size:clamp(29px,8vw,44px);font-weight:600;line-height:1.1; margin:16px 0; }
+.ticket .names { font-size:16px;line-height:1.4; }
+.ticket .date { margin-top:10px; }
+.cover .hint,:root[data-lang="en"] .cover .hint { bottom:calc(12vh + env(safe-area-inset-bottom,0px));letter-spacing:.08em;animation:none; }
+.wrap { max-width:760px;padding-inline:24px; }
+.hero.wrap { max-width:860px;min-height:100svh; padding:70px 32px 90px; align-content:center; isolation:isolate; }
+.hero::before { content:"";position:absolute;inset:48px 18px 56px;border:1px solid var(--line);background:var(--card);z-index:-1;box-shadow:0 10px 34px color-mix(in srgb,var(--ink) 6%,transparent); }
+.hero::after { content:"";position:absolute;inset:55px 25px 63px;border:1px solid color-mix(in srgb,var(--accent) 28%,transparent);pointer-events:none;z-index:-1; }
+.hero .names,:root[data-lang="en"] .hero .names { font-family:var(--serif);font-size:clamp(28px,6.5vw,48px);line-height:1.2;color:var(--accent);margin:0 0 30px; }
+.hero .line,:root[data-lang="en"] .hero .line { font-size:clamp(14px,3.8vw,19px);letter-spacing:.03em;font-style:normal; }
+.hero .days { font-size:clamp(78px,23vw,160px);letter-spacing:-.06em;line-height:.95;margin:18px 0 0; }
+.hero .unit,:root[data-lang="en"] .hero .unit { font-family:var(--serif);font-size:25px;letter-spacing:.06em; }
+.hero .ticker { margin:26px 0 0;gap:0; }
+.hero .ticker span { min-width:clamp(48px,15vw,76px);border:0;border-radius:0;background:transparent;box-shadow:none;padding:8px 8px; }
+.hero .ticker span+span { border-left:1px solid var(--line); }
+.hero .ticker b { font-size:30px; }
+.hero .after,:root[data-lang="en"] .hero .after { margin:26px 0 0;font-size:clamp(22px,5vw,30px); }
+.hero .cue { bottom:28px; }
+.tl { padding:30px 0 32px 30px; }
+.tl .rail,.tl .fill { left:7px;width:1px; }
+.tl .rail { background:var(--line); }
+.moment { background:var(--card); border:1px solid var(--line); padding:24px 20px 26px; margin:0 0 28px; box-shadow:0 8px 24px color-mix(in srgb,var(--ink) 5%,transparent); }
+.moment .dot { left:-33px;top:24px; }
+.moment .when { font-size:14px;letter-spacing:.035em; }
+.moment h2,:root[data-lang="en"] .moment h2 { font-family:var(--serif);font-weight:600;font-size:clamp(27px,6vw,39px);line-height:1.16;margin:10px 0 20px; }
+.polaroid { width:100%;padding:8px 8px 38px;border-radius:0;box-shadow:0 4px 18px rgba(50,35,28,.10); }
+.moment.in .polaroid { transform:none; }
+.polaroid::before { display:none; }
+.polaroid .ph { aspect-ratio:4/3; }
+.polaroid .label { bottom:6px; }
+.moment p,:root[data-lang="en"] .moment p { font-size:clamp(16px,4vw,19px);line-height:1.7; }
+.ending.wrap { padding:26px 24px 100px; }
+.letter { border-radius:0;padding:42px 26px 32px;transform:none;background-image:none;box-shadow:0 8px 28px color-mix(in srgb,var(--ink) 8%,transparent); }
+.letter::before { content:"";position:absolute;inset:8px;border:1px solid var(--line);pointer-events:none; }
+.letter h3,:root[data-lang="en"] .letter h3 { font-family:var(--serif);font-weight:600;font-size:clamp(28px,6vw,40px); }
+.letter .body { line-height:1.65; }
+.heartbtn { background:var(--accent);box-shadow:0 8px 24px color-mix(in srgb,var(--accent) 30%,transparent); }
+@media(min-width:680px) { .tl { padding-left:56px; } .tl .rail,.tl .fill { left:16px; } .moment { display:flow-root;padding:32px; } .moment .dot { left:-51px;top:32px; } .moment .polaroid { width:51%;float:left;margin:0 24px 8px 0 !important; } .moment:nth-child(even) .polaroid { float:right;margin:0 0 8px 24px !important; } .moment p { margin:0; } }
+@media(max-width:350px){ .hero.wrap { padding-inline:26px; } .wrap{padding-inline:16px}.moment{padding-inline:12px} }
+</style>
 </head>
 <body class="locked">
 
 <div class="cover" id="cover" role="button" tabindex="0">
+  <div class="cover-frame" aria-hidden="true"><svg class="corner" viewBox="0 0 40 40" aria-hidden="true"><path d="M2 38V2h36M7 30V7h23M7 7c12 2 18 8 19 19C15 25 9 19 7 7Z" fill="none" stroke="currentColor" stroke-width="1"/></svg><svg class="corner" viewBox="0 0 40 40" aria-hidden="true"><path d="M2 38V2h36M7 30V7h23M7 7c12 2 18 8 19 19C15 25 9 19 7 7Z" fill="none" stroke="currentColor" stroke-width="1"/></svg><svg class="corner" viewBox="0 0 40 40" aria-hidden="true"><path d="M2 38V2h36M7 30V7h23M7 7c12 2 18 8 19 19C15 25 9 19 7 7Z" fill="none" stroke="currentColor" stroke-width="1"/></svg><svg class="corner" viewBox="0 0 40 40" aria-hidden="true"><path d="M2 38V2h36M7 30V7h23M7 7c12 2 18 8 19 19C15 25 9 19 7 7Z" fill="none" stroke="currentColor" stroke-width="1"/></svg></div>
   <div class="ticket">
     <div class="main">
       <div class="kicker">Admit two</div>

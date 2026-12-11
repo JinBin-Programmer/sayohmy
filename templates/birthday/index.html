@@ -121,12 +121,57 @@
 .pics figure { border-radius: 5px; box-shadow: 0 8px 22px rgba(91,58,74,.12); }
 .blowAll { border-radius: 12px; min-height: 44px; box-shadow: 0 5px 15px rgba(0,0,0,.12); }
 </style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Noto+Serif+SC:wght@400;600&display=swap">
+<style>
+/* 3.0: Boutique birthday gift — silk ribbon, soft studio light and a card-style finale. */
+:root { --cream:#FBF4ED;--pink:#DFA7B5;--pink-2:#B66B83;--pink-l:#F0CDD6;--mint:#A7C3B8;--ink:#503741;--ink-soft:#80616C;--note-ring:#E8CBD2; }
+body { background:radial-gradient(ellipse at 50% 35%,#FFFCF7 0%,var(--cream) 65%,color-mix(in srgb,var(--pink) 20%,var(--cream))); }
+.gift-frame { position:absolute;inset:clamp(12px,4vw,34px);border:1px solid color-mix(in srgb,var(--pink-2) 27%,transparent);pointer-events:none; }
+.gift-frame::after { content:"";position:absolute;inset:5px;border:1px solid color-mix(in srgb,var(--pink-2) 13%,transparent); }
+.gift-stage-art { position:absolute;width:min(84vw,400px);height:auto;left:50%;top:50%;transform:translate(-50%,-50%);pointer-events:none;color:var(--pink-2);opacity:.45; }
+.for { top:calc(12vh + env(safe-area-inset-top,0px));font-family:"Noto Serif SC","Cormorant Garamond",Georgia,serif;font-size:clamp(24px,6vw,40px);color:var(--ink);padding-inline:25px;overflow-wrap:anywhere; }
+.gift { width:220px;height:210px; }
+.gift .boxb { left:12px;right:12px;height:132px;border-radius:5px 5px 10px 10px;background:linear-gradient(105deg,rgba(255,255,255,.26),transparent 48%,rgba(0,0,0,.1)),linear-gradient(180deg,var(--pink),var(--pink-2));box-shadow:0 24px 35px color-mix(in srgb,var(--ink) 21%,transparent),inset -1px 0 0 rgba(0,0,0,.08); }
+.gift .boxb::before,.gift .lidb::before { width:34px;background:linear-gradient(90deg,color-mix(in srgb,var(--mint) 80%,#63564D),var(--mint) 20%,color-mix(in srgb,var(--mint) 62%,#fff) 48%,var(--mint) 72%,color-mix(in srgb,var(--mint) 78%,#63564D));box-shadow:1px 0 2px rgba(0,0,0,.1); }
+.gift .lidb { bottom:124px;height:44px;border-radius:6px;background:linear-gradient(115deg,var(--pink-l),var(--pink) 80%);box-shadow:0 5px 8px rgba(0,0,0,.12),inset 0 2px 0 rgba(255,255,255,.28); }
+.gift .bow { width:114px;height:58px; }
+.gift .bow::before,.gift .bow::after { width:56px;height:49px;border-width:10px;box-shadow:inset 0 1px 3px rgba(0,0,0,.15),0 2px 3px rgba(0,0,0,.08); }
+.gift.idle { animation:somGiftFloat 4.5s ease-in-out infinite; }
+@keyframes somGiftFloat { 0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)} }
+.giftText { bottom:calc(11vh + env(safe-area-inset-bottom,0px));padding-inline:24px; }
+.giftText b { font-family:"Noto Serif SC","Cormorant Garamond",Georgia,serif;font-size:clamp(26px,7vw,40px);font-weight:600; }
+.giftText span { font-size:14px;line-height:1.5; }
+.dim { background:radial-gradient(ellipse at 50% 43%,rgba(91,58,74,.12),rgba(32,20,28,.83) 74%); }
+.cakeWrap { width:min(84vw,410px,56vh); }
+.cakeWrap svg.cake { filter:drop-shadow(0 20px 20px rgba(0,0,0,.24)); }
+.cakeHint { line-height:1.5; }
+.blowAll { border-radius:10px;min-height:46px;padding-inline:24px;background:#FFF9F1; }
+.party { max-width:820px;margin:0 auto;padding:calc(66px + env(safe-area-inset-top,0px)) 22px calc(60px + env(safe-area-inset-bottom,0px)); }
+.party-heading { position:relative;background:color-mix(in srgb,var(--cream) 32%,#fff);border:1px solid var(--note-ring);padding:clamp(28px,7vw,60px) 18px 32px;box-shadow:0 10px 36px color-mix(in srgb,var(--ink) 6%,transparent); }
+.party-heading::before { content:"";position:absolute;inset:7px;border:1px solid var(--note-ring);pointer-events:none; }
+.party h1 { font-family:"Noto Serif SC","Cormorant Garamond",Georgia,serif;font-weight:600;font-size:clamp(37px,10vw,76px);line-height:1.09;color:var(--ink);letter-spacing:-.025em;text-shadow:none; }
+.party h1 span { animation:none; }
+.party .name { font-family:"Noto Serif SC","Cormorant Garamond",Georgia,serif;font-size:clamp(22px,6vw,37px);font-weight:500;color:var(--pink-2);overflow-wrap:anywhere; }
+.party .name::before,.party .name::after { content:"";display:inline-block;width:22px;height:1px;background:var(--pink-2);vertical-align:middle; }
+.pics { padding:22px 2px 16px;margin:8px 0 0;gap:12px; }
+.pics figure { transform:none;width:min(70vw,280px);padding:7px 7px 0;border-radius:0;border:1px solid var(--note-ring);box-shadow:0 5px 15px rgba(55,35,44,.08); }
+.pics figcaption { font-family:var(--body);font-size:14px;line-height:1.4; }
+.note { max-width:none;border-radius:0;border:1px solid var(--note-ring);padding:30px 26px;box-shadow:0 8px 24px color-mix(in srgb,var(--ink) 6%,transparent); }
+.note::before { width:34px;height:1px;top:14px;background:var(--pink-2);transform:translateX(-50%); }
+.note .sign { font-family:"Cormorant Garamond","Noto Serif SC",Georgia,serif; }
+.again { min-height:44px; }
+@media(min-width:650px){.pics{justify-content:safe center}.note{max-width:660px;margin-inline:auto}.party-heading{padding:60px 32px}.gift{scale:1.15}}
+@media(max-height:620px){.gift{scale:.83}.giftText{bottom:7vh}.for{top:7vh}.gift-stage-art{width:260px}.cakeWrap{width:min(70vw,320px,50vh)}.cakeHint{top:calc(100% + 12px)}}
+@media(prefers-reduced-motion:reduce){.gift.idle{animation:none!important}}
+</style>
 </head>
 <body class="st-gift">
 <div class="balloons" id="balloons" aria-hidden="true"></div>
 <div class="dim" aria-hidden="true"></div>
 
 <section class="scene" id="giftScene">
+  <div class="gift-frame" aria-hidden="true"></div>
+  <svg class="gift-stage-art" viewBox="0 0 360 360" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width=".8"><circle cx="180" cy="180" r="164" opacity=".4"/><circle cx="180" cy="180" r="155" stroke-dasharray="1 6"/><path d="M180 5v16m0 318v16M5 180h16m318 0h16"/><path d="M74 87l4 12 12 4-12 4-4 12-4-12-12-4 12-4ZM282 220l3 9 9 3-9 3-3 9-3-9-9-3 9-3Z"/></g></svg>
   <div class="for" id="for"></div>
   <button class="gift idle" id="gift" type="button"><span class="boxb"></span><span class="lidb"><span class="bow"></span></span></button>
   <div class="giftText"><b id="giftTitle"></b><span id="giftHint"></span></div>
@@ -141,8 +186,8 @@
 </section>
 
 <main class="party" id="party">
-  <h1 id="title"></h1>
-  <div class="name" id="name"></div>
+  <div class="party-heading"><h1 id="title"></h1>
+  <div class="name" id="name"></div></div>
   <div class="pics" id="pics"></div>
   <div class="note"><div id="message"></div><div class="sign" id="sign"></div></div>
   <button class="again" id="again" type="button"></button>

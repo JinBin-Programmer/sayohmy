@@ -126,10 +126,52 @@ h1 { font-weight: 600; text-wrap: balance; }
 .yes .photo { box-shadow: 0 8px 26px rgba(0,0,0,.18); }
 .hint { letter-spacing: .22em; }
 </style>
+<style>
+/* 3.0: Fine jewellery boutique — velvet display cabinet and an editorial proposal. */
+:root { --velvet:#632C43;--velvet-2:#391323;--wine:#200D19;--velvet-l:#885269;--wine-l:#533044;--gold:#E7D2A1;--gold-2:#B39A62;--gold-soft:rgba(231,210,161,.35); }
+body { background:radial-gradient(ellipse 70% 75% at 50% 32%,var(--wine-l,#533044),var(--wine) 68%,#10090E 100%); }
+.jewel-frame { position:fixed;inset:clamp(13px,3vw,34px);pointer-events:none;border:1px solid color-mix(in srgb,var(--gold) 24%,transparent); }
+.jewel-frame::before,.jewel-frame::after { content:"";position:absolute;width:32px;height:32px;border:1px solid var(--gold);opacity:.7; }
+.jewel-frame::before{top:-1px;left:-1px;border-right:0;border-bottom:0}.jewel-frame::after{right:-1px;bottom:-1px;border-left:0;border-top:0}
+.spot { width:100vw;height:100vh;background:radial-gradient(ellipse 35% 60% at 50% 10%,rgba(255,236,200,.18),transparent 78%); }
+.stage { grid-template-rows:minmax(0,1fr) auto;padding-inline:28px; }
+.boxWrap { width:min(270px,70vw);height:270px; }
+.boxWrap::before { content:"";position:absolute;left:-15%;right:-15%;bottom:-14px;height:42px;border-radius:50%;background:rgba(0,0,0,.45);filter:blur(14px);pointer-events:none; }
+.closed .boxWrap { animation:none; }
+.base { border-radius:12px 12px 20px 20px; border:1px solid rgba(255,255,255,.09);background:linear-gradient(110deg,rgba(255,255,255,.12),transparent 32%,rgba(0,0,0,.12) 75%),linear-gradient(180deg,var(--velvet-l),var(--velvet) 45%,var(--velvet-2));box-shadow:0 22px 36px rgba(0,0,0,.42),inset 0 -14px 28px rgba(0,0,0,.24); }
+.base .trim { top:74px;height:1px;opacity:.95; }
+.lid .face,.lid .inside { border-radius:22px 22px 9px 9px; }
+.lid .face { background:repeating-linear-gradient(95deg,rgba(255,255,255,.015) 0 1px,transparent 1px 3px),linear-gradient(160deg,var(--velvet-l),var(--velvet) 58%,var(--velvet-2));box-shadow:inset 0 2px 0 rgba(255,255,255,.18),inset 0 -9px 18px rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.10); }
+.lid .face::before { content:"";position:absolute;inset:9px;border:1px solid color-mix(in srgb,var(--gold) 30%,transparent);border-radius:14px 14px 3px 3px; }
+.lid .face::after { content:"◇";height:auto;top:0;bottom:0;background:none;display:grid;place-items:center;font-size:34px;color:var(--gold);opacity:.82; }
+.lid .inside { background:radial-gradient(ellipse at 50% 60%,#FFF8E9,#CFC0A4); }
+.lid .inside::after { font-size:18px; }
+.ring { width:112px;filter:drop-shadow(0 7px 6px rgba(0,0,0,.24)); }
+.ring .glint { animation-duration:4s; }
+.for,:root[data-lang="en"] .for { top:-20px;font-size:clamp(22px,6vw,34px);line-height:1.2;letter-spacing:.06em;overflow-wrap:anywhere; }
+.hint,:root[data-lang="en"] .hint { bottom:-55px;letter-spacing:.07em;font-size:16px;animation:none; }
+.halo { background:radial-gradient(circle,color-mix(in srgb,var(--gold) 15%,transparent),transparent 68%); }
+.words { width:min(100%,540px);min-height:30vh; }
+.st-cover .words { min-height:12vh; }
+.st-story .story,.st-ask .ask,.st-yes .yes { border-top:1px solid var(--gold-soft);padding:20px 8px 0; }
+.story p,:root[data-lang="en"] .story p { font-size:clamp(22px,5.5vw,34px);line-height:1.5;letter-spacing:0; }
+h1,:root[data-lang="en"] h1 { font-size:clamp(30px,7.7vw,50px);line-height:1.17;font-weight:500;letter-spacing:0; }
+h1 em { text-shadow:none; }
+.btn,:root[data-lang="en"] .btn { background:var(--gold);color:#30211C;border-radius:4px;padding:12px 25px;min-height:48px;box-shadow:none;font-size:clamp(16px,4.5vw,21px); }
+.btn.alt { background:transparent;color:var(--gold); }
+.yes .photo { width:104px;height:132px;border-radius:52px 52px 6px 6px;padding:2px; }
+.yes .photo img { border-radius:inherit; }
+.yes p,:root[data-lang="en"] .yes p { font-size:clamp(15px,4vw,19px);line-height:1.55; }
+.seal { width:86px;height:86px; }
+@media(min-width:850px) and (min-height:620px) { .stage { max-width:1160px;margin:auto;grid-template-columns:1fr 1fr;grid-template-rows:1fr;align-items:center;gap:60px; } .st-cover .stage{grid-template-columns:1fr}.st-cover .words{display:none}.boxWrap{width:300px;height:290px}.st-ask .boxWrap,.st-yes .boxWrap{transform:none}.words{align-content:center;min-height:0}.st-story .story,.st-ask .ask,.st-yes .yes{border-top:0;border-left:1px solid var(--gold-soft);padding:24px 30px} }
+@media(max-height:700px) and (max-width:849px) { .boxWrap{height:225px;transform:scale(.82)} .st-ask .boxWrap{transform:translateY(-2vh) scale(.70)} .st-yes .boxWrap{transform:translateY(-2vh) scale(.52)} .words{min-height:0}.st-yes .yes,.st-ask .ask{padding-top:12px}.yes .photo{width:72px;height:90px;margin-bottom:7px}.seal{width:72px;height:72px}.yes h1{margin-bottom:6px}.yes p{margin-bottom:8px}.stage{padding-bottom:14px} }
+@media(prefers-reduced-motion:reduce){.ring .glint{animation:none!important}}
+</style>
 </head>
 <body class="closed st-cover">
 <div class="dust" id="dust" aria-hidden="true"></div>
 <div class="spot" aria-hidden="true"></div>
+<div class="jewel-frame" aria-hidden="true"></div>
 
 <main class="stage">
   <div class="boxWrap" id="box" role="button" tabindex="0">

@@ -179,16 +179,57 @@ h1 { font-weight: 500; text-wrap: balance; }
 .btn { border-radius: 14px; min-height: 46px; }
 .btn:focus-visible { outline-color: var(--gold); }
 </style>
+<style>
+/* 3.0: Celestial observatory — decorative star map, cinematic stage and love-note reveal. */
+:root { --night-1:#090D20;--night-2:#1C1A37;--night-3:#46304E;--gold:#F0D9AB;--gold-2:#D4B17C;--glass:rgba(19,18,38,.87);--glass-line:rgba(240,217,171,.35); }
+body { background:radial-gradient(ellipse at 50% 27%,color-mix(in srgb,var(--night-3) 65%,transparent),transparent 67%),linear-gradient(165deg,var(--night-1),var(--night-2) 58%,var(--night-3)); }
+.dawn { background:linear-gradient(180deg,#353755 0%,#785C79 34%,#B78492 63%,#E7BC9F 85%,#F5DBB6 100%); }
+.celestial-frame { position:fixed;inset:clamp(12px,3vw,28px);z-index:2;pointer-events:none;border:1px solid color-mix(in srgb,var(--gold) 22%,transparent); }
+.celestial-frame::before,.celestial-frame::after { content:"";position:absolute;width:42px;height:42px;border:1px solid var(--gold);opacity:.55; }
+.celestial-frame::before{top:-1px;left:-1px;border-right:0;border-bottom:0}.celestial-frame::after{bottom:-1px;right:-1px;border-left:0;border-top:0}
+.orbit-art { position:absolute;width:min(77vw,48vh,380px);height:auto;left:50%;top:50%;transform:translate(-50%,-50%);color:var(--gold);pointer-events:none;opacity:.62; }
+.seed { width:138px;height:138px;border-radius:50%;border:1px solid color-mix(in srgb,var(--gold) 60%,transparent);background:radial-gradient(circle,color-mix(in srgb,var(--gold) 14%,transparent),transparent 72%); }
+.seed::before { width:57px;height:57px;animation:seedTurn 18s linear infinite; }
+.seed::after { box-shadow:0 0 45px 16px var(--star-halo,rgba(240,217,171,.25)); }
+.cover .for,:root[data-lang="en"] .cover .for { top:calc(50% - min(32vh,238px));font-size:clamp(24px,6.5vw,40px);letter-spacing:.035em;padding-inline:28px;overflow-wrap:anywhere; }
+.cover .hint,:root[data-lang="en"] .cover .hint { top:auto;bottom:calc(14vh + env(safe-area-inset-bottom,0px));letter-spacing:.06em;animation:none;padding-inline:28px; }
+.toLine,:root[data-lang="en"] .toLine { top:calc(24px + env(safe-area-inset-top,0px));font-size:12px;letter-spacing:.13em;padding-inline:54px;overflow-wrap:anywhere; }
+.intro { padding-inline:clamp(28px,7vw,96px); }
+.intro #introLines { max-width:660px; }
+.intro p,:root[data-lang="en"] .intro p { font-size:clamp(24px,6vw,39px);line-height:1.5;letter-spacing:.025em; }
+.field::before { content:"";position:absolute;inset:2%;border:1px solid color-mix(in srgb,var(--gold) 16%,transparent);border-radius:50%;pointer-events:none;box-shadow:0 0 0 10px color-mix(in srgb,var(--gold) 4%,transparent); }
+.field line { stroke-width:.42; }
+.panel { width:min(90vw,480px);left:50%;right:auto;transform:translateX(-50%);border-top:1px solid var(--glass-line);padding:20px 14px 0; }
+.panel .hint,:root[data-lang="en"] .panel .hint { letter-spacing:.07em; }
+.panel .memory,:root[data-lang="en"] .panel .memory { font-size:clamp(23px,6vw,32px);line-height:1.4;margin:14px auto; }
+.panel .count { letter-spacing:.16em; }
+.card { width:min(88vw,470px); border-radius:4px; border:1px solid var(--glass-line);padding:28px 24px 24px; background:var(--glass);box-shadow:0 22px 60px rgba(0,0,0,.30);max-height:50svh;overflow-y:auto; }
+.card::before { content:"";display:block;width:36px;height:1px;margin:0 auto 18px;background:var(--gold); }
+.eyebrow,:root[data-lang="en"] .eyebrow { letter-spacing:.13em;font-size:11px; }
+h1,:root[data-lang="en"] h1 { font-size:clamp(28px,7.8vw,46px);line-height:1.16;letter-spacing:0;font-weight:600; }
+h1 em,.sub em { text-shadow:none; }
+.sub,:root[data-lang="en"] .sub { font-size:clamp(15px,4vw,19px);line-height:1.55; }
+.row { gap:9px; }
+.btn,:root[data-lang="en"] .btn { font-size:clamp(16px,4.5vw,20px);border-radius:4px;padding:12px 22px;min-height:46px; }
+.btn-yes { background:var(--gold);box-shadow:0 5px 16px rgba(0,0,0,.14); }
+.btn-no { border-color:var(--glass-line); }
+#yes .when { letter-spacing:.12em; }
+@media(min-width:900px){ .card{width:min(40vw,490px);max-height:80svh;padding:44px 36px;} .panel{bottom:7vh;} }
+@media(max-height:620px) and (max-width:899px){ .card{padding:15px 16px;max-height:48svh}.card::before{margin-bottom:8px}.panel{padding-top:10px;bottom:3vh}.panel .memory{margin:8px auto;min-height:2em}.cover .hint{bottom:8vh} } 
+@media(prefers-reduced-motion:reduce){.seed::before,.seed::after{animation:none!important}}
+</style>
 </head>
 <body class="st-cover">
 
 <div class="dawn" aria-hidden="true"></div>
 <canvas id="sky" aria-hidden="true"></canvas>
+<div class="celestial-frame" aria-hidden="true"></div>
 <div class="toLine layer" id="toLine"></div>
 
 <!-- 开场：屏幕中间只有一颗星，碰一下音乐响、星星炸开 -->
 <div class="cover" id="cover">
   <div class="for" id="coverFor"></div>
+  <svg class="orbit-art" viewBox="0 0 300 300" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width=".65"><circle cx="150" cy="150" r="142" opacity=".6"/><circle cx="150" cy="150" r="132" stroke-dasharray="1 7"/><circle cx="150" cy="150" r="104" opacity=".4"/><ellipse cx="150" cy="150" rx="142" ry="55" transform="rotate(-35 150 150)" opacity=".38"/><ellipse cx="150" cy="150" rx="142" ry="55" transform="rotate(35 150 150)" opacity=".38"/><path d="M150 5v12m0 266v12M5 150h12m266 0h12M49 49l8 8m186 186 8 8M49 251l8-8M243 57l8-8"/></g><g fill="currentColor"><path d="M150 2l3 8-3 8-3-8zM150 282l3 8-3 8-3-8z"/><circle cx="49" cy="150" r="2"/><circle cx="251" cy="150" r="2"/><circle cx="150" cy="46" r="2"/><circle cx="150" cy="254" r="2"/></g></svg>
   <button class="seed" id="seed" type="button"></button>
   <div class="hint" id="coverHint"></div>
 </div>

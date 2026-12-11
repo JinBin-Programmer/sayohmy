@@ -119,13 +119,58 @@
 .chip { border-radius: 13px; min-height: 44px; }
 @media(min-width:560px){.phone { box-shadow: 0 0 60px rgba(20,12,35,.24); }} 
 </style>
+<style>
+/* 3.0: Midnight correspondence — a real messaging-inspired experience. */
+:root { --bg1:#241D2D; --bg2:#594050; --me:linear-gradient(145deg,#9A6376,#795064); --accent:#9A6376; --violet:#816A92; --ink:#302831; --soft:#766D79; --phone-bg:#F7F3F2; }
+body { background:radial-gradient(ellipse at 30% 0%,color-mix(in srgb,var(--bg2) 80%,#B89D9E),transparent 65%),var(--bg1); }
+.lock { background:radial-gradient(ellipse at 72% 17%,color-mix(in srgb,var(--bg2) 65%,#C4A4AA),transparent 49%),linear-gradient(155deg,var(--bg1),var(--bg2)); isolation:isolate; padding-top:calc(clamp(42px,10vh,96px) + env(safe-area-inset-top,0px)); }
+.lock-art { position:absolute; inset:0; width:100%; height:100%; z-index:-1; pointer-events:none; opacity:.9; }
+.lock .date { font-weight:600; letter-spacing:.02em; font-size:15px; }
+.lock .clock { font-family:var(--ui); font-weight:400; font-size:clamp(78px,22vw,128px); letter-spacing:-.065em; line-height:1.05; }
+.note { width:min(100%,390px); grid-template-columns:48px minmax(0,1fr); margin-top:clamp(28px,8vh,78px); gap:12px; padding:15px; border:1px solid rgba(255,255,255,.24); border-radius:22px; background:rgba(255,255,255,.17); box-shadow:0 16px 44px rgba(16,12,24,.22); animation:drop .7s cubic-bezier(.2,.8,.2,1) .6s both; }
+.note .app { width:48px;height:48px;border-radius:15px;background:var(--me);border:1px solid rgba(255,255,255,.22); }
+.note .app svg { width:25px;height:25px; }
+.note .top { font-size:11px; letter-spacing:.025em; }
+.note b { font-size:16px; margin:3px 0; }
+.note span.msg { white-space:normal; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; line-height:1.4; }
+.lock .hint { background:rgba(255,255,255,.10); border:1px solid rgba(255,255,255,.22); border-radius:30px; padding:10px 20px; margin-bottom:10px; letter-spacing:.02em; animation:none; }
+.lock .hint::before { display:none; }
+.phone { max-width:560px; background:var(--phone-bg); }
+header { padding:calc(14px + env(safe-area-inset-top,0px)) 20px 14px 56px; background:rgba(255,255,255,.92); border-bottom:1px solid rgba(70,49,66,.10); gap:12px; }
+header .av { width:46px;height:46px; border:2px solid #fff; box-shadow:0 0 0 1px rgba(85,63,76,.15); }
+header b { font-size:16px; line-height:1.4; overflow-wrap:anywhere; }
+header small { color:#42765B; font-weight:600; }
+header .heart { display:grid;place-items:center;width:36px;height:36px;border:1px solid currentColor;border-radius:50%;font-size:17px; }
+.feed { padding:24px 18px 24px; gap:13px; background-image:none; }
+:root[data-wall="plain"] .feed { background-image:none; }
+.day { background:transparent;color:var(--soft);font-size:12px;padding:4px 0; }
+.row .av { width:28px;height:28px; }
+.bub { max-width:80%; padding:12px 14px 9px; font-size:16px; line-height:1.55; border-radius:20px; }
+.from .bub { border:1px solid rgba(68,49,64,.08); border-bottom-left-radius:5px; box-shadow:0 2px 8px rgba(55,42,52,.05); }
+.to .bub { border-bottom-right-radius:5px; box-shadow:0 4px 12px rgba(55,42,52,.10); text-shadow:0 1px 2px rgba(0,0,0,.24); }
+.bub .t { font-size:11px;opacity:.78; }
+.bub.media { padding:5px; }
+.bub.media img,.bub.media video { border-radius:15px; max-width:100%; }
+.bub.ask { background:#FFF8F5; color:#49313E; border:1px solid #D9B8C2; padding:16px; font-size:18px; }
+.sys { background:var(--me); box-shadow:0 5px 14px rgba(48,34,45,.12); }
+.inputbar { padding:14px 16px calc(14px + env(safe-area-inset-bottom,0px)); }
+.fake span { background:var(--phone-bg); border:1px solid rgba(68,49,64,.10); padding:12px 16px; }
+.fake b { background:var(--me); }
+.chip { max-width:none; min-height:48px; border-radius:14px; font-size:15px; }
+.chip.yes { animation:none; box-shadow:0 5px 16px rgba(58,40,53,.17); }
+:root[data-theme="night"] .from .bub { color:#302831; }
+:root[data-theme="night"] .day { color:#C6BDD3; }
+@media(min-width:650px) { .app-shell { padding:24px; } .phone { height:min(100%,900px); border:1px solid rgba(255,255,255,.25); border-radius:32px; box-shadow:0 32px 80px rgba(13,8,20,.35); } .lock .note { max-width:440px; } }
+@media(max-height:530px) { .lock { padding-top:16px; padding-bottom:16px; } .lock .clock { font-size:64px; } .note { margin-top:12px; } }
+</style>
 </head>
 <body>
 <div class="lock" id="lock" role="button" tabindex="0">
+  <svg class="lock-art" viewBox="0 0 390 844" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="somLockSilk" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff" stop-opacity=".15"/><stop offset="1" stop-color="#fff" stop-opacity=".01"/></linearGradient></defs><path d="M-100 710C70 380 270 470 510 120V930H-100Z" fill="url(#somLockSilk)"/><g fill="none" stroke="#fff" stroke-opacity=".12"><path d="M-80 720C90 400 260 470 480 160"/><path d="M-80 745C105 420 280 495 490 185"/><path d="M-80 770C120 440 300 520 500 210"/></g><circle cx="330" cy="735" r="170" fill="none" stroke="#fff" stroke-opacity=".08"/></svg>
   <div class="date" id="date"></div>
   <div class="clock" id="clock"></div>
   <div class="note">
-    <div class="app">💬</div>
+    <div class="app" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M20.5 11.5c0 4.2-3.8 7.4-8.5 7.4-1.1 0-2.1-.2-3.1-.5l-4.4 1.7 1.4-4.1a6.8 6.8 0 0 1-2.4-4.5C3.5 7.3 7.3 4 12 4s8.5 3.3 8.5 7.5Z"/><path d="M8.3 11.2h.1m3.5 0h.1m3.5 0h.1" stroke-width="2.5" stroke-linecap="round"/></svg></div>
     <div><div class="top"><span>Mochi Chat</span><span id="noteNow"></span></div><b id="noteName"></b><span class="msg" id="noteMsg"></span></div>
   </div>
   <div class="hint" id="lockHint"></div>
