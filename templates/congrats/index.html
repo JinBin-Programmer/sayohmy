@@ -108,6 +108,18 @@
   @keyframes toss { 0% { transform: translate(0, 0) rotate(0); } 50% { transform: translate(calc(var(--x) / 2), -88vh) rotate(calc(var(--r) / 2)); } 100% { transform: translate(var(--x), -10vh) rotate(var(--r)); opacity: 0; } }
   @media (prefers-reduced-motion: reduce) { .spot, .open, .medal .disc::after, .banner h1 span, .show > .medal { animation: none !important; } .curtain { transition: none; } }
 </style>
+<style>
+/* Template UI 2.1: local polish, no changes to interactive state or customer content. */
+:where(button,a[href],[role="button"],input,textarea,select):focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+:where(h1,h2,h3) { text-wrap: balance; }
+:where(button,a[href]) { -webkit-tap-highlight-color: transparent; }
+/* Awards-night typography with quieter shadows and a premium plaque. */
+.banner h1 { letter-spacing: -.02em; text-shadow: 0 1px 1px rgba(0,0,0,.18); }
+.bub { border-radius: 9px; box-shadow: 0 5px 16px rgba(0,0,0,.09); }
+.plaque { border-radius: 16px; box-shadow: 0 12px 36px rgba(0,0,0,.12); }
+.end .msg { font-family: var(--body); font-weight: 700; line-height: 1.7; }
+.name { text-wrap: balance; overflow-wrap: anywhere; }
+</style>
 </head>
 <body class="st-cover">
 <section class="cover" id="cover">

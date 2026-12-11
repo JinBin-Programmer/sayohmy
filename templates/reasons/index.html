@@ -67,6 +67,20 @@
   .again:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--ink); }
   @media (prefers-reduced-motion: reduce) { .poster, .tapHint { animation: none; } .card { transition: none; } }
 </style>
+<style>
+/* Template UI 2.1: local polish, no changes to interactive state or customer content. */
+:where(button,a[href],[role="button"],input,textarea,select):focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+:where(h1,h2,h3) { text-wrap: balance; }
+:where(button,a[href]) { -webkit-tap-highlight-color: transparent; }
+/* Designer poster deck: retain graphic colour and bold contrast, reduce heavy borders. */
+.poster { border-width: 2px; border-radius: 15px; box-shadow: 6px 6px 0 var(--ink); }
+.poster h1 { -webkit-text-stroke-width: .8px; letter-spacing: -.025em; }
+.card { border-width: 2px; border-radius: 15px; box-shadow: 5px 5px 0 var(--ink); }
+.card .big { opacity: .12; }
+.card p { line-height: 1.38; }
+.endBox h2 { text-wrap: balance; }
+.again { border-width: 2px; border-radius: 12px; box-shadow: 3px 3px 0 var(--ink); }
+</style>
 </head>
 <body class="st-cover">
 <section class="layer" id="cover" role="button" tabindex="0">

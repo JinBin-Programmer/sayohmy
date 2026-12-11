@@ -73,6 +73,19 @@
   .st-end .jarWrap { transform: translateY(-18vh) scale(.7); transition: transform 1s ease; }
   @media (prefers-reduced-motion: reduce) { .lights circle, .jarWrap .glowIn, .hint, .flyStar svg { animation: none !important; } }
 </style>
+<style>
+/* Template UI 2.1: local polish, no changes to interactive state or customer content. */
+:where(button,a[href],[role="button"],input,textarea,select):focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+:where(h1,h2,h3) { text-wrap: balance; }
+:where(button,a[href]) { -webkit-tap-highlight-color: transparent; }
+/* Candlelit memory jar with a tactile paper note and subtle controls. */
+.head .days { font-variant-numeric: tabular-nums; }
+.note { border-radius: 10px; box-shadow: 0 20px 50px rgba(18,10,24,.25); }
+.note p { line-height: 1.45; }
+.note button { border-radius: 10px; background: #895455; min-height: 44px; }
+.end p { line-height: 1.8; }
+.end button { border-radius: 10px; min-height: 40px; }
+</style>
 </head>
 <body class="st-cover">
 <div class="lights" id="lights" aria-hidden="true"></div>

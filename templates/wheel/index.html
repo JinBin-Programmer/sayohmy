@@ -80,6 +80,20 @@
   .again { margin-top: 16px; font: inherit; font-size: 13px; color: var(--soft); background: none; border: none; text-decoration: underline dotted; cursor: pointer; }
   @media (prefers-reduced-motion: reduce) { .wheel { transition: none; } .lights i, .st-cover .hub, .pop .ticket { animation: none; } }
 </style>
+<style>
+/* Template UI 2.1: local polish, no changes to interactive state or customer content. */
+:where(button,a[href],[role="button"],input,textarea,select):focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+:where(h1,h2,h3) { text-wrap: balance; }
+:where(button,a[href]) { -webkit-tap-highlight-color: transparent; }
+/* Premium prize ticket and a crisp arcade finish; do not alter wheel geometry. */
+h1 { letter-spacing: -.02em; }
+.ticket { border-radius: 12px; box-shadow: 0 20px 48px rgba(0,0,0,.25); }
+.ticket .p { line-height: 1.22; }
+.ticket .v { font-size: 13px; }
+.btn { border-radius: 12px; min-height: 44px; box-shadow: 0 5px 15px rgba(43,29,51,.17); }
+.endBox h2 { text-wrap: balance; }
+.again { border-radius: 10px; min-height: 40px; }
+</style>
 </head>
 <body class="st-cover">
 <section class="layer" id="cover" role="button" tabindex="0">

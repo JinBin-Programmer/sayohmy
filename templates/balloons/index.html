@@ -75,6 +75,20 @@
   .again { margin-top: 22px; font: inherit; font-size: 13px; color: var(--soft); background: rgba(255,255,255,.7); border: none; border-radius: 999px; padding: 8px 16px; cursor: pointer; }
   @media (prefers-reduced-motion: reduce) { .cloud, .balloon, .balloon svg, .starter, .finale h1 span { animation: none !important; } }
 </style>
+<style>
+/* Template UI 2.1: local polish, no changes to interactive state or customer content. */
+:where(button,a[href],[role="button"],input,textarea,select):focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+:where(h1,h2,h3) { text-wrap: balance; }
+:where(button,a[href]) { -webkit-tap-highlight-color: transparent; }
+/* Party illustration stays playful; the wish cards read like boutique stationery. */
+.cover h1 { letter-spacing: -.015em; text-shadow: 0 1px 0 var(--shadow,#fff); }
+.card { border-radius: 20px; border-top-width: 5px; box-shadow: 0 18px 44px rgba(36,65,94,.18); }
+.card p { font-family: var(--body); font-weight: 700; font-size: clamp(19px,5.5vw,25px); line-height: 1.55; }
+.card button { border-radius: 12px; min-height: 44px; background: color-mix(in srgb,var(--c,#ff6f91) 60%,#263247); }
+.finale h1 { letter-spacing: -.025em; text-wrap: balance; }
+.finale .msg { font-family: var(--body); font-size: clamp(17px,4.8vw,21px); line-height: 1.7; }
+.finale .media { border-radius: 15px; }
+</style>
 </head>
 <body class="st-cover">
 <div class="stars" id="stars" aria-hidden="true"></div>

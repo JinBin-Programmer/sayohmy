@@ -99,6 +99,19 @@
   .kept button { font: inherit; font-size: 13px; color: var(--ink-soft); background: none; border: none; text-decoration: underline dotted; cursor: pointer; }
   @media (prefers-reduced-motion: reduce) { .env, .envHint, .seal .ring { animation: none; } .writing .c { transition: none; } }
 </style>
+<style>
+/* Template UI 2.1: local polish, no changes to interactive state or customer content. */
+:where(button,a[href],[role="button"],input,textarea,select):focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+:where(h1,h2,h3) { text-wrap: balance; }
+:where(button,a[href]) { -webkit-tap-highlight-color: transparent; }
+/* Fine stationery: keep the wax seal and handwriting, soften paper elevation. */
+.paper { border-radius: 5px; box-shadow: 0 14px 42px rgba(63,45,30,.13); }
+.writing p { margin-bottom: .9em; }
+.date { opacity: .9; }
+.keep { border-radius: 11px; min-height: 44px; letter-spacing: .06em; box-shadow: 0 6px 16px rgba(0,0,0,.13); }
+.skip { text-underline-offset: 3px; }
+.closing .name { overflow-wrap: anywhere; }
+</style>
 </head>
 <body class="locked st-cover">
 <svg class="flower a" viewBox="0 0 100 140" aria-hidden="true"><path d="M50 140 C 48 100, 54 70, 50 40" stroke="#7d8f69" stroke-width="2" fill="none"/><path d="M50 96 C 36 92, 28 82, 30 74 C 40 76, 48 84, 50 96Z M51 82 C 64 78, 72 68, 70 60 C 60 62, 54 70, 51 82Z" fill="#94a684" opacity=".8"/><g fill="#e2a4b0" opacity=".85"><circle cx="50" cy="30" r="9"/><circle cx="40" cy="38" r="9"/><circle cx="60" cy="38" r="9"/><circle cx="44" cy="22" r="9"/><circle cx="57" cy="22" r="9"/></g><circle cx="50" cy="31" r="5" fill="#d9b25a"/></svg>

@@ -113,6 +113,19 @@
   @media (max-height: 640px) { .boxWrap { transform: scale(.82); } .st-yes .boxWrap { transform: translateY(-10vh) scale(.5); } .yes .photo { width: 90px; height: 112px; } }
   @media (prefers-reduced-motion: reduce) { .dust, .ring .glint, .closed .boxWrap, .hint { animation: none !important; } .lid, .ring { transition-duration: .01s !important; } }
 </style>
+<style>
+/* Template UI 2.1: local polish, no changes to interactive state or customer content. */
+:where(button,a[href],[role="button"],input,textarea,select):focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+:where(h1,h2,h3) { text-wrap: balance; }
+:where(button,a[href]) { -webkit-tap-highlight-color: transparent; }
+/* Velvet jewellery presentation: keep the ring animation and gold detailing. */
+h1 { font-weight: 600; text-wrap: balance; }
+.story p { line-height: 1.7; }
+.yes p { font-size: 15px; line-height: 1.8; }
+.btn { border-radius: 12px; min-height: 46px; }
+.yes .photo { box-shadow: 0 8px 26px rgba(0,0,0,.18); }
+.hint { letter-spacing: .22em; }
+</style>
 </head>
 <body class="closed st-cover">
 <div class="dust" id="dust" aria-hidden="true"></div>

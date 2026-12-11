@@ -97,6 +97,19 @@
   .again { margin-top: 22px; font: inherit; font-size: 13px; color: var(--soft); background: var(--card); border: none; border-radius: 999px; padding: 8px 16px; cursor: pointer; }
   @media (prefers-reduced-motion: reduce) { .fl, .fl .head-g, .stem, .hint, .end h2 span, .rays, .bfly, .bfly *, .tag, .card { animation: none !important; stroke-dashoffset: 0; } }
 </style>
+<style>
+/* Template UI 2.1: local polish, no changes to interactive state or customer content. */
+:where(button,a[href],[role="button"],input,textarea,select):focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+:where(h1,h2,h3) { text-wrap: balance; }
+:where(button,a[href]) { -webkit-tap-highlight-color: transparent; }
+/* Florist-style thank-you card: focus on bouquet and considered stationery. */
+.head h1 { letter-spacing: -.015em; text-wrap: balance; }
+.reason { border-radius: 8px; box-shadow: 0 8px 22px rgba(74,42,53,.11); }
+.btn { border-radius: 12px; min-height: 44px; box-shadow: 0 6px 18px rgba(74,42,53,.15); }
+.card { border-radius: 10px; box-shadow: 0 16px 40px rgba(74,42,53,.14); }
+.end .msg { line-height: 1.7; }
+.again { border-radius: 10px; min-height: 40px; }
+</style>
 </head>
 <body class="st-cover">
 <div class="rays" aria-hidden="true"></div>

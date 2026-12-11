@@ -147,6 +147,23 @@
   .host b { display: block; margin-top: 4px; font-family: var(--display); font-size: 26px; color: var(--ink); }
   @media (prefers-reduced-motion: reduce) { .burst, .art, .num, .tap, .bunting .flag { animation: none !important; } section { transition: none; } }
 </style>
+<style>
+/* Template UI 2.1: local polish, no changes to interactive state or customer content. */
+:where(button,a[href],[role="button"],input,textarea,select):focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+:where(h1,h2,h3) { text-wrap: balance; }
+:where(button,a[href]) { -webkit-tap-highlight-color: transparent; }
+/* Boutique event ticket and polished RSVP controls, keep playful party artwork. */
+.ticket { border-radius: 15px; box-shadow: 0 13px 34px rgba(59,46,74,.12); }
+.tmain h1 { letter-spacing: -.02em; text-wrap: balance; }
+.tiles div { border-radius: 10px; }
+.count b { font-variant-numeric: tabular-nums; }
+.sticker { border-width: 1.5px; border-radius: 15px; box-shadow: 0 8px 24px rgba(59,46,74,.09); }
+.rsvpCard { border: 1px solid var(--line); border-radius: 18px; box-shadow: 0 12px 32px rgba(59,46,74,.10); }
+.btn,.pick button,.send { border-radius: 11px; }
+.btn { border-width: 1px; min-height: 42px; }
+.send { min-height: 44px; box-shadow: 0 5px 14px rgba(59,46,74,.14); }
+.rsvpForm textarea { border-radius: 10px; }
+</style>
 </head>
 <body class="locked">
 

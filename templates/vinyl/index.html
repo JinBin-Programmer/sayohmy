@@ -99,6 +99,19 @@
   .sign { font-family: var(--title); font-size: 20px; color: var(--soft); margin-top: 8px; }
   @media (prefers-reduced-motion: reduce) { .playing .disc, .tap { animation: none !important; } }
 </style>
+<style>
+/* Template UI 2.1: local polish, no changes to interactive state or customer content. */
+:where(button,a[href],[role="button"],input,textarea,select):focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+:where(h1,h2,h3) { text-wrap: balance; }
+:where(button,a[href]) { -webkit-tap-highlight-color: transparent; }
+/* Audiophile-inspired player: subtle depth, precise typography and music controls. */
+.deck { border-radius: 14px; box-shadow: 0 15px 38px rgba(0,0,0,.25); }
+.sleeve { border-radius: 4px; }
+.ttl { letter-spacing: -.01em; text-wrap: balance; }
+.lyrics { line-height: 1.7; }
+.ctrl button { box-shadow: 0 3px 12px rgba(0,0,0,.16); }
+.bar { height: 4px; }
+</style>
 </head>
 <body class="st-cover">
 <main class="stage" id="stage">

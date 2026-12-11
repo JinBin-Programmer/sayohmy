@@ -104,6 +104,19 @@
   .fin button { justify-self: center; font: inherit; font-size: 13px; letter-spacing: .2em; color: var(--ink-soft); background: none; border: 1px solid rgba(245,239,230,.35); border-radius: 999px; padding: 9px 20px; cursor: pointer; }
   @media (prefers-reduced-motion: reduce) { .grain, .playHint { animation: none; } .slide.on .ph { animation: none; } .roll { animation-duration: .01s !important; } }
 </style>
+<style>
+/* Template UI 2.1: local polish, no changes to interactive state or customer content. */
+:where(button,a[href],[role="button"],input,textarea,select):focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+:where(h1,h2,h3) { text-wrap: balance; }
+:where(button,a[href]) { -webkit-tap-highlight-color: transparent; }
+/* Film-title editorial: maintain full-bleed media and chapter timing. */
+.film { letter-spacing: .035em; text-shadow: 0 2px 24px rgba(232,196,138,.2); }
+.slide .txt { padding-inline: clamp(20px,5vw,48px); }
+.slide h2 { letter-spacing: -.018em; line-height: 1.12; }
+.slide p { line-height: 1.7; text-shadow: 0 1px 6px rgba(0,0,0,.45); }
+.bars { gap: 5px; }
+.fin button { border-radius: 10px; min-height: 44px; letter-spacing: .1em; }
+</style>
 </head>
 <body class="st-cover">
 <div class="grain" aria-hidden="true"></div>

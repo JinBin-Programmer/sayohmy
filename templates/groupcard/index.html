@@ -106,6 +106,20 @@
   .done .row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
   @media (prefers-reduced-motion: reduce) { .st-cover .front, .hint, .note.new { animation: none; } .front { transition: none; } }
 </style>
+<style>
+/* Template UI 2.1: local polish, no changes to interactive state or customer content. */
+:where(button,a[href],[role="button"],input,textarea,select):focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+:where(h1,h2,h3) { text-wrap: balance; }
+:where(button,a[href]) { -webkit-tap-highlight-color: transparent; }
+/* Premium group greeting booklet, paper texture feel and legible guest notes. */
+.front { box-shadow: 0 12px 30px rgba(45,34,48,.18); }
+.front h1 { letter-spacing: -.02em; line-height: 1.09; }
+.note { border: 1px solid rgba(45,34,48,.08); border-radius: 8px; box-shadow: 0 5px 14px rgba(45,34,48,.08); }
+.note p { line-height: 1.45; }
+.form textarea { border-radius: 11px; line-height: 1.45; }
+.send { border-radius: 13px; box-shadow: 0 5px 14px rgba(45,34,48,.15); }
+.ghost { border-radius: 10px; }
+</style>
 </head>
 <body class="st-cover">
 <section class="layer" id="cover">

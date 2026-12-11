@@ -101,6 +101,20 @@
   .end button { margin-top: 8px; font: inherit; font-size: 12px; font-weight: 700; color: var(--soft); background: none; border: 1px solid currentColor; border-radius: 999px; padding: 6px 14px; cursor: pointer; }
   @media (prefers-reduced-motion: reduce) { .cam .btn, .hint { animation: none !important; } }
 </style>
+<style>
+/* Template UI 2.1: local polish, no changes to interactive state or customer content. */
+:where(button,a[href],[role="button"],input,textarea,select):focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+:where(h1,h2,h3) { text-wrap: balance; }
+:where(button,a[href]) { -webkit-tap-highlight-color: transparent; }
+/* Analogue camera gallery: quiet paper edges, photo-led captions and soft shadows. */
+.mini { border-radius: 3px; box-shadow: 0 5px 12px rgba(0,0,0,.17); }
+.card { border-radius: 5px; box-shadow: 0 22px 48px rgba(0,0,0,.30); }
+.card .cap { line-height: 1.28; }
+.card .when { font-variant-numeric: tabular-nums; }
+.actions button { border-radius: 12px; min-height: 44px; box-shadow: 0 5px 15px rgba(0,0,0,.16); }
+.end p { line-height: 1.8; }
+.end button { border-radius: 10px; min-height: 40px; }
+</style>
 </head>
 <body class="st-cover">
 <div class="flashFx" id="flashFx"></div>

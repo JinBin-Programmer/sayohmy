@@ -109,6 +109,18 @@
   .again { margin-top: 26px; font: inherit; font-size: 13px; color: var(--ink-soft); background: none; border: none; text-decoration: underline dotted; text-underline-offset: 3px; cursor: pointer; }
   @media (prefers-reduced-motion: reduce) { .gift.idle, .flame, .party h1 span, .balloon { animation: none !important; } }
 </style>
+<style>
+/* Template UI 2.1: local polish, no changes to interactive state or customer content. */
+:where(button,a[href],[role="button"],input,textarea,select):focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+:where(h1,h2,h3) { text-wrap: balance; }
+:where(button,a[href]) { -webkit-tap-highlight-color: transparent; }
+/* Boutique party: keep the gift/cake art, simplify the type and message surfaces. */
+.giftText b { letter-spacing: -.015em; }
+.party h1 { font-size: clamp(40px,12vw,68px); letter-spacing: -.025em; text-shadow: 0 2px 0 #fff; }
+.note { border-radius: 18px; border: 1px solid var(--note-ring,#ffe0ea); box-shadow: 0 10px 30px rgba(91,58,74,.10); }
+.pics figure { border-radius: 5px; box-shadow: 0 8px 22px rgba(91,58,74,.12); }
+.blowAll { border-radius: 12px; min-height: 44px; box-shadow: 0 5px 15px rgba(0,0,0,.12); }
+</style>
 </head>
 <body class="st-gift">
 <div class="balloons" id="balloons" aria-hidden="true"></div>

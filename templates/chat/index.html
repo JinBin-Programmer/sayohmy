@@ -102,6 +102,23 @@
   .skipHint { position: absolute; left: 50%; bottom: 76px; transform: translateX(-50%); font-size: 11px; color: var(--soft); background: rgba(255,255,255,.85); border-radius: 999px; padding: 4px 10px; pointer-events: none; transition: opacity .4s; }
   @media (prefers-reduced-motion: reduce) { .note, .lock .hint, .row, .typing i, .chip.yes, .sys, .sticker { animation: none !important; } }
 </style>
+<style>
+/* Template UI 2.1: local polish, no changes to interactive state or customer content. */
+:where(button,a[href],[role="button"],input,textarea,select):focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+:where(h1,h2,h3) { text-wrap: balance; }
+:where(button,a[href]) { -webkit-tap-highlight-color: transparent; }
+/* Modern messenger: message rhythm, subtle borders and compact reply controls. */
+.note { border-radius: 16px; box-shadow: 0 10px 28px rgba(25,18,42,.16); }
+.lock .clock { font-variant-numeric: tabular-nums; letter-spacing: -.045em; }
+.feed { gap: 10px; padding-inline: 14px; }
+.bub { line-height: 1.55; border-radius: 16px; }
+.from .bub { box-shadow: 0 1px 4px rgba(43,34,64,.07); }
+.to .bub { text-shadow: 0 1px 2px rgba(43,34,64,.25); }
+.bub .t { font-variant-numeric: tabular-nums; }
+.inputbar { border-top-color: rgba(43,34,64,.10); }
+.chip { border-radius: 13px; min-height: 44px; }
+@media(min-width:560px){.phone { box-shadow: 0 0 60px rgba(20,12,35,.24); }} 
+</style>
 </head>
 <body>
 <div class="lock" id="lock" role="button" tabindex="0">

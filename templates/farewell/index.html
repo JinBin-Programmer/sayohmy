@@ -97,6 +97,20 @@
   @keyframes fly { from { offset-distance: 0%; } to { offset-distance: 100%; } }
   @media (prefers-reduced-motion: reduce) { .front .plane, .more, .finale h1 span { animation: none !important; } .note { opacity: 1; translate: none; } }
 </style>
+<style>
+/* Template UI 2.1: local polish, no changes to interactive state or customer content. */
+:where(button,a[href],[role="button"],input,textarea,select):focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+:where(h1,h2,h3) { text-wrap: balance; }
+:where(button,a[href]) { -webkit-tap-highlight-color: transparent; }
+/* Keep the corkboard and sticky notes; improve stationery detail and readability. */
+.board header h1 { text-shadow: none; text-wrap: balance; }
+.note { border-radius: 3px 3px 8px 3px; box-shadow: 0 6px 15px rgba(58,42,28,.15); }
+.note .txt { line-height: 1.4; }
+.big { border-radius: 12px; box-shadow: 0 20px 48px rgba(0,0,0,.25); }
+.big .txt { line-height: 1.5; }
+.big button { min-height: 44px; border-radius: 11px; }
+.finale .polaroid { border-radius: 5px; box-shadow: 0 12px 30px rgba(0,0,0,.20); }
+</style>
 </head>
 <body class="st-cover">
 <div class="board-bg" aria-hidden="true"></div>

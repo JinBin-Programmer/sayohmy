@@ -104,6 +104,20 @@
   .reveal.in { opacity: 1; transform: none; }
   @media (prefers-reduced-motion: reduce) { .env, .cover .hint { animation: none; } .flap b.tick { animation: none; } .reveal { transition: none; } }
 </style>
+<style>
+/* Template UI 2.1: local polish, no changes to interactive state or customer content. */
+:where(button,a[href],[role="button"],input,textarea,select):focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+:where(h1,h2,h3) { text-wrap: balance; }
+:where(button,a[href]) { -webkit-tap-highlight-color: transparent; }
+/* Airport editorial: crisp itinerary, legible city codes and elegant airmail. */
+.airmail { border-radius: 10px; box-shadow: 0 10px 28px rgba(60,40,10,.12); }
+.pass { border-radius: 12px; box-shadow: 0 12px 32px rgba(60,40,10,.12); }
+.route .city b { font-size: clamp(20px,6.8vw,30px); letter-spacing: .015em; overflow-wrap: anywhere; }
+.flap b { font-variant-numeric: tabular-nums; border-radius: 6px; }
+.clock .time { font-variant-numeric: tabular-nums; }
+.letter p { line-height: 1.55; }
+.missBtn { border-radius: 11px; min-height: 44px; box-shadow: 0 7px 18px rgba(60,40,10,.16); }
+</style>
 </head>
 <body class="locked">
 
