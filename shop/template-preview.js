@@ -46,6 +46,11 @@
     let stage = first;
     frame.addEventListener('load', () => {
       if (current !== token) return;
+      // An iframe load event also fires for browser/server error pages.
+      try {
+        const J=frame.contentWindow.JTS;
+        if(!J?.fields||J.schema?.id!==card.dataset.tpl||J.preview?.step!==stage)return;
+      } catch { return; }
       card.classList.add('is-preview-ready');
       fit();
       if (stage === 'cover' && highlight !== 'cover' && !reduced.matches) {

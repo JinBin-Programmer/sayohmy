@@ -1,13 +1,13 @@
 // Capture genuine screenshots from the local source tree using a fresh, muted headless Chrome.
 // Requires Node.js 22+ and Google Chrome. No npm dependencies or personal browser session.
-import http from 'node:http';
+import { localServer, verifyTemplateFiles } from '../lib/local-server.mjs';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
-const ROOT = fileURLToPath(new URL('../..', import.meta.url));
+const ROOT = path.resolve(fileURLToPath(new URL('../..', import.meta.url)));
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const args = process.argv.slice(2);
 const langArg = args.find(a => a.startsWith('--lang='))?.slice(7);
@@ -23,15 +23,9 @@ const ids = [...fs.readFileSync(path.join(ROOT,'templates/registry.js'),'utf8').
 if (idArg && !ids.includes(idArg)) { console.error('Unknown template: '+idArg); process.exit(2); }
 const selected = idArg ? [idArg] : ids;
 if (typeof WebSocket !== 'function') { console.error('Node.js 22+ is required.'); process.exit(2); }
-const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.mp4': 'video/mp4', '.webp': 'image/webp' };
-const server = http.createServer((req, res) => {
-  const p = path.join(ROOT, decodeURIComponent(new URL(req.url, 'http://x').pathname));
-  if (!p.startsWith(ROOT + path.sep) || !fs.existsSync(p) || fs.statSync(p).isDirectory()) { res.writeHead(404); res.end(); return; }
-  res.writeHead(200, { 'content-type': TYPES[path.extname(p)] || 'application/octet-stream' });
-  fs.createReadStream(p).pipe(res);
-});
-await new Promise((r) => server.listen(0, '127.0.0.1', r));
-const BASE = 'http://127.0.0.1:' + server.address().port;
+const {server,base:BASE} = await localServer(ROOT);
+try { await verifyTemplateFiles(BASE,selected); console.log('Verified local HTTP server: '+selected.length+' templates'); }
+catch(e){console.error('Capture aborted: '+e.message);await new Promise(r=>server.close(r));process.exit(1)}
 
 // ---- 2) 开一个看不见的 Chrome，用 DevTools 协议控制 ----
 const CHROME = process.env.CHROME || ['/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', '/usr/bin/google-chrome', '/usr/bin/chromium', '/usr/bin/chromium-browser'].find((p) => fs.existsSync(p));
@@ -64,18 +58,29 @@ async function openPage(url, before) {
   const { targetId } = await send('Target.createTarget', { url: 'about:blank' });
   const { sessionId } = await send('Target.attachToTarget', { targetId, flatten: true });
   const errors = [];
-  const on = (m) => { if (m.sessionId === sessionId && m.method === 'Runtime.exceptionThrown') errors.push((m.params.exceptionDetails.exception?.description || m.params.exceptionDetails.text || '').split('\n')[0]); };
+  let status = null;
+  const on = (m) => {
+    if (m.sessionId !== sessionId) return;
+    if (m.method === 'Runtime.exceptionThrown') errors.push((m.params.exceptionDetails.exception?.description || m.params.exceptionDetails.text || '').split('\n')[0]);
+    if (m.method === 'Network.responseReceived' && m.params.type === 'Document' && m.params.response.url === url) status = m.params.response.status;
+  };
   listeners.push(on);
+  await send('Network.enable', {}, sessionId);
   await send('Runtime.enable', {}, sessionId);
   await send('Page.enable', {}, sessionId);
   await send('Emulation.setDeviceMetricsOverride', { width: 390, height: 760, deviceScaleFactor: 1, mobile: true }, sessionId);
   if (before) await send('Page.addScriptToEvaluateOnNewDocument', { source: before }, sessionId);
-  await send('Page.navigate', { url }, sessionId);
+  const navigation = await send('Page.navigate', { url }, sessionId);
+  if(navigation.errorText)errors.push(navigation.errorText);
   await sleep(1800);
-  const evaluate = async (expr) => (await send('Runtime.evaluate', { expression: expr, returnByValue: true, awaitPromise: true }, sessionId)).result.value;
+  const evaluate = async (expr) => {
+    const r=await send('Runtime.evaluate',{expression:expr,returnByValue:true,awaitPromise:true},sessionId);
+    if(r.exceptionDetails)throw Error(r.exceptionDetails.exception?.description||r.exceptionDetails.text);
+    return r.result.value;
+  };
   const close = async () => { listeners.splice(listeners.indexOf(on), 1); await send('Target.closeTarget', { targetId }); };
   const capture = async () => (await send('Page.captureScreenshot',{format:'jpeg',quality:88,fromSurface:true,captureBeyondViewport:false},sessionId)).data;
-  return { evaluate, errors, close, capture };
+  return { evaluate, errors, close, capture, status:()=>status };
 }
 
 
@@ -83,7 +88,7 @@ const failures = [];
 let captured = 0;
 try {
   for (const lang of langs) {
-    const out = path.join(ROOT,'shop','thumbs-v3',lang);
+    const out = path.join(ROOT,'shop','thumbs-v3-verified',lang);
     fs.mkdirSync(out,{recursive:true});
     for (const id of selected) {
       let p;
@@ -93,8 +98,10 @@ try {
           'window.addEventListener("DOMContentLoaded",()=>{document.querySelectorAll("audio,video").forEach(el=>el.muted=true)})');
         await p.evaluate('Promise.race([document.fonts.ready.then(()=>true),new Promise(r=>setTimeout(()=>r(false),5000))])');
         await sleep(800);
-        const state = await p.evaluate('({ready:document.readyState, text:document.body?.innerText.trim().length || 0, width:innerWidth, height:innerHeight})');
-        if (p.errors.length || !state?.text || state.ready === 'loading') throw new Error(p.errors[0] || 'Page did not finish rendering');
+        const state = await p.evaluate('({ready:document.readyState,text:document.body?.innerText.trim().length||0,url:location.href,id:window.JTS?.schema?.id,locale:window.JTS?.locale,step:window.JTS?.preview?.step,initialized:!!window.JTS?.fields,width:innerWidth,height:innerHeight})');
+        if(p.status()!==200)throw Error('Document HTTP '+p.status());
+        if(p.errors.length)throw Error(p.errors[0]);
+        if(!state?.text||state.ready==='loading'||state.id!==id||state.locale!==lang||state.step!==step||!state.initialized||!state.url.startsWith(BASE+'/templates/'+id+'/index.html?'))throw Error('Wrong or uninitialized template: '+JSON.stringify(state));
         const buf = Buffer.from(await p.capture(),'base64');
         if (buf.length < 1000 || buf[0] !== 255 || buf[1] !== 216) throw new Error('Invalid JPEG screenshot');
         const file = path.join(out,id+'.jpg'), tmp = file+'.tmp';
@@ -111,6 +118,6 @@ try {
   ws.close(); chrome.kill(); server.close();
   try { fs.rmSync(profile,{recursive:true,force:true}); } catch(e) {}
 }
-console.log('\nCaptured '+captured+' / '+(langs.length*selected.length)+' previews in shop/thumbs-v3/.');
+console.log('\nCaptured '+captured+' / '+(langs.length*selected.length)+' previews in shop/thumbs-v3-verified/.');
 if(failures.length) console.error(failures.join('\n'));
 process.exit(failures.length ? 1 : 0);
