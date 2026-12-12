@@ -1,0 +1,27 @@
+/* Premium storefront: actual portrait screenshot, live scene on hover, tap on touch. */
+html[data-som-ui="shop"] .tpl .sw.som-preview { overflow:hidden; isolation:isolate; display:block; padding:0; aspect-ratio:4/3; border-radius:15px; transform:none; }
+html[data-som-ui="shop"] .tpl:hover .sw.som-preview { transform:none; }
+.som-preview::before { content:""; position:absolute; inset:0; background:linear-gradient(135deg,rgba(255,255,255,.12),rgba(20,10,25,.16)); pointer-events:none; }
+.som-preview .som-preview-window { position:absolute; top:9px; bottom:9px; left:50%; transform:translateX(-50%); aspect-ratio:390/760; overflow:hidden; border-radius:9px; background:#faf5f0; box-shadow:0 7px 24px rgba(20,10,25,.22),0 0 0 1px rgba(255,255,255,.55); transition:left .28s ease; }
+.som-preview-poster { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; opacity:0; z-index:1; }
+.has-new-poster .som-preview-poster { opacity:1; }
+.som-preview-placeholder { position:absolute; inset:0; display:grid; place-content:center; gap:8px; padding:12px; text-align:center; color:#6c4652; background:radial-gradient(ellipse at top,#fffdf9,#eee0dc); font-family:"Cormorant Garamond",Georgia,serif; font-size:clamp(13px,1.8vw,22px); line-height:1.15; overflow-wrap:anywhere; }
+.som-preview-placeholder svg { width:32px; height:32px; margin:auto; color:#98616a; }
+.has-new-poster .som-preview-placeholder { visibility:hidden; }
+.som-preview-frame { position:absolute; inset:0 auto auto 0; width:390px; height:760px; transform-origin:0 0; border:0; pointer-events:none; z-index:2; opacity:0; background:#fffaf4; }
+.is-preview-ready .som-preview-frame { opacity:1; }
+.som-preview .som-preview-info { position:absolute; left:50%; right:10px; top:40px; bottom:10px; display:flex; flex-direction:column; justify-content:center; gap:8px; padding:10px; background:rgba(255,253,249,.96); border:1px solid #e7d8d7; border-radius:8px; color:#392c32; opacity:0; transform:translateX(7px); visibility:hidden; transition:opacity .2s ease,transform .2s ease; }
+.som-preview-info strong { font-family:"Cormorant Garamond",Georgia,serif; font-weight:600; font-size:clamp(16px,1.7vw,22px); line-height:1.12; overflow-wrap:anywhere; }
+.som-preview-info span { font-size:12px; line-height:1.45; overflow:auto; scrollbar-width:thin; }
+.som-preview-info small { font-size:11px; color:#77545e; font-weight:700; }
+.is-previewing .som-preview-window { left:25%; }
+.is-previewing .som-preview-info { opacity:1; visibility:visible; transform:none; }
+html[data-som-ui="shop"] .tpl .som-preview > b { z-index:3; top:9px; left:9px; max-width:calc(100% - 100px); font-size:11px; padding:4px 8px; }
+html[data-som-ui="shop"] .tpl .som-preview > i { position:absolute; right:9px; bottom:9px; z-index:3; font-size:11px; padding:4px 8px; }
+.is-previewing .som-preview > i { display:none; }
+.som-preview-toggle { position:absolute; top:9px; right:9px; z-index:4; display:flex; align-items:center; gap:5px; max-width:48%; padding:6px 9px; border:1px solid rgba(255,255,255,.7); border-radius:999px; background:#fffdf9; color:#573740; font:700 11px/1.2 var(--ui); cursor:pointer; }
+.som-preview-toggle svg { width:12px; height:12px; flex:none; }
+.som-preview-toggle[aria-pressed="true"] { background:#573740; color:#fff; }
+.som-preview-toggle:focus-visible { outline:2px solid #573740; outline-offset:3px; }
+@media(max-width:480px) { .som-preview .som-preview-info { padding:8px; } .som-preview-info strong { font-size:18px; } .som-preview-info span { font-size:12px; } }
+@media(prefers-reduced-motion:reduce) { .som-preview-window,.som-preview-info { transition:none!important; } }
