@@ -89,15 +89,52 @@
 .finale .msg { font-family: var(--body); font-size: clamp(17px,4.8vw,21px); line-height: 1.7; }
 .finale .media { border-radius: 15px; }
 </style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&amp;family=Noto+Serif+SC:wght@400;600&amp;display=swap">
+<style>
+/* Premium 3.0 D — dreamy illustrated sky, boutique balloon wishes and greeting suite */
+body{background:var(--sky,linear-gradient(180deg,#B7D3E4,#DCE7ED 50%,#F8EDE4))}
+.balloon-frame{position:fixed;inset:clamp(12px,3vw,32px);border:1px solid color-mix(in srgb,var(--ink) 18%,transparent);pointer-events:none;z-index:1}
+.sun{width:75px;height:75px;opacity:.8;box-shadow:0 0 42px 12px var(--sun-glow,rgba(255,215,106,.35))}
+.cloud{opacity:.55}
+.hills{opacity:.72}
+.cover>.wish-cover{width:min(100%,520px);padding:30px 22px;background:color-mix(in srgb,#FFFCF6 89%,transparent);color:#344554;border:1px solid rgba(55,75,95,.15);box-shadow:0 15px 40px rgba(36,65,94,.11);position:relative}
+.wish-cover::before{content:"";position:absolute;inset:6px;border:1px solid rgba(55,75,95,.1);pointer-events:none}
+:root[data-theme="night"] .cover>.wish-cover{background:rgba(25,29,52,.88);color:var(--ink);border-color:rgba(255,255,255,.22)}
+.cover h1,.finale h1,.finale .name{font-family:"Cormorant Garamond","Noto Serif SC",Georgia,serif;font-weight:600}
+.cover h1{font-size:clamp(32px,8vw,52px);line-height:1.12;text-shadow:none}
+.cover p{line-height:1.6;margin:12px 0 18px;color:inherit;opacity:.8}
+.starter{width:min(40vw,150px,25vh);animation:bob 4.5s ease-in-out infinite}
+.starter svg,.balloon svg{filter:drop-shadow(0 6px 8px rgba(36,65,94,.12))}
+.starter span{font:700 13px/1.4 var(--body);letter-spacing:.035em;color:inherit;padding:8px 0}
+.left{font-weight:600;letter-spacing:.03em;font-size:14px}
+.modal{background:rgba(29,38,51,.65);backdrop-filter:blur(7px)}
+.card{width:min(100%,490px);border-radius:3px;border:1px solid color-mix(in srgb,var(--c) 55%,#fff);padding:30px 24px 24px;box-shadow:0 20px 50px rgba(29,38,51,.22)}
+.card::before{content:"";display:block;width:36px;height:2px;margin:0 auto 18px;background:var(--c)}
+.card .num{font:700 12px/1.4 var(--body);letter-spacing:.12em;color:color-mix(in srgb,var(--c) 58%,#344554)}
+.card .media img,.card .media video{border-radius:2px}
+.card p{font-family:"Cormorant Garamond","Noto Serif SC",Georgia,serif;font-weight:600;font-size:clamp(26px,7vw,36px);line-height:1.3}
+.card button{border-radius:4px;background:color-mix(in srgb,var(--c) 60%,#344554);min-height:46px;font-weight:600}
+.finale{max-width:790px;margin:auto;padding:calc(56px + env(safe-area-inset-top,0px)) 24px 60px}
+.wish-heading{padding:35px 20px;border:1px solid rgba(55,75,95,.15);background:rgba(255,252,246,.88);color:#344554}
+.finale h1{font-size:clamp(40px,11vw,76px);line-height:1.08;text-shadow:none;color:#9E5973}
+.finale .name{font-size:clamp(28px,7vw,44px);line-height:1.2;overflow-wrap:anywhere}
+.finale .media{max-width:520px;transform:none;border-radius:0;padding:7px;box-shadow:0 8px 22px rgba(36,65,94,.13)}
+.finale .media img,.finale .media video{border-radius:0}
+.finale .msg{max-width:560px;background:rgba(255,252,246,.9);border:1px solid rgba(55,75,95,.14);color:#344554;padding:28px 22px;font:400 clamp(16px,4.5vw,20px)/1.75 var(--body)}
+.again{min-height:44px;border-radius:3px;color:#344554;background:#FFFCF6;border:1px solid rgba(55,75,95,.2)}
+@media(max-height:560px){.cover>.wish-cover{padding:18px 14px}.cover h1{font-size:29px}.cover p{margin:8px 0}.starter{width:min(32vw,100px,22vh)}.card{padding:18px}.card p{font-size:24px}}
+@media(prefers-reduced-motion:reduce){.starter,.cloud,.balloon:not(.pop) svg{animation:none!important}}
+</style>
 </head>
 <body class="st-cover">
+<div class="balloon-frame" aria-hidden="true"></div>
 <div class="stars" id="stars" aria-hidden="true"></div>
 <div class="sun" aria-hidden="true"></div>
 <div id="clouds" aria-hidden="true"></div>
 <div class="hills" aria-hidden="true"></div>
 
 <section class="scene cover" id="cover">
-  <div>
+  <div class="wish-cover">
     <h1 id="intro"></h1>
     <p id="forLine"></p>
     <button class="starter" id="starter" type="button"><span id="startLabel"></span></button>
@@ -110,8 +147,10 @@
 <div class="modal" id="modal"><div class="card" id="card"><div class="num" id="num"></div><div class="media" id="cardMedia"></div><p id="cardText"></p><button type="button" id="cardNext"></button></div></div>
 
 <main class="finale" id="finale">
+  <div class="wish-heading">
   <h1 id="title"></h1>
   <div class="name" id="name"></div>
+  </div>
   <div class="media" id="finalMedia" hidden></div>
   <div class="msg" id="msg"></div>
   <div class="sign" id="sign"></div>

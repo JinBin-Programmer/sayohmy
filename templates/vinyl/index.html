@@ -112,11 +112,46 @@
 .ctrl button { box-shadow: 0 3px 12px rgba(0,0,0,.16); }
 .bar { height: 4px; }
 </style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&amp;family=Noto+Serif+SC:wght@400;600&amp;display=swap">
+<style>
+/* Premium 3.0 D — record shop sleeve, brushed turntable and listening room */
+.vinyl-frame{position:fixed;inset:clamp(10px,3vw,30px);border:1px solid color-mix(in srgb,var(--ink) 16%,transparent);pointer-events:none}
+.cover{gap:24px}
+.pack{width:min(66vw,350px,43vh);margin-right:8%}
+.sleeve{border-radius:2px;background:linear-gradient(145deg,color-mix(in srgb,var(--accent) 42%,#FFF8E9),#F7EFE3 72%);border:1px solid rgba(35,25,29,.18);box-shadow:0 18px 34px rgba(0,0,0,.3);padding:10%;isolation:isolate}
+.sleeve::before{content:"";position:absolute;inset:6%;border:1px solid rgba(70,43,50,.18);pointer-events:none}
+.sleeve-mark{position:absolute;right:10%;top:12%;width:32%;aspect-ratio:1;color:#775765;opacity:.65}
+.sleeve .vol{font-weight:600;letter-spacing:.12em}
+.sleeve .big{font-family:"Cormorant Garamond","Noto Serif SC",Georgia,serif;font-weight:600;font-size:clamp(30px,8vw,49px);line-height:1.06;letter-spacing:-.02em}
+.sleeve .who{font-weight:600;overflow-wrap:anywhere}
+.peek{box-shadow:0 8px 20px rgba(0,0,0,.3)}
+.tap{animation:none;font-weight:600;border:1px solid currentColor;padding:11px 22px;border-radius:3px}
+.stage{padding:calc(32px + env(safe-area-inset-top,0px)) 22px calc(20px + env(safe-area-inset-bottom,0px))}
+.head .al{font-family:"Cormorant Garamond","Noto Serif SC",Georgia,serif;font-size:clamp(26px,7vw,39px);font-weight:600}
+.head .by{font-weight:600;letter-spacing:.09em}
+.deck{width:min(80vw,360px,38vh);border-radius:5px;background:linear-gradient(130deg,#72615A,#392F32 65%,#50413F);border:1px solid rgba(255,255,255,.19);box-shadow:inset 0 1px 0 rgba(255,255,255,.23),0 16px 28px rgba(0,0,0,.28)}
+.deck::before{content:"";position:absolute;inset:3%;border:1px solid rgba(255,255,255,.12);pointer-events:none}
+.platter{border:1px solid #85756D;box-shadow:0 0 0 2px #30292A,0 6px 14px rgba(0,0,0,.4)}
+.disc::after{opacity:.75}
+.deck-mark{position:absolute;right:5%;bottom:5%;font:600 8px/1 system-ui,sans-serif;color:#E5D6CA;letter-spacing:.12em;pointer-events:none}
+.now{max-width:560px;border-radius:4px;padding:18px 20px 14px;border:1px solid color-mix(in srgb,var(--ink) 16%,transparent);box-shadow:none}
+.meta{font-weight:600;letter-spacing:.09em}
+.ttl{font-family:"Cormorant Garamond","Noto Serif SC",Georgia,serif;font-size:clamp(26px,6vw,36px);line-height:1.15;margin:10px 0}
+.lyrics{font-size:clamp(16px,4vw,20px);line-height:1.75}
+.lyrics img,.lyrics video{border-radius:3px}
+.bar{height:3px}
+.ctrl .next{border-radius:4px;min-height:44px;box-shadow:none}
+.ctrl .prev{width:44px;height:44px}
+@media(min-width:850px) and (min-height:530px){.stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:28px 42px;max-width:1120px;margin:auto;padding:50px 40px}.head{grid-column:1/-1}.deck{width:min(100%,470px,61vh);justify-self:center;align-self:center;margin:0}.now{margin:0;max-width:none;height:min(100%,560px);align-self:center;padding:26px}.pack{width:min(350px,52vh)}}
+@media(max-height:560px) and (max-width:849px){.stage{padding-top:12px;padding-bottom:10px}.head .al{font-size:23px}.deck{width:min(60vw,29vh,250px);margin-top:8px}.now{margin-top:9px;padding:10px 14px}.ttl{font-size:23px;margin:4px 0}.lyrics{font-size:15px}.bar{margin:6px 0}.cover{gap:15px}}
+</style>
 </head>
 <body class="st-cover">
+<div class="vinyl-frame" aria-hidden="true"></div>
 <main class="stage" id="stage">
   <header class="head"><div class="al" id="al"></div><div class="by" id="by"></div></header>
   <section class="deck" id="deck">
+  <span class="deck-mark" aria-hidden="true">33⅓ RPM</span>
     <div class="platter"><button class="disc" id="disc" type="button" aria-label="record"><span class="label" id="label"></span></button></div>
     <div class="arm"><svg viewBox="0 0 40 200" aria-hidden="true"><circle cx="20" cy="18" r="14" fill="#cfcfcf" stroke="#888" stroke-width="2"/><circle cx="20" cy="18" r="5" fill="#777"/>
       <path d="M20 18 L 20 150 Q 20 168 8 178" stroke="#d9d9d9" stroke-width="5" fill="none" stroke-linecap="round"/><rect x="0" y="172" width="16" height="22" rx="3" fill="#bdbdbd" transform="rotate(30 8 183)"/></svg></div>
@@ -131,7 +166,7 @@
 </main>
 
 <section class="cover" id="cover">
-  <div class="pack"><div class="peek"></div><div class="sleeve"><div class="vol" id="vol"></div><div class="big" id="sleeveTitle"></div><div class="who" id="who"></div></div></div>
+  <div class="pack"><div class="peek"></div><div class="sleeve"><svg class="sleeve-mark" viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1"><circle cx="50" cy="50" r="46"/><circle cx="50" cy="50" r="38"/><circle cx="50" cy="50" r="30"/><circle cx="50" cy="50" r="12"/><path d="M50 4v16m0 60v16M4 50h16m60 0h16"/></g><circle cx="50" cy="50" r="3" fill="currentColor"/></svg><div class="vol" id="vol"></div><div class="big" id="sleeveTitle"></div><div class="who" id="who"></div></div></div>
   <div class="tap" id="tap"></div>
 </section>
 <div class="zoom" id="zoom"></div>

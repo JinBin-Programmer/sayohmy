@@ -94,8 +94,38 @@ h1 { letter-spacing: -.02em; }
 .endBox h2 { text-wrap: balance; }
 .again { border-radius: 10px; min-height: 40px; }
 </style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&amp;family=Noto+Serif+SC:wght@400;600&amp;display=swap">
+<style>
+/* Premium 3.0 D — boutique prize wheel, satin brass rim and collectible tickets */
+:root{--bg:#F9F1E7;--bg2:#E9D7DC;--accent:#A56479;--c1:#DFA7B5;--c2:#E9CB88;--c3:#A9D0BD;--c4:#A9C4DD;--c5:#C7B5DB;--c6:#E5B899}
+.prize-frame{position:fixed;inset:clamp(10px,3vw,32px);border:1px solid color-mix(in srgb,var(--ink) 18%,transparent);pointer-events:none}
+.layer>div{width:min(100%,600px)}
+h1,:root:not([data-lang="en"]) h1,.endBox h2,:root:not([data-lang="en"]) .endBox h2{font-family:"Cormorant Garamond","Noto Serif SC",Georgia,serif;font-weight:600}
+h1{font-size:clamp(36px,9vw,60px);margin-bottom:36px}
+.wheelBox{width:min(76vw,420px)}
+.wheelBox::before{background:conic-gradient(from 25deg,#886B46,#F0D7A8,#AE8B54,#F6E4C1,#886B46);box-shadow:0 0 0 1px #A78A5F,0 15px 36px rgba(46,31,37,.18),inset 0 0 0 2px rgba(255,255,255,.45)}
+.lights i{background:#FFF8E6;box-shadow:0 0 3px #F5E1B3;animation:none}
+.wheel text{font-weight:600}
+.hub{border:3px solid #BC9A66;background:radial-gradient(circle at 35% 25%,#FFFDF6,#E5D0AA);color:#463528;box-shadow:0 5px 12px rgba(0,0,0,.16);font-size:clamp(14px,4vw,20px)}
+.st-cover .hub{animation:none}
+.pointer{filter:drop-shadow(0 2px 3px rgba(0,0,0,.2))}
+.coverHint,.left{margin-top:34px;font-weight:600}
+.coverHint{display:inline-block;border:1px solid currentColor;border-radius:3px;padding:11px 20px}
+.pop{background:rgba(30,23,32,.72);backdrop-filter:blur(8px)}
+.won{font-family:"Cormorant Garamond","Noto Serif SC",Georgia,serif;font-weight:600;font-size:clamp(32px,8vw,46px);text-shadow:none}
+.ticket{width:min(100%,440px);border-radius:4px;border:1px solid rgba(45,30,36,.15)}
+.ticket .main{padding:25px 20px;border-right-width:1px}
+.ticket .k{letter-spacing:.12em}.ticket .p,:root:not([data-lang="en"]) .ticket .p{font-family:"Cormorant Garamond","Noto Serif SC",Georgia,serif;font-weight:600;font-size:clamp(26px,7vw,35px)}
+.ticket .stub{font:600 12px/1.2 var(--body)}
+.btn,.btn:active{border-radius:4px;min-height:48px;box-shadow:none;background:color-mix(in srgb,var(--accent) 65%,#372633);transform:none}
+.endBox{width:min(100%,510px)!important;padding:28px 18px;border:1px solid color-mix(in srgb,var(--ink) 17%,transparent)}
+.tickets .ticket{transform:none;margin:auto;box-shadow:0 5px 14px rgba(40,25,35,.08)}
+.endBox p{line-height:1.7}.again{min-height:44px}
+@media(max-height:570px){.wheelBox{width:min(63vw,46vh,330px)}h1{font-size:30px;margin-bottom:25px}.coverHint,.left{margin-top:24px}.layer{padding-block:30px}}
+</style>
 </head>
 <body class="st-cover">
+<div class="prize-frame" aria-hidden="true"></div>
 <section class="layer" id="cover" role="button" tabindex="0">
   <div>
     <div class="to" id="toLine"></div>

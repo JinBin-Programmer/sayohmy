@@ -145,8 +145,55 @@
 .pass .msg { line-height: 1.8; }
 .pass h2 { text-wrap: balance; }
 </style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&amp;family=Noto+Serif+SC:wght@400;600&amp;display=swap">
+<style>
+/* Premium 3.0 D — sunset correspondence and bespoke date itinerary */
+:root{--sky-a:#E7B8A7;--sky-b:#BA8396;--sky-c:#61506D;--hill:#332A43;--accent:#A65370;--accent-2:#E4C48F;--ink:#483244;--soft:#796577}
+.date-frame{position:fixed;inset:clamp(12px,3vw,32px);border:1px solid rgba(255,250,237,.32);pointer-events:none}
+.lights{opacity:.7}.moon{width:65px;height:65px;box-shadow:0 0 28px 6px rgba(255,244,196,.22)}
+.city{opacity:.75}
+.scene>div{width:min(100%,490px)}
+.cover .intro{font-family:"Cormorant Garamond","Noto Serif SC",Georgia,serif;font-weight:600;font-size:clamp(32px,8vw,52px);line-height:1.2;text-shadow:0 2px 8px rgba(35,20,40,.22)}
+.env{width:min(74vw,340px);animation:float 5s ease-in-out infinite}
+.env .bk{border-radius:3px;background:linear-gradient(145deg,#F6E5E3,#D9B3BC)}
+.env .fr{border-radius:3px;background:linear-gradient(145deg,#F0D2D7,#D8A6B3)}
+.env .fl{background:linear-gradient(180deg,#F7E3E5,#E2BCC7)}
+.env .paper{font-family:"Cormorant Garamond","Noto Serif SC",Georgia,serif;border:1px solid #DCC2C6}
+.env .seal{background:radial-gradient(circle at 32% 25%,#D38C9E,var(--accent) 65%,#63354B);box-shadow:0 3px 8px rgba(0,0,0,.25),inset 0 0 0 3px rgba(255,255,255,.16)}
+.tapHint{border-radius:3px;font-weight:600;animation:none;padding:12px 20px}
+.card{border-radius:4px;padding:36px 24px 28px;border:1px solid color-mix(in srgb,var(--accent) 30%,transparent)}
+.card::before{content:"◇";top:-20px;width:40px;height:40px;border:1px solid var(--accent);border-radius:50%;background:var(--card);color:var(--accent);display:grid;place-items:center;font:26px Georgia,serif}
+.ask .to{font-size:28px}
+.ask h1,.plan h2,.pass h2{font-family:"Cormorant Garamond","Noto Serif SC",Georgia,serif;font-weight:600;font-size:clamp(32px,8vw,46px)}
+.yes{border-radius:5px;background:color-mix(in srgb,var(--accent) 75%,#3A2332);box-shadow:none;min-height:48px}
+.no{border-radius:5px;border:1px solid #E4D6DE;min-height:44px}
+.tease{font-weight:600;font-size:14px}
+.steps{gap:10px}.steps i{border-radius:4px;width:36px;height:36px;font-size:17px}
+.steps i.on{transform:none;box-shadow:none}
+.plan h2{line-height:1.2}
+.opt,.opts.many .opt{border-radius:5px;border:1px solid color-mix(in srgb,var(--accent) 16%,#fff);box-shadow:0 5px 14px rgba(40,10,40,.08);min-height:96px}
+.opt .e{font-size:30px}.opt b{font-weight:600}
+.opt.on{border-color:var(--accent);transform:none;box-shadow:0 0 0 1px var(--accent)}
+.opt.on::after{right:4px;top:4px;width:20px;height:20px;font-size:12px}
+.opt.other{border-width:1px}
+.otherBox input,.otherBox button,.ghost,.dice{border-radius:4px;min-height:44px}
+.otherBox input{border-width:1px}.dice{box-shadow:none}
+.pass{border-radius:4px;border:1px solid color-mix(in srgb,var(--accent) 24%,transparent)}
+.pass .top{background:color-mix(in srgb,var(--accent) 65%,#3A2332);padding:16px 20px}
+.pass .top b{font:700 14px/1.2 var(--body);letter-spacing:.08em}
+.pass .who{font-size:30px;padding-right:95px}
+.pass h2{font-size:clamp(28px,7vw,38px)}
+.rows{gap:0}.rows .row{padding:12px 0;border-bottom:1px solid #EADFE8}
+.row .e{border-radius:4px;width:40px;height:40px;font-size:20px}
+.row small{letter-spacing:.07em}.row b{font-weight:600}
+.perf::before{border-top-width:1px}
+.stamp{font-size:12px;border-width:1px;border-radius:3px}
+.send{background:#197B48;box-shadow:none;min-height:48px;border-radius:4px}
+@media(max-height:600px){.scene{padding-top:40px;padding-bottom:16px}.cover .intro{font-size:28px;margin-bottom:15px}.env{width:min(62vw,260px,45vh * 1.45)}.plan>div,.end>div{max-height:calc(100svh - 60px)}.ask h1,.plan h2{font-size:28px}.card{padding:25px 18px}.opt,.opts.many .opt{min-height:76px;padding:9px 5px}.opt .e{font-size:25px}}
+</style>
 </head>
 <body class="st-cover">
+<div class="date-frame" aria-hidden="true"></div>
 <div class="moon" aria-hidden="true"></div>
 <div class="lights" id="lights" aria-hidden="true"></div>
 <div class="city" aria-hidden="true"><svg id="city" viewBox="0 0 400 120" preserveAspectRatio="none"></svg></div>

@@ -120,8 +120,44 @@
 .send { border-radius: 13px; box-shadow: 0 5px 14px rgba(45,34,48,.15); }
 .ghost { border-radius: 10px; }
 </style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&amp;family=Noto+Serif+SC:wght@400;600&amp;display=swap">
+<style>
+/* Premium 3.0 D — clothbound greeting book and collaborative correspondence */
+.book-frame{position:fixed;inset:clamp(12px,3vw,30px);border:1px solid color-mix(in srgb,var(--ink) 15%,transparent);pointer-events:none}
+.front{width:min(79vw,390px,64vh * .75);border-radius:3px 6px 6px 3px;background:linear-gradient(115deg,rgba(255,255,255,.11),transparent 42%,rgba(0,0,0,.12)),color-mix(in srgb,var(--cover) 68%,#382D3B);box-shadow:0 22px 46px rgba(45,30,40,.2),inset 10px 0 0 rgba(0,0,0,.13);padding:32px 24px}
+.front::after{content:"";position:absolute;inset:10px 8px 10px 16px;border:1px solid color-mix(in srgb,var(--cover2) 75%,#fff);pointer-events:none}
+.front svg.deco{opacity:.25}
+.front .em{font-size:42px;margin-bottom:20px}
+.front h1,:root:not([data-lang="en"]) .front h1,.top h2,:root:not([data-lang="en"]) .top h2,.mini h2,:root:not([data-lang="en"]) .mini h2,.done h3{font-family:"Cormorant Garamond","Noto Serif SC",Georgia,serif;font-weight:600}
+.front h1{font-size:clamp(35px,9vw,57px);line-height:1.1;color:#fff}
+.front .for{color:#fff;overflow-wrap:anywhere}
+.front .count{transform:none;border-radius:2px;box-shadow:none;right:16px;bottom:17px;font-size:11px}
+.st-cover .front{animation:none}
+.hint{font-weight:600;animation:none;display:inline-block;border:1px solid currentColor;border-radius:3px;padding:11px 20px;margin-top:24px}
+.sheet{max-width:1060px;border-radius:3px;padding:34px 22px;border:1px solid color-mix(in srgb,var(--ink) 15%,transparent);box-shadow:0 12px 38px rgba(45,30,40,.09)}
+.top{padding:8px 10px 25px;border-bottom:1px solid color-mix(in srgb,var(--ink) 18%,transparent);margin-bottom:28px}
+.top h2{font-size:clamp(34px,8vw,56px);color:color-mix(in srgb,var(--cover) 55%,var(--ink))}
+.top p{line-height:1.5}
+.notes{columns:2 155px;column-gap:15px}
+.note{background:color-mix(in srgb,var(--tint,#fff) 55%,#fffdf7);border:1px solid rgba(50,35,44,.1);border-radius:2px;transform:none;box-shadow:none;padding:18px 15px}
+.note .ph{margin:0 0 12px;transform:none;box-shadow:none;border:1px solid #e7e0d9;border-radius:0;padding:5px}
+.note p{line-height:1.45}.foot{border-top:1px solid color-mix(in srgb,var(--ink) 15%,transparent);padding-top:18px}
+.signBox{width:min(100%,530px)}
+.mini .card{border-radius:2px;background:color-mix(in srgb,var(--cover) 68%,#382D3B);box-shadow:none}
+.note-hint,.form,.done{border-radius:3px;border:1px solid #E4DAD9;box-shadow:none}
+.form{padding:24px 20px}
+.form input[type="text"],.form textarea{border-radius:4px;border-width:1px}
+.form textarea{min-height:155px;line-height:1.5;background:#FFFEFB}
+.ghost,.send{border-radius:4px;min-height:44px}
+.send{font:700 16px/1.4 var(--body);background:color-mix(in srgb,var(--cover) 62%,#372A38);box-shadow:none;min-height:48px}
+.again{min-height:44px}
+@media(min-width:720px){.sheet{padding:45px 38px}.notes{columns:3 180px;column-gap:20px}.form{padding:30px}}
+@media(max-width:360px){.notes{columns:1}.front h1{font-size:31px}}
+@media(max-height:560px){.front{padding:18px}.front h1{font-size:28px}.front .em{font-size:30px;margin-bottom:9px}.front .for{font-size:20px}.hint{margin-top:12px}.layer{padding-block:28px}}
+</style>
 </head>
 <body class="st-cover">
+<div class="book-frame" aria-hidden="true"></div>
 <section class="layer" id="cover">
   <div>
     <div class="from" id="fromLine"></div>

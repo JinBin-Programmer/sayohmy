@@ -130,8 +130,45 @@
 .coupon { border-radius: 12px; border-width: 1px; }
 .coupon b { overflow-wrap: anywhere; }
 </style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&amp;family=Noto+Serif+SC:wght@400;600&amp;display=swap">
+<style>
+/* Premium 3.0 D — quiet rain-to-sunshine correspondence and promise stationery */
+:root{--ink:#394858;--ink-soft:#657487;--paper:#FFFCF6;--blue:#567B9D;--pink:#AD627A;--sun:#EACD86}
+body{background:radial-gradient(ellipse at 50% 22%,#D9E0E8,transparent 66%),linear-gradient(180deg,#92A2B5,#DDE5EB)}
+.apology-frame{position:fixed;inset:clamp(12px,3vw,32px);border:1px solid rgba(255,255,255,.5);pointer-events:none}
+.apology-frame::after{content:"";position:absolute;inset:6px;border:1px solid rgba(255,255,255,.24)}
+.cloudWrap svg{filter:drop-shadow(0 8px 15px rgba(35,45,60,.16));animation-duration:4.6s}
+.cloudWrap.sob svg{animation-duration:.25s}
+.say{border-radius:4px;border:1px solid #DAE0E6;padding:15px 18px;font-family:"Cormorant Garamond","Noto Serif SC",Georgia,serif;font-size:clamp(23px,6vw,32px);line-height:1.25;color:var(--ink);box-shadow:0 8px 18px rgba(35,45,60,.08);text-align:center;overflow-wrap:anywhere}
+.tapHint{font-weight:600;font-size:14px;letter-spacing:.045em;animation:none}
+.tapHint::after{content:"";display:block;width:38px;height:1px;margin:12px auto 0;background:currentColor;opacity:.5}
+.panel{padding-inline:22px}
+.card{width:min(100%,560px);border-radius:4px;padding:30px 24px 24px;border:1px solid color-mix(in srgb,var(--ink) 15%,transparent);box-shadow:0 15px 40px rgba(40,50,64,.12);max-height:63svh;overflow-y:auto}
+.card::before{content:"";display:block;width:35px;height:1px;margin:0 0 20px;background:var(--blue)}
+.ask::before,.forgiven::before{margin-inline:auto}
+.card h2,:root[data-lang="en"] .card h2{font-family:"Cormorant Garamond","Noto Serif SC",Georgia,serif;font-weight:600;font-size:clamp(29px,7vw,39px);line-height:1.15}
+.card p,:root[data-lang="en"] .card p{font-size:16px;line-height:1.75}
+.next{border-radius:4px;background:color-mix(in srgb,var(--blue) 70%,#293A4C);min-height:44px;font-weight:600}
+.plist{gap:9px}
+.plist button{background:#F7F8F9;border:1px solid #D9E1E9;border-radius:4px;min-height:49px}
+.plist button::before{border-radius:3px;width:20px;height:20px;border-width:1px}
+.plist button.done{background:#F6EBEF}
+.plist button.done::before{transform:none}
+.btn{border-radius:4px;font-family:var(--body);font-size:16px;min-height:46px;font-weight:700}
+.btn.yes{background:color-mix(in srgb,var(--pink) 65%,#412A38);box-shadow:none}
+.btn.no.yes{background:color-mix(in srgb,var(--pink) 65%,#412A38)}
+.coupon{border-radius:3px;border:1px solid #D9BE90;padding:20px;max-width:390px;background:#F8EFDD}
+.coupon b,:root[data-lang="en"] .coupon b{font-family:"Cormorant Garamond","Noto Serif SC",Georgia,serif;font-size:25px;font-weight:600}
+.coupon small{letter-spacing:.12em;color:#866431}.coupon .ok{border-width:1px;border-radius:3px}
+.st-forgiven .card{max-height:none;overflow:visible}
+.sign{font-family:"Cormorant Garamond","Noto Serif SC",Georgia,serif;font-size:22px}
+.again{min-height:44px}
+@media(min-width:850px) and (min-height:650px){body:not(.st-cover):not(.st-forgiven) .cloudWrap{left:26%;top:25vh;width:min(32vw,310px)}body:not(.st-forgiven) .panel{justify-items:end;align-content:center;max-width:1080px;margin:auto;padding:50px}.card{width:min(49vw,530px);max-height:80svh}.st-forgiven .card{max-height:none}}
+@media(max-height:620px){.card{padding:20px 18px;max-height:64svh}.card::before{margin-bottom:10px}.card h2,:root[data-lang="en"] .card h2{font-size:26px}.cloudWrap{width:min(39vw,140px);top:5vh}.st-cover .cloudWrap{width:min(52vw,230px);top:28vh}.st-forgiven .panel{padding-top:34vh}}
+</style>
 </head>
 <body class="st-cover">
+<div class="apology-frame" aria-hidden="true"></div>
 <div class="sunny" aria-hidden="true"></div>
 <svg class="rainbow" viewBox="0 0 400 210" aria-hidden="true">
   <path pathLength="1" d="M20 205 A180 180 0 0 1 380 205" stroke="#ff9eb5"/>

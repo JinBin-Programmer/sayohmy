@@ -81,8 +81,35 @@
 .endBox h2 { text-wrap: balance; }
 .again { border-width: 2px; border-radius: 12px; box-shadow: 3px 3px 0 var(--ink); }
 </style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&amp;family=Noto+Serif+SC:wght@400;600&amp;display=swap">
+<style>
+/* Premium 3.0 D — collectible editorial card deck with bold colour blocking */
+:root{--bg:#F4EDE4;--tomato:#AC4E4C;--mustard:#D7B46F;--cobalt:#425A85;--pink:#E1A5B7;--mint:#88B1A0}
+.deck-border{position:fixed;inset:clamp(12px,3vw,32px);border:1px solid color-mix(in srgb,var(--ink) 15%,transparent);pointer-events:none}
+.poster,.deck{width:min(78vw,390px,61vh * .75)}
+.poster{border:1px solid var(--ink);border-radius:3px;padding:clamp(18px,5vw,30px);box-shadow:7px 8px 0 color-mix(in srgb,var(--ink) 22%,transparent)}
+.poster::before{right:-24%;top:-12%;width:65%;height:auto;aspect-ratio:1;border-width:1px}
+.poster::after{font-size:clamp(30px,8vw,50px);right:8%;top:7%}
+.poster .kick{font-family:var(--body);font-weight:700;letter-spacing:.12em;font-size:11px}
+.poster h1{font-family:"Cormorant Garamond","Noto Serif SC",Georgia,serif;font-weight:600;font-size:clamp(35px,10vw,65px);line-height:1.02;-webkit-text-stroke:0;text-shadow:0 1px 3px rgba(0,0,0,.2)}
+.poster .names{border-radius:2px;border:1px solid var(--ink);font-size:13px;padding:7px 11px;max-width:100%;overflow-wrap:anywhere}
+.tapHint{font-family:var(--body);font-weight:600;animation:none;letter-spacing:.06em}
+.card{border:1px solid color-mix(in srgb,var(--ink) 65%,transparent);border-radius:3px;padding:clamp(18px,5vw,30px);box-shadow:4px 5px 0 color-mix(in srgb,var(--ink) 20%,transparent)}
+.card::after{content:"";position:absolute;inset:7px;border:1px solid currentColor;opacity:.18;pointer-events:none}
+.card .no{font-family:var(--body);font-size:12px;font-weight:700;letter-spacing:.15em}
+.card .big{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;opacity:.12;font-size:clamp(90px,32vw,170px)}
+.card p,:root:not([data-lang="en"]) .card p{font-family:"Cormorant Garamond","Noto Serif SC",Georgia,serif;font-weight:600;font-size:clamp(23px,6.8vw,36px);line-height:1.23;max-height:100%;overflow-y:auto}
+.card .foot{font-size:10px;letter-spacing:.05em;gap:8px}
+.progress{font:700 13px/1.4 var(--body);top:calc(100% + 18px)}
+.endBox{width:min(88vw,500px);padding:32px 24px;border:1px solid var(--ink);background:color-mix(in srgb,var(--bg) 85%,#fff);box-shadow:5px 6px 0 color-mix(in srgb,var(--ink) 16%,transparent);max-height:85vh;overflow:auto}
+.endBox h2,:root:not([data-lang="en"]) .endBox h2{font-family:"Cormorant Garamond","Noto Serif SC",Georgia,serif;font-weight:600;font-style:normal}
+.stickers span{border-width:1px;border-radius:2px;box-shadow:none;transform:none;font-size:13px}
+.again,.again:active{border-width:1px;border-radius:3px;box-shadow:none;min-height:44px}
+@media(max-height:570px){.poster,.deck{width:min(68vw,54vh * .75)}.poster h1{font-size:clamp(24px,6vw,40px)}.card p,:root:not([data-lang="en"]) .card p{font-size:clamp(18px,4vw,25px)}.card,.poster{padding:16px}.card .foot{font-size:9px}}
+</style>
 </head>
 <body class="st-cover">
+<div class="deck-border" aria-hidden="true"></div>
 <section class="layer" id="cover" role="button" tabindex="0">
   <div class="poster"><div class="kick" id="kick"></div><h1 id="title"></h1><div class="names" id="names"></div></div>
   <div class="tapHint" id="tapHint"></div>

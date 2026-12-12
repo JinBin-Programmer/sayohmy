@@ -84,11 +84,44 @@
 .ring .num { font-variant-numeric: tabular-nums; }
 .again { border-radius: 10px; min-height: 40px; }
 </style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&amp;family=Noto+Serif+SC:wght@400;600&amp;display=swap">
+<style>
+/* Premium 3.0 D — editorial game cards, clear progress and a score keepsake */
+:root{--accent:#996175;--accent-2:#F4E8EC;--good:#237A58;--bad:#B73C49;--ink:#3D3039;--soft:#75636E}
+.quiz-frame{position:fixed;inset:clamp(12px,3vw,32px);border:1px solid color-mix(in srgb,var(--accent) 28%,transparent);pointer-events:none}
+.quiz-frame::after{content:"";position:absolute;inset:6px;border:1px solid color-mix(in srgb,var(--accent) 12%,transparent)}
+.panel{width:min(90vw,560px);border-radius:5px;padding:clamp(22px,5vw,40px);background:#FFFCF9;border:1px solid color-mix(in srgb,var(--accent) 25%,#fff);box-shadow:0 18px 50px rgba(55,35,48,.12)}
+#cover .face{display:grid;place-items:center;width:76px;height:76px;margin:0 auto 24px;border:1px solid var(--accent);border-radius:50%;color:var(--accent);background:var(--accent-2)}
+#cover .face svg{width:42px;height:42px}
+.for{font-weight:600;letter-spacing:.12em}
+h1,#end h2,.q{font-family:"Cormorant Garamond","Noto Serif SC",Georgia,serif;font-weight:600;letter-spacing:-.015em}
+h1{font-size:clamp(36px,9vw,54px);line-height:1.1}
+.intro{margin:16px 0 22px}
+.count{border-radius:3px;border:1px solid color-mix(in srgb,var(--accent) 30%,transparent);font-weight:600}
+.go,.go:active{min-height:48px;border-radius:5px;background:color-mix(in srgb,var(--accent) 68%,#382630);box-shadow:none;font-weight:700;transform:none}
+.dots{gap:4px;margin-bottom:18px}
+.dots i{height:4px;flex:1;min-width:5px;max-width:34px;border-radius:1px}
+.dots i.cur{transform:none}
+.qn{text-align:left;letter-spacing:.09em;font-weight:600}
+.q{text-align:left;font-size:clamp(27px,6vw,36px);margin:12px 0 24px;line-height:1.25}
+.opt{border:1px solid #E6DCE0;border-radius:5px;padding:12px;min-height:56px;font-weight:600;line-height:1.45}
+.opt b{border-radius:3px;width:34px;height:34px}
+.opt.right{border-color:var(--good)}.opt.wrong{border-color:var(--bad)}
+.after.on{margin-top:20px;border-top:1px solid #E6DCE0}
+.verdict{font-family:var(--body);font-weight:700;text-align:left;font-size:18px}
+.note{text-align:left}.after img,.after video{border-radius:3px}
+.ring{width:166px;height:166px;margin:6px auto 18px}
+.ring circle{stroke-width:6}.ring .num{font-family:"Cormorant Garamond",Georgia,serif;font-size:52px;font-variant-numeric:tabular-nums}
+#end h2{font-size:clamp(30px,7vw,43px)}.rate{font-weight:600}
+.again{border-radius:3px;min-height:44px}
+@media(max-height:560px){.panel{padding:18px}#cover .face{width:48px;height:48px;margin-bottom:10px}#cover .face svg{width:27px;height:27px}h1{font-size:30px}.intro{margin:8px 0 12px}.q{font-size:25px;margin:8px 0 12px}.opt{min-height:48px}.ring{width:115px;height:115px}.ring .num{font-size:35px}}
+</style>
 </head>
 <body class="st-cover">
+<div class="quiz-frame" aria-hidden="true"></div>
 <main class="stage">
   <section class="panel" id="cover">
-    <div class="face">💌</div>
+    <div class="face" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="11" width="38" height="26" rx="2"/><path d="m5 12 19 16 19-16M5 36l13-13m25 13L30 23"/><path d="M24 19c-6-4-4-10 0-7 4-3 6 3 0 7Z" fill="currentColor" stroke="none"/></svg></div>
     <div class="for" id="forLine"></div>
     <h1 id="title"></h1>
     <p class="intro" id="intro"></p>

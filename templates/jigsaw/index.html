@@ -79,8 +79,35 @@ h1 { letter-spacing: -.02em; }
 .help { line-height: 1.5; }
 .again { border-radius: 12px; min-height: 44px; }
 </style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&amp;family=Noto+Serif+SC:wght@400;600&amp;display=swap">
+<style>
+/* Premium 3.0 D — gallery puzzle with archival photo mat */
+:root{--bg:#FAF3EC;--bg2:#E8D7D5;--ink:#40313A;--soft:#75616C;--accent:#A76D7C}
+.gallery-outline{position:fixed;inset:clamp(10px,3vw,30px);border:1px solid color-mix(in srgb,var(--ink) 16%,transparent);pointer-events:none}
+.layer>div{width:min(100%,600px)}
+.to{font-size:13px;letter-spacing:.08em;margin-bottom:14px}
+h1,:root:not([data-lang="en"]) h1,.msg h2,:root:not([data-lang="en"]) .msg h2{font-family:"Cormorant Garamond","Noto Serif SC",Georgia,serif;font-weight:600}
+h1{font-size:clamp(36px,9vw,61px);margin-bottom:32px}
+.scatter{width:min(68vw,330px);isolation:isolate}
+.scatter::before{content:"";position:absolute;inset:-12px;background:var(--card);border:1px solid color-mix(in srgb,var(--ink) 20%,transparent);z-index:-1;box-shadow:0 10px 30px rgba(50,35,40,.09)}
+.scatter i{border-radius:2px;box-shadow:0 5px 12px rgba(50,35,40,.13),inset 0 0 0 1px rgba(255,255,255,.65)}
+.hint{display:inline-block;border:1px solid currentColor;border-radius:3px;padding:11px 22px;animation:none;font-weight:600;letter-spacing:.035em}
+.top{width:min(100%,490px);font-size:14px;font-weight:600;padding:10px 0;border-bottom:1px solid color-mix(in srgb,var(--ink) 18%,transparent)}
+.peek{border-radius:3px;min-height:44px;border:1px solid color-mix(in srgb,var(--ink) 20%,transparent);padding:8px 16px}
+:root[data-theme="night"] .peek{background:rgba(255,255,255,.12)}
+.board{width:min(100%,490px);border-radius:3px;box-shadow:0 0 0 6px #FFFDF8,0 0 0 7px color-mix(in srgb,var(--ink) 20%,transparent),0 16px 38px rgba(40,25,35,.17)}
+.tile{border-radius:2px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.28)}
+.tile.sel{box-shadow:0 0 0 3px var(--accent);transform:scale(.93)}
+.board .ghost{border-radius:2px}
+.solved .board{box-shadow:0 0 0 7px #FFFDF8,0 0 0 8px color-mix(in srgb,var(--accent) 45%,transparent),0 12px 30px rgba(40,25,35,.12)}
+.help{margin-top:24px;line-height:1.6}
+.msg{width:min(100%,490px);margin-top:30px;border-radius:3px;padding:30px 24px;background:var(--card);border:1px solid color-mix(in srgb,var(--ink) 16%,transparent);box-shadow:none}
+.msg h2{font-size:clamp(30px,7vw,43px)}.msg p{line-height:1.75}.again{min-height:44px}
+@media(max-height:560px){.layer{padding-block:32px}.scatter{width:min(55vw,45vh)}h1{font-size:30px;margin-bottom:18px}.hint{margin-top:24px}}
+</style>
 </head>
 <body class="st-cover">
+<div class="gallery-outline" aria-hidden="true"></div>
 <section class="layer" id="cover" role="button" tabindex="0">
   <div>
     <div class="to" id="toLine"></div>
