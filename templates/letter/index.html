@@ -112,12 +112,51 @@
 .skip { text-underline-offset: 3px; }
 .closing .name { overflow-wrap: anywhere; }
 </style>
+<style>
+/* Premium 3.0 B: private correspondence, fine stationery and pressed botanical details */
+:root { --linen:#F2EAE0; --paper:#FFFCF5; --ink:#403C47; --ink-soft:#746659; }
+body { background:radial-gradient(ellipse at 50% 20%,color-mix(in srgb,var(--linen) 36%,#fff),var(--linen) 80%); }
+.flower { opacity:.38; width:clamp(90px,18vw,190px); }
+.letter-frame { position:fixed;inset:clamp(14px,4vw,46px);pointer-events:none;border:1px solid color-mix(in srgb,var(--ink) 16%,transparent); }
+.letter-frame::after {content:"";position:absolute;inset:6px;border:1px solid color-mix(in srgb,var(--ink) 7%,transparent);}
+.letter-ornament { position:absolute;width:clamp(60px,16vw,130px);color:var(--wax);opacity:.6; }
+.letter-ornament:first-child{left:12px;top:12px}.letter-ornament:last-child{right:12px;bottom:12px;transform:rotate(180deg)}
+.env { width:min(84vw,430px);animation:rest 6s ease-in-out infinite; }
+.env .back { border-radius:3px;background:linear-gradient(145deg,color-mix(in srgb,var(--kraft) 85%,#fff),var(--kraft-2));box-shadow:0 24px 48px rgba(65,45,35,.18); }
+.env .front { border-radius:3px;background:linear-gradient(160deg,var(--env-front,#efe0c2),var(--kraft)); }
+.env .front::after {content:"";position:absolute;inset:0;background:linear-gradient(28deg,transparent 49.7%,rgba(80,55,40,.13) 50%,transparent 50.3%) left bottom/50% 100% no-repeat,linear-gradient(-28deg,transparent 49.7%,rgba(80,55,40,.13) 50%,transparent 50.3%) right bottom/50% 100% no-repeat;}
+.peek::before{content:"";position:absolute;inset:9px;border:1px solid color-mix(in srgb,var(--wax) 28%,transparent);}
+.env .to,:root[data-lang="en"] .env .to {font-family:var(--serif);font-size:clamp(20px,5.8vw,32px);line-height:1.3;padding-inline:16px;overflow-wrap:anywhere;}
+:root[data-envelope="black"] .env .to {color:#F5EDE1;}
+.seal { width:78px;height:78px;margin:-39px 0 0 -39px; }
+.envHint,:root[data-lang="en"] .envHint {bottom:calc(11vh + env(safe-area-inset-bottom,0px));font-size:16px;letter-spacing:.04em;animation:none;}
+.page {max-width:720px;padding:calc(68px + env(safe-area-inset-top,0px)) 20px 90px;}
+.paper {border:1px solid color-mix(in srgb,var(--ink) 15%,transparent);border-radius:0;padding:clamp(30px,7vw,62px);box-shadow:0 12px 46px rgba(65,45,35,.11);}
+.paper::before {inset:9px;border:1px solid color-mix(in srgb,var(--wax) 18%,transparent);box-shadow:none;}
+.paper-heading {display:grid;place-items:center; margin:0 0 24px;color:var(--wax);}
+.paper-heading svg {width:74px;height:28px;}
+.date {font-family:var(--serif);font-size:16px;letter-spacing:.08em;margin-bottom:24px;}
+.writing,:root[data-lang="en"] .writing {font-size:clamp(23px,5vw,30px);line-height:1.65;}
+.writing p {margin-bottom:1em;}
+.closing {margin-top:28px;}
+.closing .name {color:var(--wax);}
+.keepRow {margin-top:36px;}
+.keep {border-radius:3px;padding:14px 28px;min-height:48px;letter-spacing:.035em;box-shadow:none;}
+.skip {padding:14px;font-size:13px;}
+.closedEnv {width:min(80vw,380px);border-radius:3px;box-shadow:0 20px 44px rgba(65,45,35,.18);}
+.received {border-color:var(--wax);color:var(--wax);background:var(--paper);}
+.kept p {font-family:var(--serif);font-size:clamp(24px,6vw,34px);}
+.kept button {min-height:44px;}
+@media(max-height:560px){.env{width:min(64vw,300px,61vh)}.envHint{bottom:5vh}.seal{scale:.8}}
+@media(prefers-reduced-motion:reduce){.env{animation:none!important}}
+</style>
 </head>
 <body class="locked st-cover">
 <svg class="flower a" viewBox="0 0 100 140" aria-hidden="true"><path d="M50 140 C 48 100, 54 70, 50 40" stroke="#7d8f69" stroke-width="2" fill="none"/><path d="M50 96 C 36 92, 28 82, 30 74 C 40 76, 48 84, 50 96Z M51 82 C 64 78, 72 68, 70 60 C 60 62, 54 70, 51 82Z" fill="#94a684" opacity=".8"/><g fill="#e2a4b0" opacity=".85"><circle cx="50" cy="30" r="9"/><circle cx="40" cy="38" r="9"/><circle cx="60" cy="38" r="9"/><circle cx="44" cy="22" r="9"/><circle cx="57" cy="22" r="9"/></g><circle cx="50" cy="31" r="5" fill="#d9b25a"/></svg>
 <svg class="flower b" viewBox="0 0 100 140" aria-hidden="true"><path d="M50 140 C 48 100, 54 70, 50 40" stroke="#7d8f69" stroke-width="2" fill="none"/><g fill="#c8b6e2" opacity=".85"><ellipse cx="50" cy="28" rx="7" ry="12"/><ellipse cx="40" cy="44" rx="6" ry="10"/><ellipse cx="60" cy="50" rx="6" ry="10"/><ellipse cx="44" cy="62" rx="5" ry="8"/></g></svg>
 
 <section class="envScene" id="envScene">
+  <div class="letter-frame" aria-hidden="true"><svg class="letter-ornament" viewBox="0 0 100 100" aria-hidden="true"><g stroke="currentColor" stroke-width=".8" fill="none"><path d="M4 96C12 45 49 15 96 4M20 66C13 49 19 32 32 23c6 17 2 31-12 43ZM38 42C37 25 49 11 64 10c-2 18-12 27-26 32ZM34 63c18 4 31-3 39-15-15-3-28 3-39 15ZM60 24c14 6 26 0 34-12-13-3-25 1-34 12Z"/></g></svg><svg class="letter-ornament" viewBox="0 0 100 100" aria-hidden="true"><g stroke="currentColor" stroke-width=".8" fill="none"><path d="M4 96C12 45 49 15 96 4M20 66C13 49 19 32 32 23c6 17 2 31-12 43ZM38 42C37 25 49 11 64 10c-2 18-12 27-26 32ZM34 63c18 4 31-3 39-15-15-3-28 3-39 15ZM60 24c14 6 26 0 34-12-13-3-25 1-34 12Z"/></g></svg></div>
   <div class="env">
     <div class="back"></div>
     <div class="peek"></div>
@@ -140,6 +179,7 @@
 
 <main class="page">
   <article class="paper" id="paper">
+    <div class="paper-heading" aria-hidden="true"><svg viewBox="0 0 76 28" aria-hidden="true"><g stroke="currentColor" fill="none" stroke-width=".9"><path d="M2 14h24M50 14h24M38 3l7 11-7 11-7-11Z"/><circle cx="38" cy="14" r="2"/></g></svg></div>
     <div class="date" id="date"></div>
     <div class="writing" id="writing"></div>
     <div class="keepRow" id="keepRow"><button class="keep" id="keep" type="button"></button></div>

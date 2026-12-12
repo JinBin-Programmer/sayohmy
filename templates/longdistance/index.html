@@ -118,10 +118,68 @@
 .letter p { line-height: 1.55; }
 .missBtn { border-radius: 11px; min-height: 44px; box-shadow: 0 7px 18px rgba(60,40,10,.16); }
 </style>
+<style>
+/* Premium 3.0 B: contemporary airline keepsake, dual timezones and postal correspondence */
+:root {--paper:#F5F0E8;--card:#FFFCF7;--red:#AD6270;--blue:#384C67;--ink:#303541;--ink-soft:#706A68;--line:#DAD1C6;--stamp-a:#E5C6C7;--stamp-b:#AB6978;}
+body {background:var(--paper);}
+.cover {background:radial-gradient(ellipse at 50% 30%,var(--card),var(--paper) 78%);isolation:isolate;}
+.route-art {position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(90vw,760px);height:auto;pointer-events:none;color:var(--blue);opacity:.22;z-index:-1;}
+.airmail {padding:6px;border-radius:3px;background:repeating-linear-gradient(-45deg,var(--red) 0 8px,var(--card) 8px 16px,var(--blue) 16px 24px,var(--card) 24px 32px);box-shadow:0 14px 30px rgba(40,35,30,.12);}
+.airmail > .inner {border-radius:0;padding:24px 22px;}
+.env {width:min(86vw,460px);aspect-ratio:1.65;animation:tilt 6s ease-in-out infinite;}
+.env .inner {padding:24px 18px;}
+.env .par {font-size:10px;letter-spacing:.08em;border-width:1px;border-radius:0;transform:none;top:14px;}
+.stamp {width:62px;height:72px;}
+.stamp div {font-size:0;}
+.stamp div::before {content:"✦";font-family:Georgia,serif;font-size:28px;}
+.postmark {border-width:1px;opacity:.75;}
+.env .addr,:root[data-lang="en"] .env .addr {font-size:clamp(24px,6vw,33px);overflow-wrap:anywhere;}
+.cover .hint {bottom:calc(12vh + env(safe-area-inset-bottom,0px));animation:none;letter-spacing:.05em;padding:0 24px;}
+.wrap {max-width:790px;padding:calc(56px + env(safe-area-inset-top,0px)) 20px 70px;gap:24px;}
+.pass {border-radius:5px;box-shadow:0 12px 32px rgba(45,40,35,.10);border:1px solid var(--line);}
+.pass header {background:color-mix(in srgb,var(--blue) 72%,#252B35);padding:16px 20px;letter-spacing:.08em;gap:10px;flex-wrap:wrap;}
+.pass header b {font-size:12px;}
+.route {grid-template-columns:minmax(0,1fr) 46px minmax(0,1fr);padding:28px 20px 8px;align-items:center;}
+.route .city small {font-size:10px;letter-spacing:.12em;}
+.route .city b {font-size:clamp(26px,7.8vw,48px);letter-spacing:-.045em;font-weight:700;color:var(--ink);}
+.route .city span {font-size:14px;line-height:1.4;}
+.route .route-icon {display:grid;place-items:center;color:var(--blue);}
+.route .route-icon svg {width:29px;height:29px;}
+.flight {height:66px;margin:0 20px;}
+.meta {border-top:1px solid var(--line);padding:16px 20px 20px;gap:9px;grid-template-columns:repeat(3,minmax(0,1fr));}
+.meta small {font-size:9px;letter-spacing:.05em;overflow-wrap:anywhere;}
+.meta b {font-size:13px;line-height:1.45;}
+.tear {border-top-width:1px;}
+.count {padding:24px 16px 28px;}
+.count .title,:root[data-lang="en"] .count .title {letter-spacing:.06em;}
+.flaps {gap:0;margin-top:18px;flex-wrap:wrap;}
+.flap {min-width:clamp(54px,17vw,85px);padding:0 7px;}
+.flap+.flap {border-left:1px solid var(--line);}
+.flap b {font-size:clamp(26px,8vw,42px);color:var(--ink);background:none;box-shadow:none;padding:4px 0;}
+.flap b::after {display:none;}
+.flap small {letter-spacing:.025em;}
+.clocks {gap:12px;}
+.clock {border:1px solid var(--line);border-radius:3px;padding:24px 10px;box-shadow:none;}
+.clock svg {width:clamp(80px,23vw,112px);height:auto;}
+.clock .who {font-size:15px;}
+.clock .time {font-size:clamp(15px,4.5vw,23px);}
+.gap {margin-top:-7px;font-size:12px;}
+.letter {border-radius:0;}
+.letter .inner {background-image:none;padding:30px 22px;}
+.letter p,:root[data-lang="en"] .letter p {font-size:clamp(23px,5.5vw,29px);line-height:1.6;}
+.letter .sign {margin-top:24px;}
+.missBtn {border-radius:4px;min-height:46px;background:color-mix(in srgb,var(--red) 70%,#392B32);box-shadow:none;font-size:16px;}
+.miss {padding:10px 0;}
+@media(min-width:650px){.wrap{gap:28px}.route{padding:32px 34px 8px}.pass header{padding:18px 34px}.meta{padding-inline:34px}.flight{margin-inline:34px}.clock{padding:26px 20px}.letter .inner{padding:40px}.count{padding:28px 24px 34px}}
+@media(max-width:350px){.wrap{padding-inline:12px}.route{padding-inline:12px;grid-template-columns:minmax(0,1fr) 24px minmax(0,1fr)}.route .route-icon svg{width:22px}.meta{padding-inline:12px}.flap{padding-inline:5px}}
+@media(max-height:520px){.env{width:min(70vw,340px,62vh * 1.65)}.cover .hint{bottom:5vh}}
+@media(prefers-reduced-motion:reduce){.env{animation:none!important}}
+</style>
 </head>
 <body class="locked">
 
 <div class="cover" id="cover" role="button" tabindex="0">
+  <svg class="route-art" viewBox="0 0 600 420" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width=".8"><circle cx="300" cy="210" r="186"/><ellipse cx="300" cy="210" rx="84" ry="186"/><ellipse cx="300" cy="210" rx="150" ry="186"/><ellipse cx="300" cy="210" rx="186" ry="70"/><ellipse cx="300" cy="210" rx="186" ry="132"/><path d="M114 210h372M300 24v372"/><path d="M145 245Q285 12 460 275" stroke-width="1.6" stroke-dasharray="4 7"/><circle cx="145" cy="245" r="6" fill="currentColor"/><circle cx="460" cy="275" r="6" fill="currentColor"/></g></svg>
   <div class="env airmail"><div class="inner">
     <div class="par">PAR AVION · 航空</div>
     <div class="stamp"><div>♥</div></div>
@@ -136,7 +194,7 @@
     <header><b>BOARDING PASS</b><span id="passKicker"></span></header>
     <div class="route">
       <div class="city"><small>FROM</small><b id="fromCode"></b><span id="fromCity"></span></div>
-      <div></div>
+      <div class="route-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round" aria-hidden="true"><path d="M22 12 3 3l3.5 9L3 21l19-9ZM6.5 12H22"/></svg></div>
       <div class="city to"><small>TO</small><b id="toCode"></b><span id="toCity"></span></div>
     </div>
     <div class="flight"><svg viewBox="0 0 300 70" preserveAspectRatio="none" aria-hidden="true">

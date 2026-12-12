@@ -106,10 +106,60 @@
 .close { border-radius: 11px; min-height: 44px; }
 .head h2 { letter-spacing: -.015em; }
 </style>
+<style>
+/* Premium 3.0 B: ribbon-bound keepsake box and curated correspondence library */
+:root {--bg:#F8F1E7;--bg2:#E7D8C7;--env:#E8D8C4;--env2:#D4BDA5;--wax:#884D57;--ink:#43342E;--soft:#75645A;--paper:#FFFCF6;}
+body {background:radial-gradient(ellipse at 50% 20%,var(--bg),var(--bg2));}
+#cover {position:relative;padding-inline:24px;isolation:isolate;}
+.bundle-frame {position:absolute;inset:clamp(14px,4vw,40px);border:1px solid color-mix(in srgb,var(--page-soft) 35%,transparent);pointer-events:none;z-index:-1;}
+.bundle-frame::after {content:"";position:absolute;inset:6px;border:1px solid color-mix(in srgb,var(--page-soft) 18%,transparent);}
+#cover > .cover-copy {width:min(100%,570px);padding:20px 6px;}
+.to {letter-spacing:.045em;font-size:13px;}
+h1,:root:not([data-lang="en"]) h1 {font-size:clamp(36px,10vw,68px);line-height:1.08;letter-spacing:-.015em;}
+.intro {font-size:16px;line-height:1.7;max-width:370px;margin:18px auto 24px;}
+.bundle {width:min(73vw,340px);height:245px;}
+.bundle .ribbon {width:24px;background:linear-gradient(90deg,color-mix(in srgb,var(--wax) 85%,#000),var(--wax) 26%,color-mix(in srgb,var(--wax) 75%,#fff) 52%,var(--wax) 82%);box-shadow:0 2px 5px rgba(0,0,0,.16);}
+.bundle .bow {font-size:0;top:94px;width:100px;height:60px;filter:none;}
+.bundle .bow::before,.bundle .bow::after {content:"";position:absolute;top:0;width:44px;height:35px;border:9px solid var(--wax);border-radius:65% 35% 12% 50%;box-shadow:0 3px 4px rgba(0,0,0,.14);}
+.bundle .bow::before{left:0;transform:rotate(-18deg)}.bundle .bow::after{right:0;transform:scaleX(-1) rotate(-18deg)}
+.hint {display:inline-block;margin-top:24px;border:1px solid currentColor;padding:11px 22px;font-size:14px;letter-spacing:.03em;animation:none;}
+.env {border-radius:4px;background:linear-gradient(145deg,color-mix(in srgb,var(--env) 88%,#fff),var(--env));box-shadow:0 9px 24px -10px rgba(40,25,10,.25),inset 0 0 0 1px rgba(0,0,0,.08);}
+.env .flap {height:55%;background:linear-gradient(180deg,color-mix(in srgb,var(--env2) 75%,var(--env)),var(--env2));}
+.env .wax {top:55%;width:38px;height:38px;margin:-19px 0 0 -19px;box-shadow:0 3px 6px rgba(0,0,0,.18),inset 0 0 0 3px rgba(255,255,255,.12);}
+.env .lbl {left:14px;right:14px;bottom:10px;padding:7px 9px;background:color-mix(in srgb,var(--env) 66%,#fff);border:1px solid rgba(70,45,35,.10);}
+.env .kick {font-size:10px;letter-spacing:.09em;}
+.env .when {font-family:var(--title);font-size:clamp(16px,5vw,23px);line-height:1.18;}
+.bundle .env .lbl {bottom:9px;}
+#letters {max-width:1060px;margin:auto;padding-inline:22px;}
+.head {border-bottom:1px solid color-mix(in srgb,var(--page-soft) 36%,transparent);padding:0 0 24px;margin-bottom:28px;}
+.head h2 {font-size:clamp(32px,8vw,50px);}
+.head p {font-size:15px;line-height:1.5;}
+.grid {gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));}
+.grid .env {transform:none;aspect-ratio:auto;min-height:180px;}
+.grid .env:hover {transform:translateY(-3px);}
+.grid .env.read .lbl {opacity:.72;}
+.last {margin-top:32px;}
+.sheet {background:rgba(31,22,25,.65);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);}
+.sheet > div {width:min(100%,600px);margin:auto;}
+.paper {width:100%;max-width:600px;border-radius:0;padding:40px clamp(22px,6vw,44px) 30px;background-image:none;border:1px solid color-mix(in srgb,var(--wax) 20%,transparent);}
+.paper::before {content:"";position:absolute;inset:8px;border:1px solid color-mix(in srgb,var(--wax) 15%,transparent);pointer-events:none;}
+.paper .kick {letter-spacing:.12em;}
+.paper h3 {font-family:var(--title);font-size:clamp(27px,7vw,40px);line-height:1.17;margin:12px 0 22px;}
+.paper .txt,:root:not([data-lang="en"]) .paper .txt {font-size:clamp(21px,5.6vw,28px);line-height:1.55;}
+.paper .media {border-radius:0;padding:6px;background:color-mix(in srgb,var(--wax) 10%,var(--paper));}
+.paper .sign {margin-top:22px;}
+.close {border:1px solid var(--wax);border-radius:4px;min-height:46px;padding-inline:26px;}
+#end > div {width:min(100%,600px);}
+#end .paper {text-align:left;}
+.again {min-height:44px;}
+@media(max-width:340px){.grid .env{min-height:166px}.bundle{height:190px}.bundle .bow{top:75px}.env .when{font-size:16px}}
+@media(prefers-reduced-motion:reduce){.bundle,.hint,.paper{animation:none!important}}
+</style>
 </head>
 <body class="st-cover">
 <section class="layer" id="cover" role="button" tabindex="0">
-  <div>
+  <div class="bundle-frame" aria-hidden="true"></div>
+  <div class="cover-copy">
     <div class="to" id="toLine"></div>
     <h1 id="title"></h1>
     <p class="intro" id="intro"></p>

@@ -115,15 +115,55 @@
 .end p { line-height: 1.8; }
 .end button { border-radius: 10px; min-height: 40px; }
 </style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Noto+Serif+SC:wght@400;600&display=swap">
+<style>
+/* Premium 3.0 B: analog photography studio, gallery wall and dimensional camera */
+:root {--ink:#493932;--soft:#76645A;--accent:#A35D68;--string:#AD8D77;--cam:#F8F2E6;--cam-2:#DED4C4;}
+:root[data-theme="cork"] body,:root:not([data-theme]) body {background:radial-gradient(ellipse at 50% 20%,#F5E8D8,#DCC6AD 100%);}
+.gallery-frame {position:fixed;inset:clamp(9px,2.5vw,25px);border:1px solid color-mix(in srgb,var(--ink) 20%,transparent);pointer-events:none;}
+.stage {padding:calc(26px + env(safe-area-inset-top,0px)) 24px calc(18px + env(safe-area-inset-bottom,0px));}
+.head {width:min(100%,660px);padding:0 8px 13px;border-bottom:1px solid color-mix(in srgb,var(--ink) 18%,transparent);}
+.head h1 {font-family:"Cormorant Garamond","Noto Serif SC",Georgia,serif;font-weight:600;font-size:clamp(27px,7vw,48px);line-height:1.1;letter-spacing:-.02em;}
+.head .sub {font-size:12px;font-weight:600;letter-spacing:.045em;margin-top:7px;}
+.wall {max-width:760px;margin:12px 0 8px;}
+.slot {border:1px solid color-mix(in srgb,var(--ink) 25%,transparent);background:color-mix(in srgb,var(--ink) 3%,transparent);border-radius:0;}
+.mini {border-radius:0;padding:6% 6% 0;border:1px solid #E1D7CC;transform:rotate(calc(var(--r,0deg) * .35));box-shadow:0 5px 14px rgba(35,22,18,.15);}
+.mini::before {width:22%;height:5%;top:-3%;border-radius:0;background:#C6A278;box-shadow:0 1px 2px rgba(0,0,0,.13);}
+.mini small {line-height:1.15;}
+.bottom {max-width:570px;height:min(32vh,240px);}
+.cam {width:min(65vw,270px,24vh * 1.35);}
+.cam .body {border-radius:8% / 12%;background:linear-gradient(105deg,rgba(255,255,255,.23),transparent 42%,rgba(0,0,0,.14)),linear-gradient(180deg,var(--cam),var(--cam-2));border:1px solid rgba(0,0,0,.15);box-shadow:0 18px 32px rgba(30,20,16,.23),inset 0 2px 0 rgba(255,255,255,.3),inset 0 -4px 0 rgba(0,0,0,.09);}
+.cam .body::after {top:26%;height:42%;background:repeating-linear-gradient(120deg,rgba(255,255,255,.025) 0 1px,transparent 1px 3px),linear-gradient(100deg,#49423E,#24201F);opacity:1;}
+.cam .top {border-radius:4px 4px 0 0;box-shadow:inset 0 2px 0 rgba(255,255,255,.25);}
+.cam .flash {border-radius:2px;background:repeating-linear-gradient(0deg,rgba(0,0,0,.05) 0 1px,transparent 1px 4px),linear-gradient(135deg,#FFF,#CFCCC6);}
+.cam .lens {width:43%;background:radial-gradient(circle at 34% 29%,rgba(155,183,200,.65) 0 4%,transparent 9%),radial-gradient(circle at 42% 40%,#4A5C72 0 7%,#171C27 18%,#0C1018 33%,#3F4146 36% 39%,#16171C 42% 58%,#626165 60% 62%,#1C1D20 64% 74%);border:1px solid #77706A;box-shadow:0 0 0 3px #2F2B29,0 0 0 5px rgba(255,255,255,.22),0 6px 12px rgba(0,0,0,.25);}
+.cam .btn {animation:none;background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 65%,#fff),var(--accent));box-shadow:0 2px 0 rgba(0,0,0,.28);border:1px solid rgba(0,0,0,.12);}
+.cam .slit {height:3%;background:#332D29;}
+.camera-detail {position:absolute;right:9%;bottom:15%;color:var(--cam-ink);font:600 clamp(5px,1.5vw,8px)/1 system-ui,sans-serif;letter-spacing:.08em;}
+.hint {font-weight:600;font-size:13px;animation:none;margin-top:13px;}
+.big {background:rgba(21,17,17,.76);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);overflow-y:auto;}
+.bigIn {width:min(100%,440px);margin:auto;}
+.card {width:min(82vw,400px,54vh);padding:10px 10px 0;border-radius:0;border:1px solid #E4DCD1;box-shadow:0 24px 64px rgba(0,0,0,.3);}
+.card .cap {font-size:clamp(22px,6vw,29px);line-height:1.25;}
+.card .when {font-size:11px;letter-spacing:.05em;}
+.actions button {border-radius:3px;background:color-mix(in srgb,var(--accent) 65%,#35242A);min-height:46px;font-weight:600;}
+.end {padding:12px 18px;border-top:1px solid color-mix(in srgb,var(--ink) 25%,transparent);}
+.end h2 {font-family:"Cormorant Garamond","Noto Serif SC",Georgia,serif;color:var(--ink);font-weight:600;}
+.end p {max-width:520px;font-size:14px;line-height:1.6;}
+.end button {border-radius:3px;min-height:36px;}
+@media(max-height:540px){.stage{padding-top:12px;padding-bottom:8px}.head{padding-bottom:6px}.head h1{font-size:25px}.head .sub{margin-top:3px}.bottom{height:30vh}.hint{margin-top:5px;font-size:12px}.end{padding:4px 8px}.end h2{font-size:21px}.end p{font-size:12px}.end .sign{font-size:16px}.end button{margin-top:3px;min-height:28px}}
+@media(prefers-reduced-motion:reduce){.cam .btn,.hint{animation:none!important}}
+</style>
 </head>
 <body class="st-cover">
 <div class="flashFx" id="flashFx"></div>
+<div class="gallery-frame" aria-hidden="true"></div>
 <main class="stage">
   <header class="head"><h1 id="title"></h1><div class="sub" id="sub"></div></header>
   <section class="wall" id="wall"><div class="grid" id="grid"></div></section>
   <section class="bottom">
     <button class="cam" id="cam" type="button" aria-label="shutter">
-      <span class="top"></span><span class="body"></span><span class="flash"></span><span class="btn"></span><span class="lens"></span><span class="slit"></span>
+      <span class="top"></span><span class="body"></span><span class="flash"></span><span class="btn"></span><span class="lens"></span><span class="slit"></span><span class="camera-detail" aria-hidden="true">01</span>
     </button>
     <div class="hint" id="hint"></div>
     <div class="end">

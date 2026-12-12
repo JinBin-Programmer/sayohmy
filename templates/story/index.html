@@ -117,12 +117,59 @@
 .bars { gap: 5px; }
 .fin button { border-radius: 10px; min-height: 44px; letter-spacing: .1em; }
 </style>
+<style>
+/* Premium 3.0 B: cinematic title sequence and editorial film presentation */
+:root {--gold:#E5CDA3;--ink:#F8F2E9;--ink-soft:rgba(248,242,233,.78);}
+body {background:#100D11;}
+.grain {opacity:.045;}
+#cover,#credits {background:radial-gradient(ellipse at 50% 42%,#392A30,#181319 55%,#100D11 85%);}
+.cinema-frame {position:absolute;inset:clamp(14px,4vw,38px);border:1px solid color-mix(in srgb,var(--gold) 30%,transparent);pointer-events:none;}
+.cinema-frame::before,.cinema-frame::after {content:"";position:absolute;width:30px;height:30px;border:1px solid var(--gold);opacity:.7;}
+.cinema-frame::before{top:-1px;left:-1px;border-right:0;border-bottom:0}.cinema-frame::after{bottom:-1px;right:-1px;border-left:0;border-top:0}
+.cinema-emblem {width:clamp(92px,24vw,146px);height:auto;margin:0 auto 22px;display:block;color:var(--gold);}
+.title-scene {width:min(100%,760px);padding:0 16px 64px;}
+.presents {font-size:11px;letter-spacing:.22em;line-height:1.6;}
+.film,:root[data-lang="en"] .film {font-size:clamp(44px,13vw,110px);line-height:1.06;letter-spacing:-.025em;text-shadow:none;font-weight:500;margin:22px 0;}
+.starring {font-size:13px;letter-spacing:.12em;line-height:1.7;overflow-wrap:anywhere;}
+.starring::before {content:"";display:block;width:50px;height:1px;background:var(--gold);margin:0 auto 19px;}
+.playHint {bottom:calc(9vh + env(safe-area-inset-bottom,0px));animation:none;letter-spacing:.08em;padding:0 28px;font-size:14px;}
+.playHint::before {width:48px;height:48px;line-height:46px;font-size:14px;background:rgba(229,205,163,.08);border-width:1px;}
+#leader {background:radial-gradient(circle,#28221F,#100D11 70%);}
+.leader {border-width:1px;border-color:var(--gold);background:conic-gradient(color-mix(in srgb,var(--gold) 17%,transparent) var(--a,0deg),transparent 0);}
+.leader i {border-width:1px;opacity:.65;}
+.leader::before,.leader::after {opacity:.3;}
+.leader b {color:var(--gold);font-weight:400;}
+.slide .shade {background:linear-gradient(180deg,rgba(0,0,0,.38) 0%,transparent 27%,transparent 38%,rgba(16,13,17,.55) 68%,#100D11 100%);}
+.slide .txt {padding:24px clamp(24px,6vw,62px) 0;bottom:calc(8vh + env(safe-area-inset-bottom,0px));max-width:760px;margin:auto;}
+.slide .chap {font-size:11px;letter-spacing:.18em;}
+.slide .chap::before {content:"";display:inline-block;vertical-align:middle;width:24px;height:1px;background:var(--gold);margin-right:10px;}
+.slide h2,:root[data-lang="en"] .slide h2 {font-size:clamp(34px,10vw,64px);line-height:1.1;letter-spacing:-.018em;font-weight:500;}
+.slide .when,:root[data-lang="en"] .slide .when {letter-spacing:.04em;font-size:15px;}
+.slide p,:root[data-lang="en"] .slide p {font-size:clamp(16px,4.3vw,22px);line-height:1.6;max-width:560px;text-shadow:0 2px 8px rgba(0,0,0,.55);}
+.bars {top:calc(24px + env(safe-area-inset-top,0px));left:56px;right:24px;gap:5px;}
+.bars i {height:2px;background:rgba(255,255,255,.25);}
+.bars i b {background:var(--gold);}
+.sound {top:calc(39px + env(safe-area-inset-top,0px));right:24px;border-radius:4px;min-height:38px;}
+.st-chapters .letterbox::before,.st-chapters .letterbox::after {height:3vh;background:#100D11;}
+.roll h3 {letter-spacing:.22em;}
+.roll .stars {font-size:clamp(28px,7vw,48px);}
+.roll dl {gap:22px 24px;max-width:580px;}
+.roll dt {letter-spacing:.08em;}
+.roll dd {font-size:19px;}
+.fin {padding:32px;}
+.fin b,:root[data-lang="en"] .fin b {font-size:clamp(36px,11vw,72px);line-height:1.15;overflow-wrap:anywhere;}
+.fin button {border-radius:3px;min-height:46px;color:var(--gold);border-color:var(--gold);letter-spacing:.07em;}
+@media(min-width:900px) and (min-height:560px){.slide{background:#100D11}.slide .ph,.slide .vid{inset:5vh 39% 5vh 4%;width:57%;height:90vh;object-fit:cover}.slide .ph{transform-origin:center;clip-path:inset(0)}.slide.on .ph{animation:none}.slide .shade{background:linear-gradient(90deg,transparent 42%,rgba(16,13,17,.36) 56%,#100D11 62%)}.slide .txt{left:63%;right:4%;bottom:50%;transform:translateY(50%);padding:0 16px 0 0;max-width:none}.slide h2,:root[data-lang="en"] .slide h2{font-size:clamp(32px,4.5vw,65px)}.slide p,:root[data-lang="en"] .slide p{font-size:clamp(16px,1.7vw,23px)}}
+@media(max-height:540px){.cinema-emblem{width:66px;margin-bottom:10px}.title-scene{padding-bottom:48px}.film,:root[data-lang="en"] .film{font-size:clamp(34px,10vw,65px);margin:10px 0}.playHint{bottom:4vh}.playHint::before{width:34px;height:34px;line-height:32px;margin-bottom:5px}.slide .txt{bottom:5vh}.slide h2,:root[data-lang="en"] .slide h2{font-size:30px}.slide p,:root[data-lang="en"] .slide p{font-size:15px;line-height:1.45;margin-top:6px}}
+@media(prefers-reduced-motion:reduce){.grain,.playHint{animation:none!important}}
+</style>
 </head>
 <body class="st-cover">
 <div class="grain" aria-hidden="true"></div>
 
 <section class="scr" id="cover" role="button" tabindex="0">
-  <div>
+  <div class="cinema-frame" aria-hidden="true"></div>
+  <div class="title-scene"><svg class="cinema-emblem" viewBox="0 0 140 76" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width=".9"><rect x="19" y="13" width="102" height="50" rx="2"/><path d="M19 23h102M19 53h102M29 13v10m15-10v10m15-10v10m22-10v10m15-10v10m15-10v10M29 53v10m15-10v10m15-10v10m22-10v10m15-10v10m15-10v10"/><path d="M63 29l15 9-15 9Z"/><path d="M0 38h10m120 0h10"/></g></svg>
     <div class="presents" id="presents"></div>
     <div class="film" id="film"></div>
     <div class="starring" id="starring"></div>
