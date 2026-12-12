@@ -98,9 +98,45 @@ h1 { line-height: 1.2; text-wrap: balance; }
 .photo { border-radius: 10px; box-shadow: inset 0 0 0 1px var(--gold); }
 .again { text-underline-offset: 4px; min-height: 40px; }
 </style>
+<style>
+/* Premium 3.0 C: festive presentation box, embossed foil and greeting stationery */
+body{background:radial-gradient(ellipse at 50% 35%,color-mix(in srgb,var(--bg2) 75%,#2B1E21),transparent 70%),linear-gradient(160deg,var(--bg1),color-mix(in srgb,var(--bg2) 75%,#171317))}
+.packet-frame{position:fixed;inset:clamp(13px,3.5vw,35px);border:1px solid color-mix(in srgb,var(--gold) 42%,transparent);pointer-events:none}
+.packet-frame::after{content:"";position:absolute;inset:6px;border:1px solid color-mix(in srgb,var(--gold) 17%,transparent)}
+.packet-frame svg{position:absolute;width:clamp(45px,12vw,86px);color:var(--gold);opacity:.55}
+.packet-frame svg:first-child{left:7px;top:7px}.packet-frame svg:last-child{right:7px;bottom:7px;transform:rotate(180deg)}
+.amb{opacity:.62}
+.wrap{padding:calc(64px + env(safe-area-inset-top,0px)) 24px 52px}
+.wrap>div{width:min(100%,560px)}
+.to{font-size:14px;letter-spacing:.08em;margin-bottom:25px;line-height:1.6}
+.stage{width:min(72vw,310px,51vh * .682)}
+.packet{border-radius:6px;background:linear-gradient(120deg,rgba(255,255,255,.1),transparent 42%,rgba(0,0,0,.12)),linear-gradient(150deg,var(--pk),var(--pk2));box-shadow:0 23px 48px rgba(0,0,0,.34),inset 0 0 0 6px var(--pk2),inset 0 0 0 7px var(--gold)}
+.packet::after{content:"";position:absolute;inset:12px;border:1px solid color-mix(in srgb,var(--gold) 42%,transparent);pointer-events:none}
+.packet .pat{opacity:.25}
+.emblem{width:48%;filter:drop-shadow(0 3px 4px rgba(0,0,0,.13))}
+.flap svg{filter:drop-shadow(0 4px 4px rgba(0,0,0,.15))}
+.seal{background:radial-gradient(circle at 34% 25%,var(--gold2),var(--gold) 68%,color-mix(in srgb,var(--gold) 65%,#7B5524));box-shadow:0 4px 9px rgba(0,0,0,.23),inset 0 0 0 3px rgba(255,255,255,.2);border:1px solid var(--gold2)}
+.hint{font-weight:600;letter-spacing:.045em;font-size:14px;animation:none;border:1px solid color-mix(in srgb,var(--gold) 55%,transparent);padding:11px 22px;display:inline-block}
+.st-cover .packet{animation:none}
+.note{border-radius:3px;box-shadow:0 10px 26px rgba(0,0,0,.22),inset 0 0 0 1px var(--gold)}
+.wish{width:100%;max-width:550px;border-radius:4px;padding:32px 25px 28px;box-shadow:0 20px 50px rgba(0,0,0,.25);border:1px solid var(--gold)}
+.wish::before{content:"";position:absolute;inset:7px;border:1px solid color-mix(in srgb,var(--gold) 52%,transparent);pointer-events:none}
+.wish .art{width:82px;height:82px;margin:-74px auto 18px;box-shadow:inset 0 0 0 1px var(--gold),inset 0 0 0 5px var(--pk),inset 0 0 0 6px var(--gold),0 7px 15px rgba(0,0,0,.18)}
+h1{font-size:clamp(35px,9vw,56px);line-height:1.16}
+:root:not([data-lang="en"]) h1{font-weight:600;letter-spacing:.045em}
+.sub{letter-spacing:.05em;line-height:1.5;margin-bottom:18px}
+.photo{border-radius:0;padding:5px;border:1px solid color-mix(in srgb,var(--gold) 55%,transparent);box-shadow:none}
+.msg{font-size:16px;line-height:1.85;margin-top:20px}
+.gift{border-radius:3px;padding:13px 18px;box-shadow:inset 0 0 0 1px var(--gold);max-width:100%;overflow-wrap:anywhere}
+.sign{margin-top:24px}
+.again{min-height:44px;text-underline-offset:3px}
+@media(min-width:680px){.wish{padding:38px 34px 32px}.stage{width:min(310px,51vh * .682)}}
+@media(prefers-reduced-motion:reduce){.lantern,.twinkle,.snow{animation:none!important}}
+</style>
 </head>
 <body class="st-cover">
 <div class="amb" id="amb" aria-hidden="true"></div>
+<div class="packet-frame" aria-hidden="true"><svg viewBox="0 0 80 80" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width=".8"><path d="M3 76V3h73M10 60V10h50M10 10Q39 13 46 46Q13 39 10 10ZM19 19Q39 23 40 40Q23 39 19 19Z"/><path d="M3 28Q28 25 28 3M3 38Q38 35 38 3"/></g></svg><svg viewBox="0 0 80 80" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width=".8"><path d="M3 76V3h73M10 60V10h50M10 10Q39 13 46 46Q13 39 10 10ZM19 19Q39 23 40 40Q23 39 19 19Z"/><path d="M3 28Q28 25 28 3M3 38Q38 35 38 3"/></g></svg></div>
 <main class="wrap">
   <div>
     <div class="to" id="toLine"></div>

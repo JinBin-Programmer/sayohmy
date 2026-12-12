@@ -110,9 +110,49 @@
 .end .msg { line-height: 1.7; }
 .again { border-radius: 10px; min-height: 40px; }
 </style>
+<style>
+/* Premium 3.0 C: florist atelier and personal thank-you stationery */
+:root{--bg-a:#FAF4EA;--bg-b:#EEDFE0;--accent:#A66376;--soft:#79636D}
+body{background:radial-gradient(ellipse at 50% 24%,var(--bg-a),var(--bg-b) 90%)}
+.floral-frame{position:fixed;inset:clamp(12px,3vw,30px);border:1px solid color-mix(in srgb,var(--accent) 25%,transparent);pointer-events:none}
+.floral-frame svg{position:absolute;width:clamp(65px,20vw,150px);color:var(--accent);opacity:.48}
+.floral-frame svg:first-child{top:8px;left:8px}.floral-frame svg:last-child{bottom:8px;right:8px;transform:rotate(180deg)}
+.rays{background:radial-gradient(circle,rgba(255,255,255,.45),transparent 70%);animation:none}
+.stage{padding:calc(45px + env(safe-area-inset-top,0px)) 24px 25px;justify-content:center;overflow-y:auto}
+.st-grow .stage{justify-content:safe center}
+.head{max-width:550px}
+.head h1{font-size:clamp(30px,7.5vw,50px);line-height:1.18;font-weight:500}
+.head p{font-size:14px;line-height:1.5;font-weight:600}
+.bouquet{width:min(75vw,43vh,390px);margin:18px 0 0}
+.bouquet svg{filter:drop-shadow(0 9px 14px rgba(45,30,36,.10))}
+.bfly{opacity:.75}
+.hint{letter-spacing:.035em;font-size:14px;font-weight:600;animation:none;border:1px solid currentColor;padding:10px 16px;border-radius:3px}
+.tag b{font-size:clamp(17px,4.7vw,24px);max-width:38vw;white-space:normal;overflow-wrap:anywhere}
+.reason{clip-path:none;border:1px solid color-mix(in srgb,var(--accent) 35%,transparent);border-radius:3px;width:min(100%,480px);padding:19px 22px;min-height:0;transform:none;filter:none;box-shadow:0 8px 20px rgba(45,30,36,.09);font-size:clamp(23px,5.5vw,29px)}
+.reason::before{display:none}
+.reason .k{letter-spacing:.09em;color:#805366}
+.btn{margin-top:12px;background:color-mix(in srgb,var(--accent) 65%,#3C2932);border-radius:4px;box-shadow:none;font-weight:600;min-height:46px;padding:12px 26px}
+.btn:active{transform:translateY(1px);box-shadow:none}
+.end{width:min(100%,620px)}
+.st-finale .stage{overflow:visible;justify-content:flex-start}
+.st-finale .bouquet{width:min(58vw,280px);margin-top:18px}
+.card{border-radius:0;margin-top:-22px;padding:40px 26px 32px;border:1px solid color-mix(in srgb,var(--accent) 35%,transparent);box-shadow:0 14px 36px rgba(45,30,36,.12)}
+.card::before{inset:7px;border-width:1px;border-radius:0}
+.card::after{display:none}
+.end h2{font-size:clamp(40px,10vw,64px);font-weight:500;color:color-mix(in srgb,var(--accent) 65%,#4a2a35)}
+.end .name{font-size:clamp(27px,7vw,38px)}
+.end .media{transform:none;padding:6px;box-shadow:none;border:1px solid #E2D4D0}
+.end .msg{font:400 clamp(16px,4.5vw,20px)/1.75 var(--body)}
+.end .list{line-height:1.6;border-top-style:solid}
+.again{border-radius:3px;min-height:44px}
+@media(min-width:820px) and (min-height:650px){.st-cover .stage,.st-grow .stage{display:grid;grid-template-columns:minmax(280px,430px) minmax(300px,480px);grid-template-rows:1fr auto 1fr;gap:14px 42px;max-width:1050px;margin:auto;align-content:center;justify-content:center}.st-cover .head,.st-grow .head{grid-column:2;grid-row:1;align-self:end}.st-cover .bouquet,.st-grow .bouquet{grid-column:1;grid-row:1/4;width:min(100%,420px);margin:auto}.hint,.reason{grid-column:2;grid-row:2;margin:0 auto}.btn{grid-column:2;grid-row:3;align-self:start;justify-self:center}}
+@media(max-height:630px) and (max-width:819px){.stage{padding-top:22px;justify-content:safe center}.head h1{font-size:25px}.bouquet{width:min(64vw,32vh,300px);margin-top:8px}.reason{margin-top:8px;padding:12px 18px;font-size:21px}.btn{margin-top:8px}}
+@media(prefers-reduced-motion:reduce){.fl .head-g,.hint{animation:none!important}}
+</style>
 </head>
 <body class="st-cover">
 <div class="rays" aria-hidden="true"></div>
+<div class="floral-frame" aria-hidden="true"><svg viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width=".9"><path d="M4 96C13 43 53 14 96 4M20 66C10 46 20 30 33 20c6 17 2 32-13 46ZM39 43C37 23 51 11 65 10c-2 18-13 29-26 33ZM33 64c18 5 32-3 41-16-17-3-30 3-41 16ZM60 24c14 7 27 0 35-12-14-4-26 0-35 12Z"/></g></svg><svg viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width=".9"><path d="M4 96C13 43 53 14 96 4M20 66C10 46 20 30 33 20c6 17 2 32-13 46ZM39 43C37 23 51 11 65 10c-2 18-13 29-26 33ZM33 64c18 5 32-3 41-16-17-3-30 3-41 16ZM60 24c14 7 27 0 35-12-14-4-26 0-35 12Z"/></g></svg></div>
 <main class="stage" id="stage">
   <div class="head"><h1 id="intro"></h1><p id="forLine"></p></div>
   <button class="bouquet" id="bouquet" type="button" aria-label="bouquet"><svg viewBox="0 0 300 360" id="svg" aria-hidden="true"></svg><span class="tag"><b id="tagText"></b></span></button>

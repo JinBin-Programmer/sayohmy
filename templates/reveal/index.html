@@ -135,11 +135,66 @@
 .tally { border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 8px 22px rgba(63,53,80,.08); }
 .cd b { font-variant-numeric: tabular-nums; }
 </style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&amp;family=Noto+Serif+SC:wght@400;600&amp;display=swap">
+<style>
+/* Premium 3.0 C: modern pastel surprise, studio presentation and reveal card */
+:root{--bg-a:#FBF3F2;--bg-b:#EDF1F4;--ink:#473D51;--soft:#746A7D;--girl:#B96E94;--girl-2:#EFD3DE;--boy:#6489B0;--boy-2:#D5E5F0}
+body{background:radial-gradient(ellipse at 20% 15%,var(--boy-2),transparent 65%),radial-gradient(ellipse at 80% 80%,var(--girl-2),transparent 65%),linear-gradient(150deg,var(--bg-a),var(--bg-b))}
+.scene{padding:24px;overflow-y:auto}
+.scene>.reveal-panel{position:relative;width:min(100%,510px);background:var(--card);border:1px solid var(--line);padding:clamp(24px,5vw,44px) 20px;box-shadow:0 12px 36px rgba(45,32,55,.08)}
+.reveal-panel::before{content:"";position:absolute;inset:6px;border:1px solid var(--line);pointer-events:none}
+.cover .duo{width:min(52vw,200px,27vh);margin:0 auto 16px}
+.duo svg{filter:drop-shadow(0 8px 13px rgba(63,53,80,.1))}
+.cover h1,.guess h2,.reveal h2,.result h1{font-family:"Cormorant Garamond","Noto Serif SC",Georgia,serif;font-weight:600;letter-spacing:-.015em}
+.cover h1{font-size:clamp(33px,8vw,52px)}
+.cover h1 em{background:none;color:var(--ink)}
+.intro{font-size:15px;margin:10px 0 14px}
+.due{font-weight:600;border-radius:3px;border:1px solid var(--line);padding:8px 14px}
+.btn{background:color-mix(in srgb,var(--ink) 86%,#342938);border-radius:4px;min-height:48px;box-shadow:none;font-weight:600;font-size:16px}
+:root[data-theme="night"] .btn{color:#30283C;background:#E8CFA4}
+.btn:active{transform:translateY(1px);box-shadow:none}
+.guess h2{font-size:clamp(30px,7vw,44px)}
+.picks{gap:12px}
+.picks button{padding:24px 8px 20px;border-radius:4px;border:1px solid var(--line);box-shadow:none;color:#3F3550}
+.picks .b{background:color-mix(in srgb,var(--boy-2) 70%,#fff)}
+.picks .g{background:color-mix(in srgb,var(--girl-2) 70%,#fff)}
+.picks button:hover{transform:translateY(-3px)}
+.picks b{font:600 clamp(18px,5vw,26px)/1.2 var(--body)}
+.picks small{letter-spacing:.08em}
+.picks .mine::after{border-radius:3px;transform:none;right:4px;top:4px;color:#30283C;font-size:10px}
+.reveal{background:radial-gradient(ellipse 52% 45% at 50% 50%,rgba(246,227,210,.48),transparent 75%),linear-gradient(180deg,#28212E,#524151)}
+.reveal h2{font-size:clamp(30px,7vw,44px);text-shadow:none}
+.reveal .hint{border-radius:3px;animation:none;font-weight:600}
+.bigBalloon{width:min(58vw,250px,40vh)}
+.box .base{border-radius:4px 4px 8px 8px;background:linear-gradient(110deg,#FFFDF7,#E4D9DA);box-shadow:0 18px 32px rgba(0,0,0,.25)}
+.box .lid{border-radius:4px;background:linear-gradient(145deg,#FFFDF7,#EFE3E4)}
+.box .base::before,.box .lid::before{background:linear-gradient(90deg,var(--boy),color-mix(in srgb,var(--girl) 55%,#fff),var(--girl))}
+.scratch{border:2px solid #C9AD78;border-radius:4px}
+.scratch .under{font-family:"Cormorant Garamond","Noto Serif SC",Georgia,serif}
+.cd b{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500}
+.result{padding:calc(42px + env(safe-area-inset-top,0px)) 22px 44px}
+.result>*{max-width:580px}
+.bunch{width:130px!important;animation:float 5s ease-in-out infinite}
+.eyebrow{font-weight:600;letter-spacing:.12em;color:color-mix(in srgb,var(--ans) 70%,var(--ink))}
+.result h1{font-size:clamp(47px,12vw,78px);line-height:1.06;text-shadow:none;color:color-mix(in srgb,var(--ans) 65%,var(--ink));margin:12px auto 8px}
+:root[data-theme="night"] .result h1{color:color-mix(in srgb,var(--ans) 45%,#fff)}
+.baby{font-family:"Cormorant Garamond","Noto Serif SC",Georgia,serif;font-size:clamp(25px,6vw,36px)}
+.media{transform:none;border-radius:0;padding:7px;border:1px solid var(--line);box-shadow:none}
+.media img,.media video{border-radius:0}
+.msg{background:var(--card);padding:26px 22px;border:1px solid var(--line);line-height:1.7;font-size:16px}
+.tally{border-radius:4px;padding:22px 16px;border:1px solid var(--line);box-shadow:none}
+.bar{height:28px;border-radius:3px}
+.bar i{font-size:12px}
+.sign{font-family:"Cormorant Garamond","Noto Serif SC",Georgia,serif;font-size:26px}
+.ghost{border-radius:3px;min-height:44px;border:1px solid currentColor}
+@media(max-height:600px){.scene>.reveal-panel{padding:16px 14px}.cover .duo{width:min(45vw,150px,24vh);margin-bottom:8px}.intro{margin:6px 0}.cover h1{font-size:30px}.due{margin-bottom:12px}.reveal .hint{margin-top:10px}.bigBalloon{width:min(50vw,190px,36vh)}}
+@media(prefers-reduced-motion:reduce){.bunch,.duo{animation:none!important}}
+</style>
 </head>
 <body class="st-cover">
 
 <section class="scene cover" id="cover">
-  <div>
+  <div class="reveal-panel">
     <div class="duo" aria-hidden="true"><svg viewBox="0 0 220 230"></svg></div>
     <p class="intro" id="intro"></p>
     <h1 id="who"></h1>
@@ -149,7 +204,7 @@
 </section>
 
 <section class="scene guess" id="guess">
-  <div>
+  <div class="reveal-panel">
     <h2 id="question"></h2>
     <div class="picks">
       <button class="b" type="button" data-v="a"><svg viewBox="0 0 100 70" aria-hidden="true"><path d="M50 35 L12 14 Q4 35 12 56 Z M50 35 L88 14 Q96 35 88 56 Z" fill="#fff"/><rect x="40" y="25" width="20" height="20" rx="6" fill="#fff"/><path d="M50 35 L16 20 Q12 35 16 50 Z M50 35 L84 20 Q88 35 84 50 Z" fill="currentColor" opacity=".15"/></svg><small>Team</small><b id="boyL"></b></button>

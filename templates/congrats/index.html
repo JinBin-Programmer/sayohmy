@@ -120,9 +120,58 @@
 .end .msg { font-family: var(--body); font-weight: 700; line-height: 1.7; }
 .name { text-wrap: balance; overflow-wrap: anywhere; }
 </style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&amp;family=Noto+Serif+SC:wght@400;600&amp;display=swap">
+<style>
+/* Premium 3.0 C: awards theatre and commemorative certificate */
+:root{--bg-a:#FAF5E9;--bg-b:#EDE2D6;--accent:#9C6659;--ink:#45382F;--soft:#75685C;--card-ink:#45382F}
+body{background:linear-gradient(160deg,var(--bg-a),var(--bg-b))}
+.cover{background:radial-gradient(ellipse 60% 70% at 50% 40%,#57402F,#22171A 70%,#100C0E)}
+.cover .theatre-frame{position:absolute;inset:24px 20px 16%;border:1px solid rgba(231,205,158,.45);pointer-events:none}
+.theatre-frame::after{content:"";position:absolute;inset:7px;border:1px solid rgba(231,205,158,.16)}
+.spot{background:conic-gradient(from 168deg at 50% 0%,transparent 0,rgba(255,240,200,.23) 12deg,transparent 24deg);animation-duration:9s}
+.floor{background:linear-gradient(180deg,#4B3932,#211719);box-shadow:0 -8px 25px rgba(0,0,0,.3)}
+.curtain{background:repeating-linear-gradient(90deg,#431B2B 0%,#78334C 10%,#4C2032 20%,#321521 25%);box-shadow:inset 0 0 30px rgba(0,0,0,.45)}
+.curtain::after{background:linear-gradient(#3C1525,transparent)}
+.valance{height:45px;background:linear-gradient(180deg,#6C2E44,#431B2B);border-bottom:1px solid #C5A876}
+.valance::after{height:1px;bottom:-5px;background:#C5A876}
+.center h1{font-family:"Cormorant Garamond","Noto Serif SC",Georgia,serif;font-weight:600;font-size:clamp(29px,7vw,47px);text-shadow:none}
+.marquee{background:transparent;border:1px solid #D8BC86;border-radius:3px;box-shadow:none;color:#F0D8B2;font-size:12px;letter-spacing:.12em}
+.open{border-radius:4px;background:linear-gradient(135deg,#F3DFB6,#C7A46D);min-height:48px;box-shadow:0 6px 18px rgba(0,0,0,.22);font-weight:700}
+.medal .rib{background:linear-gradient(90deg,color-mix(in srgb,var(--accent) 60%,#382735),var(--accent) 48%,color-mix(in srgb,var(--accent) 60%,#382735))}
+.medal .disc{background:radial-gradient(circle at 34% 28%,#FFF4D7,#D8B77A 45%,#B18B4D 78%,#8F6836);box-shadow:inset 0 0 0 5px rgba(255,255,255,.2),inset 0 0 0 7px rgba(120,80,25,.28),0 10px 24px rgba(0,0,0,.22)}
+.medal .disc::after{animation-duration:7s;opacity:.4}
+.medal .wreath{color:#B59A62}
+.show{max-width:780px;padding:calc(48px + env(safe-area-inset-top,0px)) 22px 56px}
+.award-sheet{position:relative;background:var(--card);border:1px solid color-mix(in srgb,var(--accent) 35%,transparent);padding:34px 18px;isolation:isolate}
+.award-sheet::before{content:"";position:absolute;inset:7px;border:1px solid color-mix(in srgb,var(--accent) 22%,transparent);pointer-events:none}
+.banner{display:block;padding:0;margin:0 0 16px}
+.banner::before{display:none}
+.banner h1,.name,.what,.cheers h2{font-family:"Cormorant Garamond","Noto Serif SC",Georgia,serif;font-weight:600}
+.banner h1{font-size:clamp(32px,8vw,52px);color:var(--ink);text-shadow:none}
+.name{color:var(--ink);background:none;filter:none;font-size:clamp(40px,11vw,72px)}
+.st-show .show .award-sheet>.medal{animation:swingIn 1.3s cubic-bezier(.3,1.4,.5,1) both;transform-origin:50% 0}
+.tag{background:transparent;border:1px solid color-mix(in srgb,var(--accent) 45%,transparent);color:var(--ink);border-radius:3px;font-size:11px}
+.what{font-size:clamp(23px,6vw,32px);line-height:1.4}
+.when{font-weight:600}
+.cheers h2{font-size:clamp(27px,7vw,38px)}
+.wall{columns:2;column-gap:16px}
+.bub{background:color-mix(in srgb,var(--k) 27%,#fffdf7);border:1px solid rgba(60,40,25,.1);border-radius:3px;box-shadow:none;padding:19px 14px}
+.bub.in{transform:none}
+.bub::before{width:9px;height:9px;margin-left:-4.5px;top:-4px;box-shadow:none;background:var(--pin)}
+.plaque{border:1px solid color-mix(in srgb,var(--accent) 40%,transparent);border-radius:0;padding:35px 24px;box-shadow:none;background-clip:border-box}
+.plaque::before{display:none}
+.plaque::after{inset:7px;border:1px solid color-mix(in srgb,var(--accent) 25%,transparent);border-radius:0}
+.end .media{transform:none;padding:6px;box-shadow:none}
+.end .msg{font:400 clamp(16px,4.5vw,20px)/1.75 var(--body)}
+.again{border-radius:4px;min-height:44px;box-shadow:none;background:color-mix(in srgb,var(--accent) 65%,#352931);font-weight:600}
+@media(min-width:650px){.award-sheet{padding:42px 36px}.wall{columns:3}.plaque{padding:42px}}
+@media(max-width:350px){.wall{columns:1}.show{padding-inline:16px}}
+@media(prefers-reduced-motion:reduce){.medal .disc::after,.st-show .show .award-sheet>.medal{animation:none!important}}
+</style>
 </head>
 <body class="st-cover">
 <section class="cover" id="cover">
+  <div class="theatre-frame" aria-hidden="true"></div>
   <div class="spot" aria-hidden="true"></div>
   <div class="floor" aria-hidden="true"></div>
   <div class="center">
@@ -136,12 +185,14 @@
 </section>
 
 <main class="show" id="show">
+  <div class="award-sheet">
   <div class="banner"><h1 id="title"></h1></div>
   <div class="name gold" id="name"></div>
   <div class="medal" id="medal" aria-hidden="true"></div>
   <div class="tag" id="tag"></div>
   <div class="what" id="what"></div>
   <div class="when" id="when"></div>
+  </div>
   <section class="cheers" id="cheersSec" hidden><h2 id="cheersTitle"></h2><div class="wall" id="cheers"></div></section>
   <section class="end" id="endSec">
     <div class="plaque">

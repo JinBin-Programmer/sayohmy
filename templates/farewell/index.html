@@ -111,6 +111,54 @@
 .big button { min-height: 44px; border-radius: 11px; }
 .finale .polaroid { border-radius: 5px; box-shadow: 0 12px 30px rgba(0,0,0,.20); }
 </style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&amp;family=Noto+Serif+SC:wght@400;600&amp;display=swap">
+<style>
+/* Premium 3.0 C: archival memory board and printed farewell card */
+:root{--board:#E9D5BD;--board-2:#D8BCA1;--frame:#A18165;--grain:rgba(80,40,10,.035);--ink:#43342D;--soft:#756253}
+.board-bg{background:radial-gradient(circle,var(--grain) 0 1px,transparent 1.3px) 0 0/10px 10px,linear-gradient(150deg,var(--board),var(--board-2));box-shadow:inset 0 0 0 5px var(--frame),inset 0 0 0 9px color-mix(in srgb,var(--frame) 65%,var(--board))}
+.cover{padding:26px}
+.fold{width:min(82vw,390px,63vh * .75)}
+.fold .inside,.fold .front{border-radius:2px;padding:30px 24px}
+.fold .inside{box-shadow:0 20px 40px rgba(35,22,14,.18)}
+.fold .front{background:#FFF9EF;box-shadow:0 20px 40px rgba(35,22,14,.18),inset 0 0 0 9px #FFF9EF,inset 0 0 0 10px #DCC7A8}
+.fold .front>div{width:100%;color:#49382F}
+.fold .inside p{color:#6E5642}
+.fold .front .intro{color:#6E5642}
+.front .to,.board header h1,.finale h1,.finale .name{font-family:"Cormorant Garamond","Noto Serif SC",Georgia,serif;font-weight:600}
+.front .to{font-size:clamp(36px,10vw,62px);line-height:1.1}
+.front .day{letter-spacing:.1em;font-size:11px;color:#95734E}
+.front .plane{width:60px;margin:18px auto 10px}
+.front .tap{color:#8F5867;font-size:12px;letter-spacing:.05em}
+.board{max-width:1080px;padding:calc(44px + env(safe-area-inset-top,0px)) 24px 70px}
+.board header{border-bottom:1px solid color-mix(in srgb,var(--ink) 25%,transparent);padding:0 8px 23px;margin-bottom:30px}
+.board header h1{font-size:clamp(35px,8vw,56px);text-shadow:none}
+.board header p{font-weight:600;line-height:1.55}
+.notes{grid-template-columns:repeat(auto-fit,minmax(min(100%,155px),1fr));gap:18px 12px}
+.note{background:color-mix(in srgb,var(--n,#ffe27a) 34%,#FFFCF6);padding:22px 14px 16px;border-radius:2px;border:1px solid rgba(70,45,26,.12);box-shadow:0 6px 16px rgba(35,22,14,.09);transform:rotate(calc(var(--r,0deg) * .18))}
+.note::after{display:none}
+.note .pin{width:12px;height:12px;margin-left:-6px;top:-6px;box-shadow:0 2px 4px rgba(0,0,0,.18)}
+:root[data-pin="tape"] .note .pin{width:58px;height:17px;margin-left:-29px;top:-8px}
+.note .txt{font-size:clamp(17px,4.8vw,22px);line-height:1.45}
+.note .who{font-size:12px;font-weight:700}
+.note .media img,.note .media video{border-radius:0}
+.more{background:#784A56;border-radius:4px;min-height:48px;box-shadow:none;animation:none;font-weight:600}
+.modal{background:rgba(27,22,20,.70);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.big{background:color-mix(in srgb,var(--n,#ffe27a) 30%,#FFFCF6);width:min(100%,550px);padding:32px 24px;border:1px solid rgba(70,45,26,.15);border-radius:3px;box-shadow:0 24px 60px rgba(0,0,0,.25)}
+.modal.on .big{transform:none}
+.big .txt{font-size:clamp(24px,6vw,31px);line-height:1.5}
+.big button{border-radius:3px;min-height:44px;background:#fffaf4;border:1px solid rgba(70,45,26,.15)}
+.finale{max-width:780px;margin:auto;padding:calc(58px + env(safe-area-inset-top,0px)) 24px 60px}
+.finale-heading{border:1px solid color-mix(in srgb,var(--ink) 25%,transparent);padding:30px 18px;background:color-mix(in srgb,var(--board) 75%,transparent)}
+.finale h1{font-size:clamp(40px,11vw,78px);color:var(--ink);text-shadow:none}
+.finale .name{font-size:clamp(26px,7vw,44px)}
+.finale .next{border-radius:3px;box-shadow:none;font-size:13px}
+.finale .polaroid{transform:none;border-radius:0;max-width:520px;padding:8px 8px 22px;box-shadow:0 8px 24px rgba(35,22,14,.13)}
+.finale .msg{transform:none;max-width:none;line-height:1.65;padding:32px 24px;border:1px solid rgba(70,45,26,.12);box-shadow:none}
+.again{border-radius:3px;min-height:44px;background:transparent;border:1px solid currentColor}
+@media(min-width:680px){.notes{grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:24px}.note{padding:25px 20px}.finale-heading{padding:44px 24px}}
+@media(max-height:550px){.fold .front,.fold .inside{padding:18px 14px}.front .to{font-size:30px}.front .intro{margin:7px 0;font-size:13px}.front .plane{width:40px;margin:7px auto}.front .day,.front .tap{font-size:10px}}
+@media(prefers-reduced-motion:reduce){.more{animation:none!important}}
+</style>
 </head>
 <body class="st-cover">
 <div class="board-bg" aria-hidden="true"></div>
@@ -139,9 +187,11 @@
 <div class="modal" id="modal"><div class="big" id="big"><div class="media" id="bigMedia"></div><div class="txt" id="bigTxt"></div><div class="who" id="bigWho"></div><button type="button" id="bigClose"></button></div></div>
 
 <section class="finale" id="finale">
+  <div class="finale-heading">
   <h1 id="title"></h1>
   <div class="name" id="name"></div>
   <div class="next" id="next" hidden></div>
+  </div>
   <div class="polaroid" id="photo" hidden></div>
   <div class="msg" id="msg"></div>
   <div class="sign" id="sign"></div>

@@ -82,9 +82,43 @@ h1 { line-height: 1.18; text-wrap: balance; }
 .msg { line-height: 1.8; }
 .to { overflow-wrap: anywhere; }
 </style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&amp;family=Noto+Serif+SC:wght@400;600&amp;display=swap">
+<style>
+/* Premium 3.0 C: romantic festival stationery, distinct themed art and foil reveal */
+.t-valentine{--bg1:#3F172A;--bg2:#85405A;--card:#FFF6F4;--ink:#532D3C;--soft:#805766;--accent:#A34F6B}
+.t-n520{--bg1:#151022;--bg2:#36223E;--card:#21182E;--ink:#F7E9F0;--soft:#CDB6CB;--accent:#E1A0BD}
+.t-qixi{--bg1:#0C1329;--bg2:#293A61;--card:#FAF5E9;--ink:#303E5E;--soft:#68738B;--accent:#9A783F}
+body{background:radial-gradient(ellipse at 50% 25%,color-mix(in srgb,var(--bg2) 80%,#AC8997),transparent 70%),linear-gradient(160deg,var(--bg1),var(--bg2))}
+.festival-frame{position:fixed;inset:clamp(12px,3.5vw,32px);pointer-events:none;border:1px solid rgba(240,222,208,.28)}
+.festival-frame::after{content:"";position:absolute;inset:6px;border:1px solid rgba(240,222,208,.12)}
+.festival-frame svg{position:absolute;width:clamp(40px,12vw,84px);color:#E6C9A2;opacity:.6}
+.festival-frame svg:first-child{top:6px;left:6px}.festival-frame svg:last-child{bottom:6px;right:6px;transform:rotate(180deg)}
+.wrap{padding:calc(50px + env(safe-area-inset-top,0px)) 23px 38px}
+.card{width:min(100%,550px);border-radius:4px;padding:35px 25px 30px;border:1px solid color-mix(in srgb,var(--accent) 40%,transparent);box-shadow:0 20px 54px rgba(0,0,0,.25)}
+.card::before{content:"";position:absolute;inset:7px;border:1px solid color-mix(in srgb,var(--accent) 22%,transparent);pointer-events:none}
+.t-n520 .card{box-shadow:0 0 0 1px rgba(225,160,189,.25),0 20px 54px rgba(0,0,0,.35)}
+.art{height:clamp(128px,35vw,185px);margin-bottom:12px}
+.art svg{height:100%;filter:drop-shadow(0 7px 10px rgba(0,0,0,.07))}
+.art .neon{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;font-size:clamp(72px,21vw,100px);letter-spacing:-.04em;color:var(--accent);text-shadow:0 0 20px rgba(225,160,189,.35);animation:none}
+h1{font-size:clamp(44px,12vw,68px);margin:8px 0 12px;line-height:1.12}
+:root:not([data-lang="en"]) h1{font-size:clamp(31px,8vw,46px);letter-spacing:.025em}
+.t-n520 h1{font-family:"Cormorant Garamond","Noto Serif SC",Georgia,serif;text-shadow:none}
+.to{font-size:14px;letter-spacing:.05em;line-height:1.6}
+.openBtn{border-radius:4px;min-height:48px;padding:12px 30px;font-weight:600;animation:none;box-shadow:none;background:color-mix(in srgb,var(--accent) 78%,#3F2833)}
+.t-n520 .openBtn{background:#E1A0BD;color:#342137}
+.scratch{border-radius:4px;border:1px solid color-mix(in srgb,var(--accent) 45%,transparent);margin-top:24px}
+.hidden b{font-size:clamp(36px,10vw,62px)}
+.progress{letter-spacing:.04em}
+.msg{font-size:16px;line-height:1.85;padding:18px 3px 0;border-top:1px solid color-mix(in srgb,var(--accent) 25%,transparent)}
+.msg .sign{margin-top:20px}
+.again{min-height:44px;text-underline-offset:3px}
+@media(min-width:680px){.card{padding:45px 38px 36px}.art{height:190px}}
+@media(prefers-reduced-motion:reduce){.art .neon,.openBtn{animation:none!important}}
+</style>
 </head>
 <body class="st-cover">
 <div class="milky" aria-hidden="true"></div>
+<div class="festival-frame" aria-hidden="true"><svg viewBox="0 0 80 80" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width=".8"><path d="M3 76V3h73M10 60V10h50M10 10Q39 13 46 46Q13 39 10 10ZM19 19Q39 23 40 40Q23 39 19 19Z"/><path d="M3 28Q28 25 28 3M3 38Q38 35 38 3"/></g></svg><svg viewBox="0 0 80 80" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width=".8"><path d="M3 76V3h73M10 60V10h50M10 10Q39 13 46 46Q13 39 10 10ZM19 19Q39 23 40 40Q23 39 19 19Z"/><path d="M3 28Q28 25 28 3M3 38Q38 35 38 3"/></g></svg></div>
 <div class="sky" id="sky" aria-hidden="true"></div>
 <main class="wrap">
   <section class="card">
