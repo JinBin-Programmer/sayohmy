@@ -440,6 +440,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Noto+Serif+SC:wght@600;700&amp;display=swap">
 <link rel="stylesheet" href="shop/ui-redesign-v2.css">
 <link rel="stylesheet" href="shop/template-preview.css">
+<link rel="stylesheet" href="shop/gift-finder.css">
 </head>
 <body>
 <div class="floaties" id="floaties" aria-hidden="true"></div>
@@ -490,7 +491,19 @@
 
 <section id="templates"><div class="wrap">
   <div class="head"><h2 data-t="tplTitle"></h2><p class="sub" data-t="tplSub"></p></div>
+  <section class="gift-finder" aria-labelledby="gfTitle">
+    <div class="gf-intro"><div id="gfMochi" aria-hidden="true"></div><div><h3 id="gfTitle"></h3><p id="gfSubtitle"></p></div></div>
+    <form id="gfForm" class="gf-form">
+      <label><span id="gfWhoLabel"></span><select id="gfWho"></select></label>
+      <label><span id="gfOccLabel"></span><select id="gfOcc"></select></label>
+      <label><span id="gfMoodLabel"></span><select id="gfMood"></select></label>
+      <button type="submit" class="btn primary" id="gfFind"></button>
+    </form>
+  </section>
+  <div class="gf-toolbar"><div class="gf-search"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/></svg><input type="search" id="gfSearch" autocomplete="off"></div><button id="gfSaved" type="button" class="btn ghost" aria-pressed="false"></button><button id="gfReset" type="button" class="btn ghost" hidden></button></div>
   <div class="occ" id="occ"></div>
+  <div class="gf-summary"><span id="gfSummary" role="status" aria-live="polite"></span><button type="button" id="gfBrowse" hidden></button></div>
+  <div id="gfEmpty" hidden role="status"></div>
   <div class="grid" id="grid"></div>
   <button class="btn ghost more" id="moreTpl" type="button"></button>
 </div></section>
@@ -622,6 +635,8 @@
 <script src="templates/registry.js"></script>
 <script src="shop/config.js"></script>
 <script src="shop/preview-scenes.js"></script>
+<script src="shop/gift-finder.js"></script>
+<script src="shop/gift-copy.js"></script>
 <script src="shop/template-preview.js"></script>
 <script src="editor/vendor/qrcode.js"></script>
 <script src="editor/mascot.js"></script>
@@ -935,6 +950,32 @@
 
   // ---- 模板：按场合筛 ----
   let occ = SEASON ? 'season' : 'all', showAll = false;
+  let query = '', savedOnly = false, recommendations = null, saved = new Set();
+  try { const a=JSON.parse(localStorage.getItem('som-favorites-v1')||'[]'); if(Array.isArray(a)) saved=new Set(a.filter(id=>ids.includes(id))); } catch {}
+  const gf = i => (window.SOMGiftCopy[lang] || window.SOMGiftCopy.en)[i];
+  const gfItems = list => list.map(id=>{const s=JTS.schemas[id];return {id,name:tx(s.name),category:tx(s.category),description:tx(s.tagline),occasions:s.occasions||[],keywords:OCC.filter(o=>(s.occasions||[]).includes(o.id)).map(occName)}});
+  const gfOptions=(el,options)=>{const keep=el.value;el.replaceChildren(...options.map(([v,label])=>new Option(label,v)));if(options.some(o=>o[0]===keep))el.value=keep;};
+  function paintFinder(){
+    $('gfMochi').innerHTML=mochiSvg(false);
+    ['gfTitle','gfSubtitle','gfWhoLabel','gfOccLabel','gfMoodLabel','gfFind'].forEach((id,i)=>$(id).textContent=gf(i));
+    gfOptions($('gfWho'),['anyone','partner','crush','friend','family','colleague'].map((v,i)=>[v,gf(6+i)]));
+    gfOptions($('gfOcc'),[['all',t('all')],...OCC.map(o=>[o.id,occName(o)])]);
+    gfOptions($('gfMood'),['any','romantic','playful','emotional','elegant'].map((v,i)=>[v,gf(12+i)]));
+    $('gfSearch').placeholder=gf(17);$('gfSearch').setAttribute('aria-label',gf(17));
+    $('gfReset').textContent=gf(22);$('gfBrowse').textContent=gf(26);$('gfEmpty').textContent=gf(21);
+  }
+  function clearDiscovery(){query='';savedOnly=false;recommendations=null;$('gfSearch').value='';}
+  $('gfForm').addEventListener('submit',e=>{
+    e.preventDefault();
+    clearDiscovery();occ='all';showAll=true;
+    recommendations=window.SOMGiftFinder.recommend(gfItems(ids.filter(id=>JTS.schemas[id])),{recipient:$('gfWho').value,occasion:$('gfOcc').value,mood:$('gfMood').value});
+    paintTemplates();$('gfSummary').scrollIntoView({block:'nearest',behavior:reduce?'auto':'smooth'});
+  });
+  $('gfSearch').addEventListener('input',e=>{query=e.target.value;recommendations=null;showAll=true;paintTemplates();});
+  $('gfSaved').addEventListener('click',()=>{savedOnly=!savedOnly;recommendations=null;showAll=true;paintTemplates();});
+  function resetDiscovery(){clearDiscovery();occ=SEASON?'season':'all';showAll=false;paintTemplates();}
+  $('gfReset').addEventListener('click',resetDiscovery);$('gfBrowse').addEventListener('click',()=>{clearDiscovery();occ='all';showAll=true;paintTemplates()});
+
   // 卡片上面那张图：模板最精彩那一刻的真截图（shop/thumbs/<en|zh|ms>/<模板>.jpg，mochi_promo 的 tools/thumbs.sh 做的）；载入前先显示原本的颜色
   const thumbLang = () => (/^zh/.test(lang) ? 'zh' : lang === 'ms' ? 'ms' : 'en');
   // New poster files are captured from the current templates; no fallback to the legacy JPGs.
@@ -948,7 +989,14 @@
     $('occ').innerHTML = (SEASON ? '<button type="button" data-o="season" class="' + (occ === 'season' ? 'on' : '') + '">' + esc(t('sChip_' + seasonKey)) + '<b>' + SEASON.tpls.filter((id) => JTS.schemas[id]).length + '</b></button>' : '') +
       '<button type="button" data-o="all" class="' + (occ === 'all' ? 'on' : '') + '">' + t('all') + '<b>' + list.length + '</b></button>' +
       OCC.filter((o) => count(o.id)).map((o) => '<button type="button" data-o="' + o.id + '" class="' + (occ === o.id ? 'on' : '') + '">' + esc(occName(o)) + '<b>' + count(o.id) + '</b></button>').join('');
-    const shown = occ === 'season' ? SEASON.tpls.filter((id) => JTS.schemas[id]) : list.filter((id) => occ === 'all' || (JTS.schemas[id].occasions || []).includes(occ));
+    let shown = recommendations !== null ? recommendations.filter(id=>list.includes(id)) : occ === 'season' ? SEASON.tpls.filter((id) => JTS.schemas[id]) : list.filter((id) => occ === 'all' || (JTS.schemas[id].occasions || []).includes(occ));
+    if(savedOnly)shown=shown.filter(id=>saved.has(id));
+    if(query.trim())shown=window.SOMGiftFinder.search(gfItems(shown),query).map(x=>x.id);
+    $('gfSaved').textContent='♡ '+gf(18)+' ('+saved.size+')';$('gfSaved').setAttribute('aria-pressed',String(savedOnly));
+    $('gfReset').hidden=!(query.trim()||savedOnly||recommendations!==null||occ!==(SEASON?'season':'all'));
+    $('gfBrowse').hidden=recommendations===null;
+    $('gfSummary').textContent=(recommendations!==null?gf(20)+' · ':'')+gf(25).replace('{n}',shown.length);
+    $('gfEmpty').hidden=shown.length!==0;
     $('grid').innerHTML = shown.map((id, k) => {
       const s = JTS.schemas[id];
       const hasVideo = JSON.stringify(s.fields).includes('"media"');
@@ -959,7 +1007,7 @@
         '<div class="som-preview-window"><div class="som-preview-placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="4" y="6" width="16" height="12" rx="2"/><path d="m10 9 5 3-5 3z" fill="currentColor" stroke="none"/></svg><span>' + name + '</span></div><img class="som-preview-poster" loading="lazy" decoding="async" alt="" data-src="' + posterPath(id) + '"></div>' +
         '<div class="som-preview-info"><small>' + category + '</small><strong>' + name + '</strong><span>' + desc + '</span><small>' + price + '</small></div>' +
         '<b>' + category + '</b><button class="som-preview-toggle" type="button" aria-pressed="false" aria-label="' + esc(t('demo')) + ': ' + name + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="4" y="6" width="16" height="12" rx="2"/><path d="m10 9 5 3-5 3z" fill="currentColor" stroke="none"/></svg>' + esc(t('demo')) + '</button>' + (hasVideo ? '<i>' + esc(t('video')) + '</i>' : '') + '</div><div class="body">' +
-        '<h3>' + esc(tx(s.name)) + ' <small class="from">' + esc(t('fromPrice').replace('{n}', from)) + '</small></h3><p>' + esc(tx(s.tagline)) + '</p><div class="acts">' +
+        '<div class="gf-card-title"><h3>' + esc(tx(s.name)) + ' <small class="from">' + esc(t('fromPrice').replace('{n}', from)) + '</small></h3><button class="gf-heart" type="button" data-favorite="' + id + '" aria-pressed="' + saved.has(id) + '" aria-label="' + esc(gf(saved.has(id)?24:23)+': '+tx(s.name)) + '">' + (saved.has(id)?'♥':'♡') + '</button></div><p>' + esc(tx(s.tagline)) + '</p><div class="acts">' +
         '<a class="btn ghost" target="_blank" rel="noopener" data-demo="' + id + '" href="' + esc(demoUrl) + '">' + t('demo') + '</a>' +
         '<a class="btn primary" href="editor.html?t=' + id + seasonQ(id) + (pendingCode ? '&c=' + pendingCode : '') + '">' + t('use') + '</a></div></div></article>';
     }).join('');
@@ -969,8 +1017,19 @@
     window.SOMPreview.mount($('grid'));
   }
   $('moreTpl').addEventListener('click', () => { showAll = true; paintTemplates(); });
-  $('occ').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; occ = b.dataset.o; paintTemplates(); mochi.say(occ === 'all' ? 'allTpl' : 'occPick', true); });
-  $('grid').addEventListener('click', (e) => { if (e.target.closest('[data-demo]')) mochi.say('demoGo', true); });
+  $('occ').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; occ = b.dataset.o; recommendations=null; paintTemplates(); mochi.say(occ === 'all' ? 'allTpl' : 'occPick', true); });
+  $('grid').addEventListener('click', (e) => {
+    const fav=e.target.closest('[data-favorite]');
+    if(fav){
+      const id=fav.dataset.favorite;
+      if(saved.has(id))saved.delete(id);else saved.add(id);
+      try{localStorage.setItem('som-favorites-v1',JSON.stringify([...saved]))}catch{}
+      if(savedOnly){paintTemplates();$('gfSaved').focus();}
+      else{fav.textContent=saved.has(id)?'♥':'♡';fav.setAttribute('aria-pressed',String(saved.has(id)));fav.setAttribute('aria-label',gf(saved.has(id)?24:23)+': '+tx(JTS.schemas[id].name));$('gfSaved').textContent='♡ '+gf(18)+' ('+saved.size+')';}
+      return;
+    }
+    if (e.target.closest('[data-demo]')) mochi.say('demoGo', true);
+  });
 
   // ---- 价格 + 全定制卡 ----
   // 第一个套餐是自己做 → 去编辑器；其他（我们帮你做）→ 下单；全定制在下面自己的区块
@@ -1231,6 +1290,7 @@
     try { sessionStorage.setItem('jts-pending-code', pendingCode); } catch (err) {}
     const invite = j.order.plan === 'invite' || j.order.plan === 'rsvp';
     codeMsg(invite ? 'codeFreshInvite' : 'codeFresh', 'ok');
+    clearDiscovery();
     if (invite) occ = 'invite';
     paintTemplates();
     setTimeout(() => $('templates').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }), 1200);
@@ -1262,7 +1322,7 @@
   $('vModal').addEventListener('click', (e) => { if (e.target === $('vModal')) vClose(); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('vModal').hidden) vClose(); });
 
-  function paintAll() { paintStatic(); paintSwitch(); paintTemplates(); paintVideos(); paintPlans(); paintCustom(true); paintOrderForm(); paintCustomize(); paintTryQr();
+  function paintAll() { paintStatic(); paintSwitch(); paintFinder(); paintTemplates(); paintVideos(); paintPlans(); paintCustom(true); paintOrderForm(); paintCustomize(); paintTryQr();
     $('getList').innerHTML = t('getList').map(([, x]) => '<li>' + esc(x) + '</li>').join('');
     if (!$('cusFrame').src) return; cusLoad(); }
 

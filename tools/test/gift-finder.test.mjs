@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import '../../shop/gift-finder.js';
+import '../../shop/gift-copy.js';
+const {recommend,search}=globalThis.SOMGiftFinder;
+const items=[{id:'confession',name:'Written in the Stars',occasions:['confession']},{id:'birthday',name:'Birthday Surprise',occasions:['birthday']},{id:'balloons',name:'Balloon Party',occasions:['birthday']},{id:'thanks',name:'Merci beaucoup',occasions:['thanks']},{id:'groupcard',name:'感谢卡',occasions:['thanks']},{id:'letter',name:'Café letter',occasions:['thanks']}];
+test('occasion restricts recommendations',()=>assert.deepEqual(recommend(items,{occasion:'birthday',recipient:'friend',mood:'playful'}),["birthday","balloons"]));
+test('no romantic confession for colleague',()=>assert.deepEqual(recommend(items,{occasion:'confession',recipient:'colleague'}),[]));
+test('search ignores accents, case and supports Chinese',()=>{assert.equal(search(items,'CAFE')[0].id,'letter');assert.equal(search(items,'感谢')[0].id,'groupcard');assert.deepEqual(search(items,'birthday surprise').map(x=>x.id),['birthday']);});
+test('all eleven languages have complete copy',()=>{assert.equal(Object.keys(SOMGiftCopy).length,11);for(const a of Object.values(SOMGiftCopy))assert.equal(a.length,27)});

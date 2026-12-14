@@ -1,0 +1,26 @@
+/* Local-only gift discovery, using the premium storefront palette. */
+html[data-som-ui="shop"] .gift-finder{margin:24px 0 22px;padding:clamp(20px,3vw,32px);border:1px solid #e4d5d2;border-radius:18px;background:linear-gradient(135deg,#fffdf9,#f6e9e7);color:#392c32;text-align:left;box-shadow:0 7px 24px rgba(75,44,55,.055)}
+.gift-finder .gf-intro{display:flex;align-items:center;gap:14px;margin-bottom:20px}
+#gfMochi{width:58px;height:58px;flex:none}#gfMochi svg{width:100%;height:100%}
+.gift-finder h3{font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(26px,3vw,35px);line-height:1.1;margin:0 0 5px;color:#573740}
+.gift-finder p{margin:0;color:#755a61;font-size:14px}
+.gf-form{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(130px,auto);align-items:end;gap:12px}
+.gf-form label{display:grid;gap:6px;min-width:0;font-size:13px;font-weight:700;color:#62444d}
+.gf-form select,.gf-search input{width:100%;min-width:0;min-height:46px;border:1px solid #dcccce;border-radius:10px;background:#fffdfb;color:#392c32;padding:10px 12px;font:inherit;font-size:15px}
+.gf-form .btn{min-height:46px;white-space:normal;line-height:1.3;padding:10px 16px}
+.gf-toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 0 16px}
+.gf-search{position:relative;flex:1 1 220px;min-width:0}
+.gf-search svg{position:absolute;left:13px;top:14px;width:18px;height:18px;color:#98616a;pointer-events:none}
+.gf-search input{padding-left:40px}
+.gf-toolbar button{min-height:46px;white-space:normal}
+#gfSaved[aria-pressed="true"]{background:#573740;color:white}
+.gf-summary{display:flex;align-items:center;justify-content:space-between;gap:12px;color:#77545e;font-size:13px;font-weight:600;margin:10px 0 17px}
+#gfBrowse{background:none;border:none;text-decoration:underline;text-underline-offset:3px;color:#573740;font:inherit;cursor:pointer;min-height:40px}
+#gfEmpty{padding:30px 20px;border:1px dashed #dcccce;border-radius:14px;color:#755a61;text-align:center;margin-bottom:16px}
+.gf-card-title{display:flex;align-items:flex-start;gap:8px}.gf-card-title h3{flex:1;min-width:0;overflow-wrap:anywhere}
+.gf-heart{display:grid;place-items:center;width:40px;height:40px;flex:none;border:1px solid #e5d6d5;border-radius:50%;background:#fffaf7;color:#98616a;font-size:24px;line-height:1;cursor:pointer}
+.gf-heart[aria-pressed="true"]{background:#f5e6e8;color:#8d425a;border-color:#dab6bf}
+.gf-heart:focus-visible,.gf-form select:focus-visible,.gf-search input:focus-visible,#gfBrowse:focus-visible{outline:2px solid #98616a;outline-offset:3px}
+#gfReset[hidden],#gfBrowse[hidden],#gfEmpty[hidden]{display:none!important}
+@media(max-width:850px){.gf-form{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.gf-form{grid-template-columns:1fr}.gift-finder .gf-intro{gap:10px}#gfMochi{width:46px;height:46px}.gf-form .btn{width:100%}.gf-toolbar .btn{flex:1}.gf-card-title .gf-heart{width:44px;height:44px}}
