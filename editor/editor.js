@@ -821,29 +821,78 @@
     else { schedulePreview(0); $('frame').focus({ preventScroll: true }); }
   });
 
+  const photoEditor = SOMPhotoEditor.mount($('photoDialog'), () => ui, toast);
+  // The previous image stays in memory until the next upload/removal or a form
+  // rebuild. Cancel never changes the field, and Undo uses the same save path.
+  function photoActions(box, getImage, commit, revision, live, busy) {
+    const buttons = box.querySelector('.btns'), remove = buttons.querySelector('.rm');
+    const adjust = document.createElement('button'), undo = document.createElement('button');
+    adjust.type = undo.type = 'button';
+    adjust.className = 'ghost photo-adjust'; undo.className = 'ghost photo-undo';
+    adjust.textContent = SOMPhotoEditor.copy(ui, 'adjust'); undo.textContent = SOMPhotoEditor.copy(ui, 'undo');
+    buttons.insertBefore(adjust, remove); buttons.insertBefore(undo, remove);
+    let previous = null, editing = false;
+    function paint() {
+      adjust.hidden = !SOMPhotoEditor.isPhoto(getImage());
+      undo.hidden = previous === null || adjust.hidden;
+      adjust.disabled = undo.disabled = editing || busy();
+    }
+    adjust.addEventListener('click', async () => {
+      const original = getImage(), token = revision();
+      if (editing || busy() || !live(token)) return;
+      editing = true; paint();
+      try {
+        const result = await photoEditor.open(original);
+        if (result && result !== original) {
+          if (live(token) && getImage() === original) {
+            previous = original;
+            commit(result);
+          } else toast(SOMPhotoEditor.copy(ui, 'stale'));
+        }
+      } finally { editing = false; paint(); }
+    });
+    undo.addEventListener('click', () => {
+      if (previous === null || editing || busy() || !live(revision())) return;
+      const original = previous; previous = null;
+      commit(original); paint();
+    });
+    return { paint, clear() { previous = null; } };
+  }
   function imageControl(value, onChange) {
     const box = document.createElement('div');
     box.className = 'img';
     box.innerHTML = '<div class="thumb">＋</div><div class="btns"><button type="button" class="ghost pick"></button><button type="button" class="ghost danger rm"></button><span class="meta"></span></div><input type="file" accept="image/*" hidden>';
     const thumb = box.querySelector('.thumb'), pick = box.querySelector('.pick'), rm = box.querySelector('.rm'), input = box.querySelector('input'), meta = box.querySelector('.meta');
-    let cur = value || '';
-    const paint = () => {
+    const owner = data;
+    let cur = value || '', serial = 0, pending = false;
+    const live = token => token === serial && owner === data && box.isConnected;
+    const tools = photoActions(box, () => cur, v => set(v, true), () => serial, live, () => pending);
+    function paint() {
       thumb.classList.toggle('has', !!cur);
       thumb.style.backgroundImage = cur ? 'url("' + cur + '")' : '';
       pick.textContent = cur ? t('change') : t('choosePhoto');
       rm.textContent = t('remove'); rm.hidden = !cur;
       meta.textContent = cur ? fmtSize(cur.length * 0.75) : '';
-    };
+      tools.paint();
+    }
+    function set(v, keepUndo) {
+      serial++; pending = false;
+      if (!keepUndo) tools.clear();
+      cur = v; paint(); onChange(v);
+    }
     paint();
     thumb.addEventListener('click', () => input.click());
     pick.addEventListener('click', () => input.click());
-    rm.addEventListener('click', () => { cur = ''; paint(); onChange(''); });
+    rm.addEventListener('click', () => set(''));
     input.addEventListener('change', async () => {
       const file = input.files && input.files[0];
       input.value = '';
       if (!file) return;
-      try { cur = await compressImage(file); paint(); onChange(cur); mascot.photo(); }
-      catch (e) { toast(t('imgFail')); }
+      const token = ++serial; pending = true; paint();
+      try {
+        const src = await compressImage(file);
+        if (live(token)) { set(src); mascot.photo(); }
+      } catch (e) { if (live(token)) { pending = false; paint(); toast(t('imgFail')); } }
     });
     return box;
   }
@@ -915,51 +964,90 @@
       '<div class="vjob" hidden><p></p><div class="bar"><i></i></div><button type="button" class="primary go"></button></div><input type="file" accept="image/*,video/*" hidden>';
     const thumb = box.querySelector('.thumb'), pick = box.querySelector('.pick'), rm = box.querySelector('.rm'), meta = box.querySelector('.meta');
     const input = box.querySelector('input'), job = box.querySelector('.vjob'), jobText = job.querySelector('p'), bar = job.querySelector('.bar i'), go = job.querySelector('.go');
-    let cur = value || '';
-    async function paint() {
-      const vid = JTS.isVideo(cur);
-      thumb.classList.toggle('has', !!cur);
+    const owner = data;
+    let cur = value || '', serial = 0, pending = false;
+    const live = token => token === serial && owner === data && box.isConnected;
+    const tools = photoActions(box, () => cur, v => { job.hidden = true; set(v, true); }, () => serial, live, () => pending);
+    function paint() {
+      const value = cur, vid = JTS.isVideo(value);
+      thumb.classList.toggle('has', !!value);
       thumb.classList.toggle('vid', vid);
-      thumb.style.backgroundImage = cur && !vid ? 'url("' + cur + '")' : '';
-      thumb.innerHTML = cur ? (vid ? '<video muted playsinline preload="metadata"></video><b>▶</b>' : '') : '＋';
-      if (vid) thumb.querySelector('video').src = (await videoUrl(cur)).replace(/#jts-video$/, '') + '#t=0.1';
-      pick.textContent = cur ? t('change') : t('chooseMedia');
-      rm.textContent = t('remove'); rm.hidden = !cur;
-      meta.textContent = cur ? (vid ? t('video') + ' · ' : '') + fmtSize(cur.length * 0.75) : '';
+      thumb.style.backgroundImage = value && !vid ? 'url("' + value + '")' : '';
+      thumb.innerHTML = value ? (vid ? '<video muted playsinline preload="metadata"></video><b>▶</b>' : '') : '＋';
+      if (vid) {
+        const video = thumb.querySelector('video');
+        videoUrl(value).then(url => {
+          if (value === cur && video === thumb.querySelector('video')) video.src = url.replace(/#jts-video$/, '') + '#t=0.1';
+        }).catch(() => {});
+      }
+      pick.textContent = value ? t('change') : t('chooseMedia');
+      rm.textContent = t('remove'); rm.hidden = !value;
+      meta.textContent = value ? (vid ? t('video') + ' · ' : '') + fmtSize(value.length * 0.75) : '';
+      tools.paint();
+    }
+    function set(v, keepUndo) {
+      serial++; pending = false;
+      if (!keepUndo) tools.clear();
+      cur = v; paint(); onChange(v);
+    }
+    function fail(token, key) {
+      if (!live(token)) return;
+      pending = false; paint(); toast(t(key));
     }
     paint();
-    const set = (v) => { cur = v; paint(); onChange(v); };
     thumb.addEventListener('click', () => input.click());
     pick.addEventListener('click', () => input.click());
-    rm.addEventListener('click', () => set(''));
+    rm.addEventListener('click', () => { job.hidden = true; set(''); });
     input.addEventListener('change', async () => {
       const file = input.files && input.files[0];
       input.value = '';
-      job.hidden = true;
       if (!file) return;
+      const token = ++serial; pending = true;
+      job.hidden = true; paint();
       if (/^image\//.test(file.type)) {
-        try { set(await compressImage(file)); mascot.photo(); } catch (e) { toast(t('imgFail')); }
+        try {
+          const src = await compressImage(file);
+          if (live(token)) { set(src); mascot.photo(); }
+        } catch (e) { fail(token, 'imgFail'); }
         return;
       }
       let plan;
-      try { plan = await JTSVideo.plan(file); } catch (e) { toast(t('vidUnplayable')); return; }
-      if (plan.action === 'tooLong') { toast(t('vidTooLong')); return; }
-      if (plan.action === 'cannot') { toast(t('vidCannot')); return; }
-      if (plan.action === 'keep') { set(await readAsDataURL(file)); mascot.photo(); return; }
+      try { plan = await JTSVideo.plan(file); } catch (e) { fail(token, 'vidUnplayable'); return; }
+      if (!live(token)) return;
+      if (plan.action === 'tooLong') { fail(token, 'vidTooLong'); return; }
+      if (plan.action === 'cannot') { fail(token, 'vidCannot'); return; }
+      if (plan.action === 'keep') {
+        try {
+          const src = await readAsDataURL(file);
+          if (live(token)) { set(src); mascot.photo(); }
+        } catch (e) { fail(token, 'vidUnplayable'); }
+        return;
+      }
       // 要压：先说清楚要多久，等她按按钮（浏览器要有手势才能带声音录）
+      pending = false; tools.paint();
       job.hidden = false; bar.style.width = '0';
       jobText.textContent = t('vidNeed', { size: fmtSize(file.size), sec: Math.ceil(plan.info.duration) }) + (JTSVideo.webmOnly() ? ' ' + t('vidWebm') : '');
       go.hidden = false; go.textContent = t('vidStart');
       go.onclick = async () => {
-        go.hidden = true;
+        if (!live(token)) return;
+        go.hidden = true; pending = true; tools.paint();
         try {
-          const blob = await JTSVideo.compress(file, (p) => { bar.style.width = (p * 100).toFixed(1) + '%'; jobText.textContent = t('vidWorking', { p: Math.round(p * 100) }); });
+          const blob = await JTSVideo.compress(file, (p) => {
+            if (!live(token)) return;
+            bar.style.width = (p * 100).toFixed(1) + '%'; jobText.textContent = t('vidWorking', { p: Math.round(p * 100) });
+          });
+          if (!live(token)) return;
+          const src = await readAsDataURL(blob);
+          if (!live(token)) return;
           jobText.textContent = t('vidDone', { size: fmtSize(blob.size) });
           bar.style.width = '100%';
-          set(await readAsDataURL(blob));
-          mascot.photo();
-          setTimeout(() => { job.hidden = true; }, 2500);
-        } catch (e) { console.error(e); jobText.textContent = t('vidFail'); go.hidden = false; }
+          set(src); mascot.photo();
+          const done = serial;
+          setTimeout(() => { if (live(done)) job.hidden = true; }, 2500);
+        } catch (e) {
+          if (!live(token)) return;
+          console.error(e); pending = false; tools.paint(); jobText.textContent = t('vidFail'); go.hidden = false;
+        }
       };
     });
     return box;
@@ -976,7 +1064,7 @@
     try {
       const img = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = url; });
       const max = 1600, k = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight));
-      const w = Math.round(img.naturalWidth * k), h = Math.round(img.naturalHeight * k);
+      const w = Math.max(1, Math.round(img.naturalWidth * k)), h = Math.max(1, Math.round(img.naturalHeight * k));
       const c = document.createElement('canvas');
       c.width = w; c.height = h;
       const ctx = c.getContext('2d');

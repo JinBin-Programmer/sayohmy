@@ -203,6 +203,50 @@
     <button type="button" class="ghost" id="sheetClose" data-t="close"></button>
   </div>
 </div>
+<dialog class="photo-editor" id="photoDialog" aria-labelledby="photoTitle" aria-describedby="photoHint">
+  <div class="photo-header">
+    <h2 id="photoTitle" data-photo-t="title"></h2>
+    <button type="button" class="ghost photo-close" id="photoClose">×</button>
+  </div>
+  <p class="photo-hint" id="photoHint" data-photo-t="hint"></p>
+  <div class="photo-layout">
+    <div class="photo-preview-pane">
+      <div class="photo-stage">
+        <canvas id="photoCanvas" role="img" hidden></canvas>
+        <p id="photoEditorStatus" role="status"></p>
+      </div>
+      <p class="photo-size" id="photoSize"></p>
+    </div>
+    <fieldset class="photo-controls" id="photoControls" disabled>
+      <label for="photoRatio" class="photo-label" data-photo-t="ratio"></label>
+      <select id="photoRatio">
+        <option value="original"></option><option value="square"></option><option value="portrait"></option>
+        <option value="story"></option><option value="landscape"></option><option value="classic"></option>
+      </select>
+      <div class="photo-rotate">
+        <button type="button" class="ghost" id="photoLeft" data-photo-t="left"></button>
+        <button type="button" class="ghost" id="photoRight" data-photo-t="right"></button>
+      </div>
+      <div class="photo-range">
+        <label for="photoZoom"><span data-photo-t="zoom"></span><output id="photoZoomValue" for="photoZoom">100%</output></label>
+        <input type="range" id="photoZoom" min="100" max="300" step="1" value="100">
+      </div>
+      <div class="photo-range">
+        <label for="photoX" data-photo-t="horizontal"></label>
+        <input type="range" id="photoX" min="0" max="100" step="1" value="50">
+      </div>
+      <div class="photo-range">
+        <label for="photoY" data-photo-t="vertical"></label>
+        <input type="range" id="photoY" min="0" max="100" step="1" value="50">
+      </div>
+      <button type="button" class="ghost photo-reset" id="photoReset" data-photo-t="reset"></button>
+    </fieldset>
+  </div>
+  <div class="photo-footer">
+    <button type="button" class="ghost" id="photoCancel" data-photo-t="cancel"></button>
+    <button type="button" class="primary" id="photoApply" data-photo-t="apply" disabled></button>
+  </div>
+</dialog>
 <div class="toast" id="toast" hidden></div>
 <div class="lock" id="lock" hidden>
   <div class="lock-card" role="dialog" aria-modal="true" aria-labelledby="lockTitle">
@@ -227,6 +271,7 @@
 <script src="editor/vendor/qrcode.js"></script>
 <script src="editor/local-drafts.js"></script>
 <script src="editor/coach.js"></script>
+<script src="editor/photo-editor.js"></script>
 <script src="editor/editor.js"></script>
 </body>
 </html>
