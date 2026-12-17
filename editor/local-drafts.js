@@ -46,6 +46,8 @@
     const read = key => transaction('readonly', store => store.get(key));
     return {
       read,
+      // List keys without loading private project or media contents.
+      keys: () => transaction('readonly', store => store.getAllKeys()),
       async get(key) {
         try { return await read(key) || null; }
         catch (_) { return null; }

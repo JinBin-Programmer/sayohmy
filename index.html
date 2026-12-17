@@ -378,6 +378,7 @@
   .classic .codebox small.ok { color: #2f9e68; font-weight: 700; } .classic .codebox small.bad { color: #c0392b; font-weight: 700; }
   .classic .codebox input:focus { border-color: var(--c-rose); }
   .classic .codebox .btn { padding: 10px 18px; }
+  .som-surprises-link { display:inline-block; margin-top:8px; font-size:14px; font-weight:600; color:var(--som-primary, #573740); }
   .classic .codebox small { display: block; margin-top: 6px; font-size: 14px; }
 
   /* ================= 平板 ================= */
@@ -476,6 +477,7 @@
       <label for="codeIn" data-t="codeLabel"></label>
       <div class="cbrow"><input id="codeIn" placeholder="ABC-DEF-GHJ" maxlength="14" autocapitalize="characters" spellcheck="false" inputmode="text"><button class="btn primary" type="submit" data-t="codeGo"></button></div>
       <small id="codeMsg" role="status"></small>
+      <a href="my-surprises.html" class="som-surprises-link" data-surprises-title>My Surprises</a>
     </form>
     <div class="trust"><span data-t="trust1"></span><span data-t="trust2"></span><span data-t="trust3"></span><span data-t="trust4"></span></div>
     <div class="tryqr" id="tryQr"><div id="tryQrCode"></div><span data-t="tryQr"></span></div>
@@ -637,6 +639,7 @@
 <script src="shop/preview-scenes.js"></script>
 <script src="shop/gift-finder.js"></script>
 <script src="shop/gift-copy.js"></script>
+<script src="shop/surprises-copy.js"></script>
 <script src="shop/template-preview.js"></script>
 <script src="editor/vendor/qrcode.js"></script>
 <script src="editor/mascot.js"></script>
@@ -1171,6 +1174,7 @@
     document.documentElement.dataset.lang = JTS.langInfo(lang).base;
     $('lang').value = lang;
     if ($('logoSlogan')) $('logoSlogan').textContent = t('slogan');
+    document.querySelectorAll('[data-surprises-title]').forEach(el => { el.textContent = SOMSurprisesCopy.copy(lang, 'title'); });
     document.querySelectorAll('[data-t]').forEach((el) => { if (el.hasAttribute('data-html')) el.innerHTML = tp(el.dataset.t); else el.textContent = tp(el.dataset.t); });
     // 节日专页：首屏的大字、说明换成那个节日的
     if (SEASON) { document.querySelector('h1').innerHTML = t('sH_' + seasonKey); $('lead').textContent = t('sL_' + seasonKey); document.title = t('sT_' + seasonKey) + ' · Say Oh My!';

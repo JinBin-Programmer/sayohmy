@@ -207,6 +207,7 @@
     document.querySelectorAll('[data-t]').forEach((el) => { el.textContent = t(el.dataset.t); });
     document.querySelectorAll('[data-tp]').forEach((el) => { el.placeholder = t(el.dataset.tp); });
     $('uiLang').value = ui;
+    $('mySurprises').textContent = SOMSurprisesCopy.copy(ui, 'title');
   }
 
   // ---------------- 草稿存储（IndexedDB：照片太大，localStorage 装不下） ----------------
@@ -244,6 +245,12 @@
     if (seq === localSeq && id === tplId && current === data) setLocalState(ok ? 'saved' : 'failed');
     return ok;
   }
+  $('mySurprises').addEventListener('click', async e => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || !data || localState === 'saved' || localState === 'idle') return;
+    e.preventDefault();
+    if (await flushLocal()) location.href = 'my-surprises.html';
+    else toast(localCopy('failed'));
+  });
   function queueLocalSave() {
     cancelLocalTimer();
     setLocalState('saving');

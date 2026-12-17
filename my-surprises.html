@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en" data-som-ui="surprises">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#FAF7F2">
+<title>My Surprises · Say Oh My!</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Noto+Serif+SC:wght@600;700&display=swap">
+<link rel="stylesheet" href="shop/ui-redesign-v2.css">
+<link rel="stylesheet" href="shop/surprises.css">
+</head>
+<body>
+<header class="ms-nav"><div class="ms-wrap"><a class="ms-brand" href="index.html">Say Oh My!</a><div class="ms-nav-actions"><a class="ms-button ms-primary" href="index.html#templates" data-copy="create">Create a surprise</a><select id="language" aria-label="Language"></select></div></div></header>
+<main class="ms-wrap">
+  <section class="ms-hero"><div><h1 data-copy="title">My Surprises</h1><p data-copy="intro">Pick up where you left off, find your order codes and share your finished surprises.</p></div>
+    <div class="ms-stats" id="stats" aria-label="Surprise overview"><div><strong id="draftCount">—</strong><span data-copy="drafts">Local drafts</span></div><div><strong id="orderCount">—</strong><span data-copy="orders">Order codes</span></div><div><strong id="liveCount">—</strong><span data-copy="published">Published</span></div></div>
+  </section>
+  <div class="ms-layout">
+    <section class="ms-library" aria-labelledby="libraryTitle">
+      <div class="ms-tools"><h2 id="libraryTitle" data-copy="library">Your collection</h2><input type="search" id="search" data-placeholder="search" aria-label="Search" placeholder="Search templates or codes"></div>
+      <div class="ms-tabs" id="filters" role="group" aria-label="Filter surprises">
+        <button type="button" data-filter="all" data-copy="all" aria-pressed="true">All</button>
+        <button type="button" data-filter="draft" data-copy="drafts" aria-pressed="false">Local drafts</button>
+        <button type="button" data-filter="order" data-copy="orders" aria-pressed="false">Order codes</button>
+        <button type="button" data-filter="published" data-copy="published" aria-pressed="false">Published</button>
+      </div>
+      <p id="loading" role="status" data-copy="loading">Loading your collection…</p>
+      <div id="cards" class="ms-cards"></div>
+      <section class="ms-empty" id="empty" hidden><h3 data-copy="empty">Nothing here yet</h3><p data-copy="emptyHelp">Create a surprise or recover an order code to get started.</p><a class="ms-button ms-primary" href="index.html#templates" data-copy="create">Create a surprise</a></section>
+      <p id="resultsEmpty" hidden data-copy="noResults">No matching surprises.</p>
+    </section>
+    <aside>
+      <section class="ms-side"><h2 data-copy="recover">Recover an order</h2><p data-copy="recoverHelp">Enter your order code from any device to check its status. This will not bind it to a template.</p>
+        <form id="recoverForm" autocomplete="off"><label for="orderInput" data-copy="code">Order code</label><input id="orderInput" placeholder="ABC-DEF-GHJ" maxlength="14" autocapitalize="characters" spellcheck="false" required><button id="recoverButton" disabled class="ms-button ms-primary" data-copy="recoverButton">Find order</button></form>
+        <p id="recoverStatus" role="status" aria-live="polite"></p>
+      </section>
+      <section class="ms-side ms-privacy"><h2 data-copy="private">Keep your surprises private</h2><p data-copy="privacy">This collection is stored in this browser, not an account. Your order code is your editing key. Share only the recipient link, and back up your code and project separately.</p><p id="storageWarning" hidden data-copy="storageError">Some browser records could not be read or saved. Keep your order codes and projects separately.</p><a href="guide.html" data-copy="guide">Read the guide</a></section>
+    </aside>
+  </div>
+  <p class="ms-foot" data-copy="cached">Order details and activity are last known values. Refresh an order to check the latest information.</p>
+  <p id="notice" class="ms-notice" role="status" aria-live="polite" hidden></p>
+</main>
+<script src="shared/runtime.js"></script>
+<script src="templates/registry.js"></script>
+<script src="editor/local-drafts.js"></script>
+<script src="editor/vendor/qrcode.js"></script>
+<script src="shop/surprises-model.js"></script>
+<script src="shop/surprises-copy.js"></script>
+<script src="shop/surprises.js"></script>
+</body>
+</html>

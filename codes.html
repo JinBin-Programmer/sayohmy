@@ -40,9 +40,11 @@
   <h1 id="title"></h1>
   <p class="sub" id="sub"></p>
   <div id="list"></div>
+  <a class="btn ghost" id="mySurprises" href="my-surprises.html">My Surprises</a>
   <div class="note" id="keep" hidden><span id="keepText"></span><br><a class="btn wa" id="toMe" target="_blank" rel="noopener"></a></div>
 </main>
 <script src="shared/runtime.js"></script>
+<script src="shop/surprises-copy.js"></script>
 <script>
 (function () {
   const $ = (id) => document.getElementById(id);
@@ -105,6 +107,7 @@
   }
   Promise.all([JTS.loadDict(lang, 'ui')]).then(() => {
     document.documentElement.lang = JTS.langInfo(lang).html || lang;
+    $('mySurprises').textContent = SOMSurprisesCopy.copy(lang, 'title');
     let saved = null;
     try { saved = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) {}
     if (saved) paint(saved); else if (sid) check(6); else show(t('bad'), t('badSub'));

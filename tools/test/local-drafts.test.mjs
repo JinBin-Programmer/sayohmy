@@ -20,6 +20,7 @@ function fakeIDB() {
       const tx = {
         objectStore: () => ({
           get: key => ({ result: structuredClone(rows.get(key)) }),
+          getAllKeys: () => ({ result: [...rows.keys()] }),
           put(value, key) {
             if (key === failKey) throw Error('quota');
             pending.set(key, structuredClone(value));
@@ -56,6 +57,7 @@ assert.equal(idb.commits(), 0);
 assert.equal(await writing, true);
 assert.equal(idb.rows.get('draft:chat').fields.text, 'original');
 assert.equal(idb.rows.get('last'), 'chat');
+assert.deepEqual((await store.keys()).sort(), ['draft:chat', 'last']);
 const original = await store.get('draft:chat');
 assert.equal(await store.replace('chat', original, next), true);
 assert.deepEqual(await store.get('backup:chat'), original);
