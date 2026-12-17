@@ -73,9 +73,11 @@
     close();
     grid.querySelectorAll('.tpl[data-tpl]').forEach(card => {
       const img = card.querySelector('.som-preview-poster');
-      img.addEventListener('load', () => card.classList.add('has-new-poster'), { once:true });
-      img.addEventListener('error', () => { img.hidden = true; }, { once:true });
-      img.src = img.dataset.src;
+      if (img.dataset.src) {
+        img.addEventListener('load', () => card.classList.add('has-new-poster'), { once:true });
+        img.addEventListener('error', () => { img.hidden = true; }, { once:true });
+        img.src = img.dataset.src;
+      } else img.hidden = true;
       const button = card.querySelector('.som-preview-toggle');
       card.addEventListener('pointerenter', e => {
         if (e.pointerType !== 'mouse' || !hover.matches || reduced.matches) return;

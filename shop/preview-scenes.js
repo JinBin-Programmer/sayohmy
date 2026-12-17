@@ -23,10 +23,10 @@ globalThis.SOM_PREVIEW_SCENES = Object.freeze({
   "jigsaw": "puzzle",
   "farewell": "board",
   "thanks": "grow",
-  "congrats": "show",
+  "congrats": "medal",
   "groupcard": "inside",
-  "wedding": "hero",
-  "engagement": "hero",
+  "wedding": "details",
+  "engagement": "story",
   "party": "details",
   "reveal": "guess",
   "baby": "card"

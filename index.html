@@ -637,6 +637,7 @@
 <script src="templates/registry.js"></script>
 <script src="shop/config.js"></script>
 <script src="shop/preview-scenes.js"></script>
+<script src="shop/preview-posters.js"></script>
 <script src="shop/gift-finder.js"></script>
 <script src="shop/gift-copy.js"></script>
 <script src="shop/surprises-copy.js"></script>
@@ -981,8 +982,12 @@
 
   // 卡片上面那张图：模板最精彩那一刻的真截图（shop/thumbs/<en|zh|ms>/<模板>.jpg，mochi_promo 的 tools/thumbs.sh 做的）；载入前先显示原本的颜色
   const thumbLang = () => (/^zh/.test(lang) ? 'zh' : lang === 'ms' ? 'ms' : 'en');
-  // New poster files are captured from the current templates; no fallback to the legacy JPGs.
-  const posterPath = (id) => "shop/thumbs-v3-verified/" + thumbLang() + "/" + id + ".jpg";
+  // Request only screenshots captured from the current templates; keep the placeholder otherwise.
+  const verifiedPosters = new Set(window.SOM_VERIFIED_POSTERS || []);
+  const posterPath = (id) => {
+    const key = thumbLang() + "/" + id;
+    return verifiedPosters.has(key) ? "shop/thumbs-v3-verified/" + key + ".jpg" : "";
+  };
   // 客人在首屏输入了一个还没用过的码：之后按哪一款的"用这个做"，就把码带去编辑器，固定给那一款
   let pendingCode = '';
   try { pendingCode = sessionStorage.getItem('jts-pending-code') || ''; } catch (e) {}
