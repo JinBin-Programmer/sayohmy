@@ -23,3 +23,42 @@ node tools/test/templates.mjs
 node tools/test/templates.mjs --audit
 ```
 The optional audit checks all 30 highlights in English, Malay and Chinese on 390px mobile and 1440px desktop viewports (180 cases), including horizontal overflow and runtime errors. These are smoke checks, not a substitute for visual review or payment testing.
+
+## Local visual QA report (desktop and mobile)
+
+The visual runner uses a clean Chromium context and the loopback-only QA server.
+It blocks every external request (including Google Fonts), mocks the read-only
+order endpoints and refuses all other API requests. No actual payments, orders,
+recipient messages or publishing requests are made; screenshots use synthetic data.
+
+Install Playwright once from the project directory (no package lock or browser
+download required when Chrome is already installed):
+
+```sh
+npm install --no-save --no-package-lock playwright
+node tools/test/visual-qa.mjs --lang=en --viewport=mobile --out="$(mktemp -d)/qa"
+node tools/test/visual-qa.mjs --out="$(mktemp -d)/qa"
+```
+
+The first command run checks four mobile page flows. The default run checks
+English, Malay and Chinese at 390 and 1440 pixels (24 page/flow cases). It captures
+the homepage, search/favorites/live-preview and recommendations, the editor,
+gift envelope, countdown, QR sample, dashboard and tutorial. Open the printed
+`report.html` path in Chrome to inspect screenshots and errors, or share
+`report.json` for debugging. Use `--templates` to add all 180 template highlight
+cases, or `--list` to see the inventory without starting Chrome.
+
+If Chrome lives elsewhere, set `CHROME_PATH` to its executable, for example
+`CHROME_PATH="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"`.
+The runner reports unexecuted cases as not run and exits nonzero if Chrome does
+not start or a case fails. Passing automated checks is not a substitute for
+examining the rendered screenshots or testing production payment/hosting.
+External fonts are disabled, so review actual typography separately in a normal
+browser. Use the capture tool above to populate real storefront posters once
+Chrome is working.
+
+```sh
+node tools/test/media-assets.mjs            # image HTTP responses + file signatures
+node tools/test/media-assets.mjs --videos   # also verify video URLs; no video playback
+node tools/test/localhost.test.mjs          # HTTP, JavaScript syntax, 360 HTML exports
+```

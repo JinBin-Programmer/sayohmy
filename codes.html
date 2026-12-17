@@ -72,6 +72,8 @@
   };
   let lang = JTS.guessLang();
   try { lang = JTS.langOk(localStorage.getItem('jts-ui')) || lang; } catch (e) {}
+  const requestedLang = JTS.langOk(new URLSearchParams(location.search).get('lang'));
+  if (requestedLang) { lang = requestedLang; try { localStorage.setItem('jts-ui', lang); } catch (e) {} }
   const t = (k, v) => String(JTS.pick(T.zh[k], T.en[k], lang)).replace(/\{(\w+)\}/g, (m, x) => (v && x in v ? v[x] : m));
   const sid = new URLSearchParams(location.search).get('sid') || '';
   const KEY = 'jts-bundle:' + sid;

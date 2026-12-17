@@ -1342,7 +1342,13 @@
     // 每 9 秒换一款样品，直到客人自己点了
     if (!reduce) demoTimer = setInterval(() => { setDemo(DEMOS[(DEMOS.indexOf(demoId) + 1) % DEMOS.length]); }, 9000);
     setTimeout(() => bigSay(JTS.pick(BIG.zh, BIG.en, lang)[0]), 1200);
-    if (location.hash) { const el = document.querySelector(location.hash); if (el) setTimeout(() => el.scrollIntoView(), 300); }
+    if (location.hash) {
+      // Fragments from shared links may contain characters that are not CSS selectors.
+      let id = location.hash.slice(1);
+      try { id = decodeURIComponent(id); } catch (e) {}
+      const el = document.getElementById(id);
+      if (el) setTimeout(() => el.scrollIntoView(), 300);
+    }
   });
 })();
 </script>

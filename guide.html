@@ -253,6 +253,8 @@
   };
   let lang = JTS.guessLang();
   try { lang = JTS.langOk(localStorage.getItem('jts-ui')) || lang; } catch (e) {}
+  const requestedLang = JTS.langOk(new URLSearchParams(location.search).get('lang'));
+  if (requestedLang) { lang = requestedLang; try { localStorage.setItem('jts-ui', lang); } catch (e) {} }
   const t = (k) => JTS.pick(T.zh[k], T.en[k], lang);
   // 翻译分两包（界面、网页内文）：有些句子（例如 "Good to know"）在网页那包，两包都要
   const loadDicts = (l) => Promise.all([JTS.loadDict(l, 'ui'), JTS.loadDict(l, 'page')]);

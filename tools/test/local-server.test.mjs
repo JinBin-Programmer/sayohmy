@@ -25,3 +25,32 @@ test('root with trailing slash serves valid templates and rejects missing/error 
     await assert.rejects(verifyTemplateFiles(run.base,['chat']),/Unexpected template HTML/);
   }finally{if(server)await new Promise(r=>server.close(r));fs.rmSync(root,{recursive:true,force:true})}
 });
+
+test('HEAD and byte ranges support localhost media metadata and seeking',async()=>{
+  const root=fs.mkdtempSync(path.join(os.tmpdir(),'som-range-'));
+  let server;
+  try{
+    fs.writeFileSync(path.join(root,'clip.mp4'),Buffer.from('0123456789'));
+    fs.writeFileSync(path.join(root,'empty.mp4'),'');
+    const run=await localServer(root);server=run.server;
+    const url=run.base+'/clip.mp4';
+    const head=await fetch(url,{method:'HEAD'});
+    assert.equal(head.status,200);assert.equal(head.headers.get('content-length'),'10');
+    assert.equal(head.headers.get('accept-ranges'),'bytes');assert.equal(await head.text(),'');
+    for(const [range,value,contentRange] of [
+      ['bytes=2-5','2345','bytes 2-5/10'],['bytes=6-','6789','bytes 6-9/10'],
+      ['bytes=-3','789','bytes 7-9/10'],['bytes=7-99','789','bytes 7-9/10'],
+      ['bytes=-99','0123456789','bytes 0-9/10'],
+    ]){
+      const res=await fetch(url,{headers:{range}});
+      assert.equal(res.status,206,range);assert.equal(res.headers.get('content-range'),contentRange);
+      assert.equal(res.headers.get('content-length'),String(value.length));assert.equal(await res.text(),value);
+    }
+    for(const range of ['bytes=10-','bytes=5-2','bytes=-0','bytes=-','bytes=0-1,4-5','bytes=9999999999999999999999-']){
+      const res=await fetch(url,{headers:{range}});assert.equal(res.status,416,range);
+      assert.equal(res.headers.get('content-range'),'bytes */10');assert.equal(await res.text(),'');
+    }
+    const empty=await fetch(run.base+'/empty.mp4');assert.equal(empty.status,200);assert.equal(await empty.text(),'');
+    const full=await fetch(url);assert.equal(full.status,200);assert.equal(await full.text(),'0123456789');
+  }finally{if(server)await new Promise(r=>server.close(r));fs.rmSync(root,{recursive:true,force:true})}
+});
