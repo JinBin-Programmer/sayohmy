@@ -28,6 +28,18 @@
 
 <main class="app" id="app">
   <section class="panel" id="panel">
+    <aside class="block local-draft" id="localDraft" hidden>
+      <div class="local-draft-head">
+        <b id="localDraftTitle"></b>
+        <span id="localDraftStatus" role="status" aria-live="polite"></span>
+      </div>
+      <p class="hint" id="localDraftHint"></p>
+      <div class="local-draft-actions">
+        <button type="button" class="ghost" id="localSave"></button>
+        <button type="button" class="ghost" id="localDownload"></button>
+        <button type="button" class="ghost local-restore" id="localRestore" hidden></button>
+      </div>
+    </aside>
     <div class="block pick" id="pickBlock">
       <h2><span>1</span><em data-t="pick"></em><button type="button" class="ghost pickToggle" id="pickToggle" aria-controls="pickBody"></button></h2>
       <button type="button" class="pickNow" id="pickNow"><i id="pickSw"></i><span><b id="pickName"></b><small id="pickSub"></small></span></button>
@@ -86,6 +98,10 @@
     </div>
     <div class="block">
       <h2><span>3</span><em data-t="content"></em></h2>
+      <label class="section-jump" id="sectionJump" hidden>
+        <span id="sectionJumpLabel"></span>
+        <select id="sectionJumpSelect"></select>
+      </label>
       <div id="form"></div>
     </div>
     <div class="block unlock" id="unlockBlock">
@@ -143,7 +159,6 @@
     </div>
     <div class="block foot">
       <button type="button" class="ghost danger" id="reset" data-t="reset"></button>
-      <span class="status" id="status"></span>
     </div>
   </section>
 
@@ -198,6 +213,8 @@
 <script src="editor/build.js"></script>
 <script src="editor/mascot.js"></script>
 <script src="editor/vendor/qrcode.js"></script>
+<script src="editor/local-drafts.js"></script>
 <script src="editor/editor.js"></script>
 </body>
 </html>
+

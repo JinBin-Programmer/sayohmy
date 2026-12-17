@@ -210,20 +210,69 @@
   }
 
   // ---------------- 草稿存储（IndexedDB：照片太大，localStorage 装不下） ----------------
-  const db = (() => {
-    let p = null;
-    const open = () => p || (p = new Promise((res, rej) => {
-      const r = indexedDB.open('jts-editor', 1);
-      r.onupgradeneeded = () => r.result.createObjectStore('kv');
-      r.onsuccess = () => res(r.result);
-      r.onerror = () => rej(r.error);
-    }));
-    const tx = (mode, fn) => open().then((d) => new Promise((res, rej) => {
-      const s = d.transaction('kv', mode).objectStore('kv'), q = fn(s);
-      q.onsuccess = () => res(q.result); q.onerror = () => rej(q.error);
-    }));
-    return { get: (k) => tx('readonly', (s) => s.get(k)).catch(() => null), set: (k, v) => tx('readwrite', (s) => s.put(v, k)).catch(() => null) };
-  })();
+  const db = SOMLocalDrafts.createStore(window.indexedDB);
+  const localCopy = (key) => SOMLocalDrafts.copy(ui, key);
+  let localState = 'idle', localSeq = 0, saveTimer = null, replaceBusy = false, switchBusy = false;
+  let hasBackup = false;
+  function paintLocal() {
+    $('localDraft').hidden = !data;
+    $('localDraft').dataset.state = localState;
+    $('localDraftTitle').textContent = localCopy('title');
+    const status = localState === 'idle' ? '' : localCopy(localState);
+    if ($('localDraftStatus').textContent !== status) $('localDraftStatus').textContent = status;
+    $('localDraftHint').textContent = localCopy('idle');
+    $('localSave').textContent = localCopy('save');
+    $('localDownload').textContent = localCopy('download');
+    $('localRestore').textContent = localCopy('restore');
+    $('localRestore').hidden = !hasBackup;
+  }
+  function setLocalState(state) { localState = state; paintLocal(); }
+  async function refreshBackup() {
+    const id = tplId, current = data;
+    const backup = await db.get('backup:' + id);
+    if (id !== tplId || current !== data) return;
+    hasBackup = !!(backup && backup.template === id && backup.fields && typeof backup.fields === 'object');
+    paintLocal();
+  }
+  function cancelLocalTimer() { clearTimeout(saveTimer); saveTimer = null; ++localSeq; }
+  async function flushLocal() {
+    if (!data) return false;
+    cancelLocalTimer();
+    const seq = localSeq, id = tplId, current = data;
+    setLocalState('saving');
+    const ok = await db.save(id, current);
+    if (seq === localSeq && id === tplId && current === data) setLocalState(ok ? 'saved' : 'failed');
+    return ok;
+  }
+  function queueLocalSave() {
+    cancelLocalTimer();
+    setLocalState('saving');
+    saveTimer = setTimeout(flushLocal, 250);
+  }
+  // A hidden tab may be suspended before a debounce timer executes.
+  const flushPending = () => { if (saveTimer !== null) flushLocal(); };
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') flushPending(); });
+  window.addEventListener('pagehide', flushPending);
+  window.addEventListener('beforeunload', e => {
+    if (localState === 'saving' || localState === 'failed') { e.preventDefault(); e.returnValue = ''; }
+  });
+  // Replace local content only after the full prior project and replacement commit together.
+  async function replaceLocal(next, previous) {
+    if (replaceBusy || switchBusy) return false;
+    replaceBusy = true;
+    cancelLocalTimer();
+    $('panel').inert = true;
+    setLocalState('saving');
+    try {
+      const id = next.template;
+      if (!await db.replace(id, previous, next)) { setLocalState('failed'); toast(localCopy('failed')); return false; }
+      tplId = id; data = next;
+      hasBackup = !!previous;
+      focus = { step: null, index: null };
+      setLocalState('saved');
+      return true;
+    } finally { replaceBusy = false; $('panel').inert = false; }
+  }
 
   // ---------------- 状态 ----------------
   const templates = window.JTS_TEMPLATES.slice();
@@ -317,16 +366,29 @@
   // quiet：用码切过来的（不用再问一次云端，useCode 自己会处理）
   async function switchTemplate(id, quiet) {
     pickOpen = false;   // 选好了就收起来
-    if (id === tplId) { paintPicker(); return; }
-    if (data) { await cloudSave(); await db.set('draft:' + tplId, data); }
-    tplId = id;
-    const saved = await db.get('draft:' + id);
-    data = saved ? normalize(saved) : fresh(id, data ? data.lang : ui, data);
-    focus = { step: null, index: null };
-    db.set('last', id);
-    paintAll();
-    mascot.template(tx(schema().name));
+    if (id === tplId) { paintPicker(); return true; }
+    if (switchBusy || replaceBusy) return false;
+    switchBusy = true;
+    $('panel').inert = true;
+    try {
+      const needsSave = localState === 'saving' || localState === 'failed';
+      if (data && (needsSave || localState === 'idle')) {
+        const ok = await flushLocal();
+        if (!ok && needsSave) { toast(localCopy('failed')); return false; }
+      }
+      const saved = await db.get('draft:' + id);
+      await JTS.loadDict(saved ? (JTS.langOk(saved.lang) || 'zh') : data.lang, 'page');
+      const next = saved ? normalize(saved) : fresh(id, data ? data.lang : ui, data);
+      cancelLocalTimer();
+      tplId = id; data = next; hasBackup = false;
+      focus = { step: null, index: null };
+      db.set('last', id);
+      localState = saved ? 'saved' : 'idle';
+      paintAll();
+      mascot.template(tx(schema().name));
+    } finally { switchBusy = false; $('panel').inert = false; }
     if (!quiet) syncOrder();
+    return true;
   }
 
   // ---------------- 页面设置 ----------------
@@ -485,11 +547,20 @@
     // 外观（配色、蛋糕口味……）那组排在第一组后面；它不是网页里的一步，预览停在开头，或跳到字段写的 preview 那步
     const groups = s.steps.slice();
     if (s.fields.some((f) => f.step === 'look')) groups.splice(1, 0, { id: 'look', label: { zh: '🎨 外观', en: '🎨 Look & style' }, look: true });
+    const jump = $('sectionJumpSelect');
+    jump.replaceChildren();
+    $('sectionJumpLabel').textContent = localCopy('jump');
+    const placeholder = document.createElement('option');
+    placeholder.value = ''; placeholder.textContent = '—'; jump.append(placeholder);
+    $('sectionJump').hidden = groups.filter(st => s.fields.some(f => f.step === st.id)).length < 2;
     groups.forEach((st, k) => {
       const fields = s.fields.filter((f) => f.step === st.id);
       if (!fields.length) return;
       const g = document.createElement('details');
       g.className = 'group';
+      g.dataset.section = st.id;
+      const option = document.createElement('option');
+      option.value = st.id; option.textContent = tx(st.label); jump.append(option);
       g.open = openGroups.size ? openGroups.has(st.id) : k === 0;
       g.innerHTML = '<summary><span></span><span class="peek"></span></summary>';
       g.querySelector('summary span').textContent = tx(st.label);
@@ -510,6 +581,16 @@
       form.appendChild(g);
     });
   }
+
+  $('sectionJumpSelect').addEventListener('change', e => {
+    const g = Array.from($('form').querySelectorAll('.group')).find(el => el.dataset.section === e.target.value);
+    if (!g) return;
+    g.open = true;
+    g.querySelector('summary').focus({ preventScroll: true });
+    if (g.dataset.section !== 'look') setFocus(g.dataset.section, null);
+    g.scrollIntoView({ block: 'start', behavior: 'auto' });
+    e.target.value = '';
+  });
 
   function fieldShell(f) {
     const wrap = document.createElement('div');
@@ -857,7 +938,6 @@
   if (window.ResizeObserver) new ResizeObserver(fitPhone).observe($('phoneArea'));
 
   // ---------------- 保存 ----------------
-  let saveTimer = null;
   // ---------------- 订单码 ----------------
   // 一张单一个码（ABC-DEF-GHJ），一个码只解锁一个网页：第一次输入时绑上当时开着的模板，之后不能换。
   // 码就是钥匙：作品存在码底下（云端），换手机、换浏览器，输入码就全部回来；放上网、看 TA 打开了没有也靠它。
@@ -1067,7 +1147,7 @@
       const known = codes.all()[code];
       const o = absorb(j);
       const moved = o.tpl !== tplId;
-      if (moved) await switchTemplate(o.tpl, true);
+      if (moved && !await switchTemplate(o.tpl, true)) return;
       // 这台机器没用过这个码，或者云端比上次同步的新：拿云端的
       let got = false;
       if (j.project && j.project.at && (!known || (known.sync || 0) < j.project.at)) got = await pullProject(o);
@@ -1108,10 +1188,11 @@
       const local = data && data.template === d.template ? data : null;
       const merged = local ? keepMedia(d, local) : d;
       if (local && local.music && local.music.mode === 'file' && local.music.src) merged.music = local.music;   // 这台机器上传过的歌也留着
-      if (data && !same(data, merged)) await db.set('backup:' + tplId, data);
-      data = normalize(merged);
-      await db.set('draft:' + tplId, data);
-      await JTS.loadDict(data.lang, 'page');
+      const seq = localSeq;
+      if (!local || !same(local, merged)) {
+        await JTS.loadDict(JTS.langOk(merged.lang) || 'zh', 'page');
+        if (data !== local || seq !== localSeq || !await replaceLocal(normalize(clone(merged)), local)) return false;
+      }
       codes.put({ code: o.code, dsync: o.dcloud, ddirty: false });
       focus = { step: null, index: null };
       return true;
@@ -1123,10 +1204,11 @@
       if (!res.ok) return false;
       const d = dataFromPage(await res.text());
       if (!d || d.template !== o.tpl || o.tpl !== tplId || !JTS.schemas[d.template] || typeof d.fields !== 'object') return false;
-      if (data && !same(data, d)) await db.set('backup:' + tplId, data);
-      data = normalize(d);
-      await db.set('draft:' + tplId, data);
-      await JTS.loadDict(data.lang, 'page');
+      const local = data, seq = localSeq;
+      if (!local || !same(local, d)) {
+        await JTS.loadDict(JTS.langOk(d.lang) || 'zh', 'page');
+        if (data !== local || seq !== localSeq || !await replaceLocal(normalize(d), local)) return false;
+      }
       codes.put({ code: o.code, sync: o.cloud, dirty: false });
       focus = { step: null, index: null };
       return true;
@@ -1248,7 +1330,7 @@
     payBusy(true);
     try {
       // 先存草稿拿订单码（Stripe 那一单就是这个码）；照片、视频留在这台机器上，付完回来都还在
-      await db.set('draft:' + tplId, data); await db.set('last', tplId);
+      if (!await flushLocal()) { toast(localCopy('failed')); payBusy(false); return; }
       if (!order()) await saveDraft();
       const o = order();
       if (!o) { payBusy(false); return; }   // 存不了草稿（saveDraft 已经提示了）
@@ -1415,9 +1497,7 @@
     cloudLater();
     mascot.react(f);
     schedulePreview();
-    $('status').textContent = t('saving');
-    clearTimeout(saveTimer);
-    saveTimer = setTimeout(async () => { await db.set('draft:' + tplId, data); $('status').textContent = t('saved'); }, 700);
+    queueLocalSave();
   }
   function download(name, blob) {
     const a = document.createElement('a');
@@ -1453,13 +1533,18 @@
     if (!f) return;
     try {
       const d = JSON.parse(await f.text());
-      if (!d || !JTS.schemas[d.template] || typeof d.fields !== 'object') throw new Error('template?');
+      if (!d || !JTS.schemas[d.template] || !d.fields || typeof d.fields !== 'object' || Array.isArray(d.fields)) throw new Error('template?');
       delete d.app;
-      if (data) await db.set('draft:' + tplId, data);
-      tplId = d.template; data = normalize(d);
-      await db.set('draft:' + tplId, data); db.set('last', tplId);
-      focus = { step: null, index: null };
-      paintAll(); toast(t('loadedProject'));
+      await JTS.loadDict(JTS.langOk(d.lang) || 'zh', 'page');
+      const next = normalize(d);
+      if (switchBusy || replaceBusy) return;
+      const current = data;
+      if (data && next.template !== tplId && !await flushLocal()) { toast(localCopy('failed')); return; }
+      const seq = localSeq;
+      // A failed read must not be treated as an empty target draft.
+      const previous = next.template === tplId ? data : await db.read('draft:' + next.template);
+      if (data !== current || seq !== localSeq || !await replaceLocal(next, previous)) return;
+      paintAll(); changed(); toast(t('loadedProject'));
     } catch (err) { toast(t('badProject') + (err.message || err)); }
   });
   const openProject = () => { closeSheet(); $('projFile').click(); };
@@ -1469,10 +1554,21 @@
   $('saveProj2').addEventListener('click', saveProject);
   $('openProj').addEventListener('click', openProject);
   $('openProj2').addEventListener('click', openProject);
-  $('reset').addEventListener('click', () => {
+  $('reset').addEventListener('click', async () => {
     if (!confirm(t('confirmReset'))) return;
-    data = fresh(tplId, data.lang);
-    paintAll(); changed();
+    if (await replaceLocal(fresh(tplId, data.lang), data)) { paintAll(); changed(); }
+  });
+  $('localSave').addEventListener('click', flushLocal);
+  $('localDownload').addEventListener('click', saveProject);
+  $('localRestore').addEventListener('click', async () => {
+    if (replaceBusy || switchBusy) return;
+    const current = data, id = tplId;
+    const previous = await db.get('backup:' + id);
+    if (!previous || previous.template !== id || !previous.fields || current !== data) return;
+    if (!confirm(localCopy('confirm'))) return;
+    await JTS.loadDict(JTS.langOk(previous.lang) || 'zh', 'page');
+    if (current !== data || !await replaceLocal(normalize(previous), current)) return;
+    paintAll(); changed(); toast(localCopy('recovered'));
   });
   $('uiLang').innerHTML = JTS.LANGS.map((l) => '<option value="' + l.id + '">' + l.name + '</option>').join('');
   $('pageLang').innerHTML = $('uiLang').innerHTML;
@@ -1480,7 +1576,7 @@
     ui = JTS.langOk(e.target.value) || 'en';
     try { localStorage.setItem('jts-ui', ui); } catch (e2) {}
     await loadUiDicts(ui);
-    paintUi(); paintPicker(); paintSettings(); paintForm(); paintSteps(); paintUnlock();
+    paintUi(); paintPicker(); paintSettings(); paintForm(); paintSteps(); paintUnlock(); paintLocal();
   });
 
   // ---------------- 手机：分页 ----------------
@@ -1504,7 +1600,7 @@
     toastTimer = setTimeout(() => { el.hidden = true; }, ms || 4200);
   }
 
-  function paintAll() { paintUi(); paintPicker(); paintSettings(); paintForm(); paintSteps(); paintUnlock(); fitPhone(); schedulePreview(0); }
+  function paintAll() { paintUi(); paintPicker(); paintSettings(); paintForm(); paintSteps(); paintUnlock(); paintLocal(); refreshBackup(); fitPhone(); schedulePreview(0); }
 
   // ---------------- 启动 ----------------
   (async function boot() {
@@ -1526,7 +1622,7 @@
     }
     await JTS.loadDict(data.lang, 'page');
     paintAll();
-    $('status').textContent = '';
+    localState = saved ? 'saved' : 'idle'; paintLocal();
     mascot.init({ ui: () => ui, data: () => data });
     srv = await api('pay').catch(() => null);
     if (srv && srv.enabled) pay = { price: srv.price, prices: srv.prices };
@@ -1545,3 +1641,4 @@
     }
   })();
 })();
+
