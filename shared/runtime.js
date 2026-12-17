@@ -218,7 +218,11 @@
     if (d.voice && /^data:audio\//.test(d.voice.src || '')) voiceButton(d.voice, F);
     // 定时打开：还没到时间就先挡一层倒数（编辑器的预览不挡，除非按了"预览倒数"）
     const openAt = Number(d.openAt) || 0;
-    if (openAt && (window.JTS_SHOWLOCK || (!window.JTS_EDITOR && !JTS.preview && !JTS.signKey && Date.now() < openAt))) lockUntil(window.JTS_SHOWLOCK ? Math.max(openAt, Date.now() + 9e6) : openAt, F);
+    // New optional envelope integrates with the same opening-time countdown.
+    // Group signing links and normal editor step previews must stay unobstructed.
+    const gift = window.SOMGift && SOMGift.presentation(d, { editor: !!window.JTS_EDITOR, preview: !!JTS.preview, sign: !!JTS.signKey, showWrap: !!window.JTS_SHOWWRAP, showLock: !!window.JTS_SHOWLOCK });
+    if (gift) SOMGift.mount({ ...gift, lang:locale, fields:F, JTS });
+    else if (openAt && (window.JTS_SHOWLOCK || (!window.JTS_EDITOR && !JTS.preview && !JTS.signKey && Date.now() < openAt))) lockUntil(window.JTS_SHOWLOCK ? Math.max(openAt, Date.now() + 9e6) : openAt, F);
     return F;
   };
   // ---- 语音留言：左下角一个按钮，点了播放送的人录的声音（播的时候背景音乐先停） ----
@@ -399,7 +403,12 @@
     try { if (navigator.sendBeacon && navigator.sendBeacon('/api/ping', new Blob([body], { type: 'text/plain' }))) return; } catch (x) {}
     try { fetch('/api/ping', { method: 'POST', body, keepalive: true }); } catch (x) {}
   }
-  if (slug) setTimeout(() => ping('seen'), 1500);   // 开了 1.5 秒以上才算（预览图机器人不跑 JS）
+  // Preserve the existing 1.5s visit count for ordinary pages. Wrapped gifts
+  // count an actual reveal, not a visit to a still-sealed envelope.
+  let seenPinged = false;
+  function seenOnce() { if (seenPinged || JTS.giftWrapped || !slug) return; seenPinged = true; ping('seen'); }
+  if (slug) setTimeout(seenOnce, 1500);
+  JTS.giftOpened = seenOnce;
   JTS.answer = () => { ping('yes'); showReply(1200); showCredit(4000); };
   // ---- 邀请函的出席回复、揭晓页的投票：只有放上网的网页才有（预览、样品、自己存的文件都没有） ----
   JTS.hosted = !!slug && /^https?:$/.test(location.protocol);
@@ -815,6 +824,7 @@
       // 对方第一次碰屏幕（任何地方）就开始
       const kinds = ['pointerup', 'keydown'];
       const unlock = (e) => {
+        if (JTS.giftWrapped) return;   // no soundtrack before the envelope is deliberately opened
         if (e.target && e.target.closest && e.target.closest('.jts-music')) return;
         start().then((ok) => { if (ok || paused) kinds.forEach((k) => document.removeEventListener(k, unlock, true)); });
       };

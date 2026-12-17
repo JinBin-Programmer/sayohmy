@@ -205,6 +205,7 @@
     document.documentElement.lang = JTS.langInfo(ui).html || ui;
     document.title = 'Say Oh My! · ' + t('subtitle');   // 浏览器分页上的名字跟着界面语言
     document.querySelectorAll('[data-t]').forEach((el) => { el.textContent = t(el.dataset.t); });
+    document.querySelectorAll('[data-gift]').forEach(el => { el.textContent = SOMGift.copy(ui, el.dataset.gift); });
     document.querySelectorAll('[data-tp]').forEach((el) => { el.placeholder = t(el.dataset.tp); });
     $('uiLang').value = ui;
     $('mySurprises').textContent = SOMSurprisesCopy.copy(ui, 'title');
@@ -273,7 +274,7 @@
     try {
       const id = next.template;
       if (!await db.replace(id, previous, next)) { setLocalState('failed'); toast(localCopy('failed')); return false; }
-      tplId = id; data = next;
+      clearGiftPreview(); tplId = id; data = next;
       hasBackup = !!previous;
       focus = { step: null, index: null };
       setLocalState('saved');
@@ -313,6 +314,8 @@
     }
     d.fields = Object.assign(def, d.fields || {});
     for (const k of Object.keys(d.fields)) if (!s.fields.some((f) => f.key === k)) delete d.fields[k];   // 去掉已经没有的字段
+    if (d.giftWrap) d.giftWrap = SOMGift.wrap(d.giftWrap);
+    if (d.delivery) d.delivery = SOMGift.delivery(d.delivery);
     d.music = d.music || { mode: s.music || 'none' };
     if (d.music.mode === 'piano') d.music.mode = 'box';
     return d;
@@ -387,7 +390,7 @@
       await JTS.loadDict(saved ? (JTS.langOk(saved.lang) || 'zh') : data.lang, 'page');
       const next = saved ? normalize(saved) : fresh(id, data ? data.lang : ui, data);
       cancelLocalTimer();
-      tplId = id; data = next; hasBackup = false;
+      clearGiftPreview(); tplId = id; data = next; hasBackup = false;
       focus = { step: null, index: null };
       db.set('last', id);
       localState = saved ? 'saved' : 'idle';
@@ -403,7 +406,8 @@
   // 定时打开：存成毫秒（按送的人手机的时区算），对方那边倒数到这个时刻
   const pad2 = (n) => String(n).padStart(2, '0');
   const toLocalInput = (ms) => { const d = new Date(ms); return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()) + 'T' + pad2(d.getHours()) + ':' + pad2(d.getMinutes()); };
-  let lockPreview = false;
+  let lockPreview = false, wrapPreview = false, lockTimer = null;
+  function clearGiftPreview() { clearTimeout(lockTimer); lockTimer = null; lockPreview = wrapPreview = false; }
   // ---- 语音留言：用麦克风录一段（最长 60 秒），存成 data:audio，网页左下角会有播放按钮 ----
   const VOICE_MAX = 60;
   let rec = null, recChunks = [], recT0 = 0, recTimer = 0;
@@ -443,7 +447,7 @@
   $('voiceRec').addEventListener('click', () => { if (rec) rec.stop(); else startRec(); });
   $('voiceDel').addEventListener('click', () => { data.voice = null; paintVoice(); changed(); });
   function paintSettings() {
-    paintVoice();
+    paintVoice(); paintGiftSettings();
     $('pageLang').value = data.lang;
     if (document.activeElement !== $('openAt')) $('openAt').value = data.openAt ? toLocalInput(data.openAt) : '';
     $('openAtClear').hidden = $('openAtPreview').hidden = !data.openAt;
@@ -468,6 +472,48 @@
     if (data.music.mode === 'file' && data.music.src) { if (a.dataset.src !== data.music.name) { a.src = data.music.src; a.dataset.src = data.music.name; } a.hidden = false; }
     else { a.hidden = true; a.pause(); }
   }
+  // ----- Gift presentation and delivery (delivery fields never enter recipient HTML) -----
+  const giftCopy = (key, vars) => SOMGift.copy(ui, key, vars);
+  function paintGiftSettings() {
+    const cfg = SOMGift.wrap(data.giftWrap), delivery = SOMGift.delivery(data.delivery);
+    $('giftWrapStyles').querySelectorAll('button[data-style]').forEach(b => {
+      const theme = b.dataset.style, p = SOMGift.palettes[theme];
+      b.setAttribute('aria-pressed', String(theme === cfg.style));
+      for (const [k,v] of Object.entries(p)) b.style.setProperty('--gw-' + k, v);
+    });
+    $('giftWrapOptions').hidden = cfg.style === 'none';
+    for (const [id,value] of [['giftWrapMessage',cfg.message],['giftShareMessage',delivery.message],['giftCardStyle',delivery.style],['giftCardTitle',delivery.title],['giftCardLine',delivery.subtitle]]) {
+      const el = $(id); if (document.activeElement !== el) el.value = value;
+    }
+    const zone = Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC';
+    $('giftTimeZone').textContent = giftCopy('localTime', { zone });
+  }
+  $('giftWrapStyles').addEventListener('click', e => {
+    const b = e.target.closest('button[data-style]'); if (!b) return;
+    data.giftWrap = SOMGift.wrap({ ...SOMGift.wrap(data.giftWrap), style:b.dataset.style });
+    clearGiftPreview(); paintGiftSettings(); changed();
+  });
+  $('giftWrapMessage').addEventListener('input', e => {
+    data.giftWrap = SOMGift.wrap({ ...SOMGift.wrap(data.giftWrap), message:e.target.value });
+    changed();
+  });
+  function showGiftPreview(countdown) {
+    clearGiftPreview(); focus = { step:null, index:null }; paintSteps();
+    if (countdown) {
+      lockPreview = true;
+      lockTimer = setTimeout(() => { clearGiftPreview(); schedulePreview(0); }, 10000);
+    } else wrapPreview = true;
+    if (window.innerWidth <= 900) document.querySelector('.mobilebar button[data-view="preview"]').click();
+    else { schedulePreview(0); $('frame').focus({ preventScroll:true }); }
+  }
+  $('giftWrapPreview').addEventListener('click', () => showGiftPreview(false));
+  for (const [id,key,event] of [['giftShareMessage','message','input'],['giftCardStyle','style','change'],['giftCardTitle','title','input'],['giftCardLine','subtitle','input']]) {
+    $(id).addEventListener(event, e => {
+      data.delivery = SOMGift.delivery({ ...SOMGift.delivery(data.delivery), [key]:e.target.value });
+      // QR and sharing settings are local only: they should not mark the hosted webpage dirty.
+      paintHostSharing(); queueLocalSave();
+    });
+  }
   $('openAt').addEventListener('change', () => {
     const ms = new Date($('openAt').value).getTime();
     data.openAt = ms > 0 ? ms : null;
@@ -477,11 +523,7 @@
   $('credit').addEventListener('change', () => { data.credit = $('credit').checked; changed(); });
   $('openAtClear').addEventListener('click', () => { data.openAt = null; paintSettings(); changed(); });
   // 预览倒数：这一次预览把倒数画面挡上去，10 秒后换回来
-  $('openAtPreview').addEventListener('click', () => {
-    lockPreview = true; schedulePreview(0);
-    setTimeout(() => { lockPreview = false; schedulePreview(0); }, 10000);
-    document.body.classList.add('view-preview');
-  });
+  $('openAtPreview').addEventListener('click', () => showGiftPreview(true));
   $('pageLang').addEventListener('change', async (e) => {
     const v = JTS.langOk(e.target.value);
     if (!v || v === data.lang) return;
@@ -822,7 +864,7 @@
   }
   $('reviewBlock').addEventListener('toggle', () => { if ($('reviewBlock').open) paintReview(); });
   $('reviewPreview').addEventListener('click', () => {
-    lockPreview = false;
+    clearGiftPreview(); wrapPreview = SOMGift.wrap(data.giftWrap).style !== 'none';
     focus = { step: null, index: null }; paintSteps();
     if (window.innerWidth <= 900) document.querySelector('.mobilebar button[data-view="preview"]').click();
     else { schedulePreview(0); $('frame').focus({ preventScroll: true }); }
@@ -1098,8 +1140,8 @@
     }
   }
   function setFocus(step, index, force) {
-    if (!force && focus.step === step && focus.index === index) return;
-    focus = { step, index };
+    if (!force && !lockPreview && !wrapPreview && focus.step === step && focus.index === index) return;
+    clearGiftPreview(); focus = { step, index };
     paintSteps();
     schedulePreview(force ? 0 : 150);
   }
@@ -1122,7 +1164,7 @@
     try {
       videoChars = 0;
       const pdata = Object.assign({}, data, { fields: await mapVideos(data.fields) });
-      const html = await JTSBuild.build(tplId, pdata, focus.step ? { step: focus.step, index: focus.index } : null, { licensed: licensed(), ribbonOnly: true, editor: true, showLock: lockPreview });
+      const html = await JTSBuild.build(tplId, pdata, focus.step ? { step: focus.step, index: focus.index } : null, { licensed: licensed(), ribbonOnly: true, editor: true, showLock: lockPreview, showWrap: wrapPreview });
       if (seq !== pvSeq) return;
       $('frame').srcdoc = html;
       const bytes = new Blob([html]).size + videoChars;
@@ -1133,7 +1175,7 @@
       $('sizeInfo').textContent = location.protocol === 'file:' ? t('needServer') : String(e.message || e);
     }
   }
-  $('replay').addEventListener('click', () => { focus = { step: null, index: null }; paintSteps(); schedulePreview(0); });
+  $('replay').addEventListener('click', () => { clearGiftPreview(); wrapPreview = SOMGift.wrap(data.giftWrap).style !== 'none'; focus = { step: null, index: null }; paintSteps(); schedulePreview(0); });
   // 桌面上把手机框按比例缩到放得下
   // 预览可以切成手机 / 平板 / 电脑的尺寸（外框大小，跟 CSS 里的 .dev-xxx 一致）
   const DEVICES = { phone: [390, 800], tablet: [860, 1200], desktop: [1440, 936] };
@@ -1263,6 +1305,23 @@
     $('cloudLine').textContent = err ? t('cloudErr') : !o.url ? t('cloudFirst') : o.dirty ? t('cloudNot') : t('cloudSaved', { at: fmtAt(o.sync || o.cloud) });
     $('cloudLine').classList.toggle('warn', !!err || !o.url || !!o.dirty);
   }
+  function activeRecipientLink() {
+    const o = order();
+    if (!o || !licensed() || !o.url || (o.until && o.until <= Date.now())) return '';
+    return SOMGift.recipientUrl(o.url);
+  }
+  function pageGiftText(key, vars) { return SOMGift.copy(data.lang, key, vars); }
+  function shareMessage(url) {
+    const share = schema().share || {};
+    const fallback = share.wa ? JTS.resolve(share.wa,data.lang) : pageGiftText('shareDefault');
+    return SOMGift.recipientMessage(SOMGift.delivery(data.delivery).message, fallback, url);
+  }
+  function paintHostSharing() {
+    const url = activeRecipientLink();
+    $('hostCopyMessage').hidden = $('hostWa').hidden = !url;
+    if (url) $('hostWa').href = 'https://wa.me/?text=' + encodeURIComponent(shareMessage(url));
+    else $('hostWa').removeAttribute('href');
+  }
   function paintHost() {
     paintPaid();
     const o = online() && licensed() ? order() : null;
@@ -1273,8 +1332,7 @@
     if (o.url) {
       $('hostUrl').href = $('hostOpen').href = o.url + '?me';   // ?me：自己打开不算"TA 打开了"
       $('hostUrl').textContent = o.url;
-      const share = schema().share || {};
-      $('hostWa').href = 'https://wa.me/?text=' + encodeURIComponent(share.wa ? tx(share.wa).replace('{url}', o.url) : t('hostWaText', { url: o.url }));
+      paintHostSharing();
       $('guests').hidden = o.plan !== 'rsvp' && !hasRsvp();
       if (o.plan !== 'rsvp' && hasRsvp()) { $('guestsBody').textContent = t('guestsUpgrade', { price: priceOf('rsvp') }); $('guestsCsv').hidden = true; }
       else if (o.plan === 'rsvp') { if (guestCode === o.code) paintGuests(); else { guestList = null; $('guestsBody').textContent = t('guestsNone'); $('guestsCsv').hidden = true; loadGuests(); } }
@@ -1320,33 +1378,42 @@
   setInterval(checkSeen, 30000);
   document.addEventListener('visibilitychange', checkSeen);
   // ---------------- 二维码卡片：打印出来放进花束、礼物里 ----------------
+  // Creator-only 2:3 printable gift card. The sample has no scannable code;
+  // a real card always encodes the published recipient link, never the order key.
+  let cardLink = '';
   function qrCard() {
-    const o = order();
-    if (!o || !o.url || !window.qrcode) return;
-    const qr = qrcode(0, 'M'); qr.addData(o.url); qr.make();
-    const W = 1080, H = 1440, c = document.createElement('canvas');
-    c.width = W; c.height = H;
-    const g = c.getContext('2d'), font = '-apple-system, "PingFang SC", "Microsoft YaHei", sans-serif';
-    const bg = g.createLinearGradient(0, 0, W, H); bg.addColorStop(0, '#fde8ee'); bg.addColorStop(.6, '#fff4d6'); bg.addColorStop(1, '#e3f7f5');
-    g.fillStyle = bg; g.fillRect(0, 0, W, H);
-    g.fillStyle = 'rgba(226,103,138,.18)'; g.font = '60px ' + font;
-    [[90, 140], [960, 220], [140, 1300], [930, 1250], [520, 110]].forEach(([x, y]) => g.fillText('♥', x, y));
-    const F = data.fields, to = F.girl, share = schema().share || {};
-    const fill = (v) => tx(v).replace('{boy}', F.boy || '').replace('{girl}', F.girl || '');
-    g.textAlign = 'center'; g.fillStyle = '#2a1f2d';
-    // 字太长（例如马来文、德文）就缩小到放得下，不会被卡片边切掉
-    const fit = (text, weight, size, y) => { let px = size; g.font = weight + ' ' + px + 'px ' + font; while (px > 20 && g.measureText(text).width > W - 100) { px -= 2; g.font = weight + ' ' + px + 'px ' + font; } g.fillText(text, W / 2, y); };
-    fit(share.qrTitle ? fill(share.qrTitle) : t('qrFor', { to }), 700, 72, 270);
-    g.fillStyle = '#c94a72'; fit(share.qrLine ? fill(share.qrLine) : F.boy + ' ♥ ' + F.girl, 600, 46, 350);
-    // 白底圆角框 + 二维码
-    const box = 700, bx = (W - box) / 2, by = 430, n = qr.getModuleCount(), cell = Math.floor((box - 160) / n), q0 = bx + (box - cell * n) / 2, q1 = by + (box - cell * n) / 2;
-    g.fillStyle = '#fff'; g.beginPath(); if (g.roundRect) g.roundRect(bx, by, box, box, 48); else g.rect(bx, by, box, box); g.fill();
-    g.fillStyle = '#2a1f2d';
-    for (let r = 0; r < n; r++) for (let k = 0; k < n; k++) if (qr.isDark(r, k)) g.fillRect(q0 + k * cell, q1 + r * cell, cell, cell);
-    g.fillStyle = '#2a1f2d'; fit(share.qrScan ? fill(share.qrScan) : t('qrScan'), 600, 44, by + box + 110);
-    g.fillStyle = '#7d6f78'; g.font = '32px ' + font; g.fillText('Say Oh My!', W / 2, H - 90);
-    c.toBlob((b) => { download('mochi-qr-' + (F.boy || '') + '-' + (F.girl || '') + '.png', b); toast(t('qrSaved')); }, 'image/png');
+    if (!data) return;
+    const url = activeRecipientLink(), F = data.fields, share = schema().share || {}, lang = data.lang;
+    const fill = v => String(JTS.resolve(v,lang)||'').replace(/\{(boy|girl|to|from)\}/g,(_,k)=>String(F[k==='to'?'girl':k==='from'?'boy':k]||''));
+    const opts = {
+      delivery:SOMGift.delivery(data.delivery), url,
+      title:share.qrTitle ? fill(share.qrTitle) : F.girl ? pageGiftText('forName',{to:F.girl}) : pageGiftText('title'),
+      subtitle:share.qrLine ? fill(share.qrLine) : F.boy ? pageGiftText('fromName',{from:F.boy}) : '',
+      scan:share.qrScan ? fill(share.qrScan) : pageGiftText('scan'),
+      sampleLabel:giftCopy('previewOnly')
+    };
+    try {
+      SOMGiftDelivery.draw($('giftCardCanvas'),opts,window.qrcode);
+      cardLink = url;
+      $('giftCardSample').hidden = !!url;
+      $('giftCardDownload').hidden = !url;
+      $('giftCardDialog').showModal();
+    } catch (_) { cardLink = ''; toast(giftCopy('cardError')); }
   }
+  $('giftCardPreview').addEventListener('click', qrCard);
+  $('giftCardClose').addEventListener('click', () => $('giftCardDialog').close());
+  $('giftCardDownload').addEventListener('click', () => {
+    if (!cardLink || cardLink !== activeRecipientLink()) { toast(giftCopy('cardError')); return; }
+    $('giftCardCanvas').toBlob(blob => {
+      if (!blob) { toast(giftCopy('cardError')); return; }
+      download('sayohmy-gift-card.png', blob); toast(giftCopy('cardReady'));
+    }, 'image/png');
+  });
+  $('hostCopyMessage').addEventListener('click', async () => {
+    const url = activeRecipientLink(); if (!url) return;
+    try { await navigator.clipboard.writeText(shareMessage(url)); toast(giftCopy('copied')); }
+    catch (_) { toast(SOMSurprisesCopy.copy(ui,'copyFailed')); }
+  });
   // ---------------- 用订单码解锁 / 找回 ----------------
   // 第一次用：绑上现在开着的模板。码是别的模板的：切过去。云端的作品比这台机器的新：拿回来（这台机器原来的草稿先备份）
   let codeBusy = false;
@@ -1409,6 +1476,8 @@
       if (!d || d.template !== o.tpl || o.tpl !== tplId || !JTS.schemas[d.template] || typeof d.fields !== 'object') return false;
       const local = data && data.template === d.template ? data : null;
       const merged = local ? keepMedia(d, local) : d;
+      delete merged.delivery;
+      if (local && local.delivery && (o.sync || o.dsync) && Object.values(codes.all()).filter(v => v.tpl === o.tpl).length === 1) merged.delivery = SOMGift.delivery(local.delivery);
       if (local && local.music && local.music.mode === 'file' && local.music.src) merged.music = local.music;   // 这台机器上传过的歌也留着
       const seq = localSeq;
       if (!local || !same(local, merged)) {
@@ -1427,6 +1496,8 @@
       const d = dataFromPage(await res.text());
       if (!d || d.template !== o.tpl || o.tpl !== tplId || !JTS.schemas[d.template] || typeof d.fields !== 'object') return false;
       const local = data, seq = localSeq;
+      delete d.delivery;
+      if (local && local.delivery && (o.sync || o.dsync) && Object.values(codes.all()).filter(v => v.tpl === o.tpl).length === 1) d.delivery = SOMGift.delivery(local.delivery);
       if (!local || !same(local, d)) {
         await JTS.loadDict(JTS.langOk(d.lang) || 'zh', 'page');
         if (data !== local || seq !== localSeq || !await replaceLocal(normalize(d), local)) return false;
@@ -1462,6 +1533,7 @@
   function stripMedia(d) {
     const walk = (v) => (typeof v === 'string' ? (/^data:/i.test(v) ? '' : v) : Array.isArray(v) ? v.map(walk) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, walk(x)])) : v);
     const c = walk(d);
+    delete c.delivery;
     if (d.music && d.music.mode === 'file') c.music = { mode: (schema() && schema().music) || 'none' };
     return c;
   }

@@ -74,6 +74,11 @@ window.JTSBuild = (function () {
     if (at < 0) throw new Error('模板里少了 ' + MARK);
     const clean = Object.assign({}, data);
     delete clean.unlock;                          // 解锁码不跟着页面送出去
+    // Delivery notes and QR-only text belong to the creator, not the recipient.
+    delete clean.delivery;
+    const wrap = window.SOMGift ? SOMGift.wrap(data.giftWrap) : null;
+    if (wrap && wrap.style !== 'none') clean.giftWrap = wrap;
+    else delete clean.giftWrap;
     // 中文、英文以外的语言：把这个语言的翻译表一起放进网页
     await JTS.loadDict(data.lang, 'page');
     const dict = JTS.needsDict(data.lang) && JTS.pageDicts[data.lang];
@@ -81,7 +86,9 @@ window.JTSBuild = (function () {
       (dict ? 'window.JTS_DICT=' + safeJson({ [data.lang]: dict }) + ';' : '') +
       (preview ? 'window.JTS_PREVIEW=' + safeJson(preview) + ';' : '') +
       // 编辑器里的预览：定时打开不挡（opts.showLock = 按了"预览倒数"，就挡给你看）
-      (opts && opts.editor ? 'window.JTS_EDITOR=true;' : '') + (opts && opts.showLock ? 'window.JTS_SHOWLOCK=true;' : '') + '</script>';
+      (opts && opts.editor ? 'window.JTS_EDITOR=true;' : '') + (opts && opts.showLock ? 'window.JTS_SHOWLOCK=true;' : '') +
+      (opts && opts.showWrap ? 'window.JTS_SHOWWRAP=true;' : '') + '</script>' +
+      (clean.giftWrap ? '<script>\n' + (await text(new URL('shared/gift-presentation.js', location.href).href)).replace(/<\/script/gi, '<\\/script') + '\n</script>' : '');
     html = html.slice(0, at) + inject + html.slice(at + MARK.length);
     // 客人的私人页面，不要被搜索引擎收录
     html = html.replace(/<head>/i, '<head>\n<meta name="robots" content="noindex, nofollow">');

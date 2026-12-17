@@ -60,8 +60,21 @@
         <label for="openAt" data-t="openAt"></label>
         <div class="openRow"><input type="datetime-local" id="openAt"><button type="button" class="ghost" id="openAtClear" data-t="openAtClear" hidden></button></div>
         <p class="hint" data-t="openAtHint"></p>
+        <p class="hint" id="giftTimeZone"></p>
+        <p class="hint" data-gift="timeHint"></p>
         <button type="button" class="ghost" id="openAtPreview" data-t="openAtPreview" hidden></button>
         <label class="showcase credit"><input type="checkbox" id="credit"> <span data-t="creditLabel"></span></label>
+      </div>
+      <div class="field gift-wrap-settings">
+        <label data-gift="wrap"></label>
+        <p class="hint" data-gift="help"></p>
+        <div id="giftWrapStyles" class="gift-styles" role="group" aria-labelledby="giftWrapLabel"><span id="giftWrapLabel" class="gift-sr" data-gift="wrap"></span><button type="button" data-style="none"><i></i><span data-gift="none"></span></button><button type="button" data-style="rose"><i></i><span data-gift="rose"></span></button><button type="button" data-style="ivory"><i></i><span data-gift="ivory"></span></button><button type="button" data-style="midnight"><i></i><span data-gift="midnight"></span></button></div>
+        <div id="giftWrapOptions" hidden>
+          <label for="giftWrapMessage" data-gift="note"></label>
+          <textarea id="giftWrapMessage" maxlength="180" rows="2"></textarea>
+          <p class="hint" data-gift="noteHint"></p>
+          <button type="button" class="ghost" id="giftWrapPreview" data-gift="preview"></button>
+        </div>
       </div>
       <div class="field">
         <label data-t="music"></label>
@@ -147,7 +160,7 @@
         <button type="button" class="primary pay" id="hostBtn"></button>
         <div class="hostLink" id="hostLink" hidden>
           <a id="hostUrl" target="_blank" rel="noopener"></a>
-          <div class="hostBtns"><button type="button" class="ghost" id="hostCopy" data-t="hostCopy"></button><a class="ghost" id="hostWa" target="_blank" rel="noopener" data-t="hostWa"></a>
+          <div class="hostBtns"><button type="button" class="ghost" id="hostCopy" data-t="hostCopy"></button><a class="ghost" id="hostWa" target="_blank" rel="noopener" data-t="hostWa"></a><button type="button" class="ghost" id="hostCopyMessage" data-gift="copyMessage"></button>
             <a class="ghost" id="hostOpen" target="_blank" rel="noopener" data-t="hostOpen"></a><button type="button" class="ghost" id="hostQr" data-t="hostQr"></button></div>
           <p class="hostStatus" id="hostStatus" role="status"></p>
           <div class="replies" id="replies" hidden><b data-t="repliesTitle"></b><ul id="replyList"></ul></div>
@@ -168,6 +181,24 @@
           <div id="signsBody"></div>
         </div>
       </div>
+      <details class="gift-delivery" id="giftDelivery">
+        <summary data-gift="delivery"></summary>
+        <div class="gift-delivery-fields">
+          <label for="giftShareMessage" data-gift="shareNote"></label>
+          <textarea id="giftShareMessage" maxlength="400" rows="3"></textarea>
+          <p class="hint" data-gift="shareHint"></p>
+          <label for="giftCardStyle" data-gift="cardStyle"></label>
+          <select id="giftCardStyle">
+            <option value="none" data-gift="classic"></option><option value="rose" data-gift="rose"></option><option value="ivory" data-gift="ivory"></option><option value="midnight" data-gift="midnight"></option>
+          </select>
+          <label for="giftCardTitle" data-gift="cardTitle"></label>
+          <input id="giftCardTitle" type="text" maxlength="80">
+          <label for="giftCardLine" data-gift="cardLine"></label>
+          <input id="giftCardLine" type="text" maxlength="100">
+          <p class="hint" data-gift="cardHint"></p>
+          <button type="button" class="ghost" id="giftCardPreview" data-gift="previewCard"></button>
+        </div>
+      </details>
       <a class="buyLink" href="index.html#order" data-t="howToBuy"></a>
     </div>
     <div class="block foot">
@@ -263,7 +294,16 @@
   </div>
 </div>
 
+<dialog id="giftCardDialog" class="gift-card-dialog" aria-labelledby="giftCardDialogTitle">
+  <div class="gift-card-dialog-head"><h2 id="giftCardDialogTitle" data-gift="previewCard"></h2><button type="button" class="ghost" id="giftCardClose" data-t="close"></button></div>
+  <canvas id="giftCardCanvas" width="1200" height="1800" role="img" aria-labelledby="giftCardDialogTitle"></canvas>
+  <p class="hint" id="giftCardSample" data-gift="previewOnly" hidden></p>
+  <button type="button" class="primary" id="giftCardDownload" data-gift="downloadCard"></button>
+</dialog>
+
 <script src="shared/runtime.js"></script>
+<script src="shared/gift-presentation.js"></script>
+<script src="editor/gift-delivery.js"></script>
 <script src="shared/ref.js"></script>
 <script src="templates/registry.js"></script>
 <script src="editor/video.js"></script>
