@@ -104,6 +104,18 @@
       </label>
       <div id="form"></div>
     </div>
+    <details class="block review-block" id="reviewBlock" hidden>
+      <summary>
+        <span id="reviewTitle"></span>
+        <span id="reviewCount"></span>
+      </summary>
+      <div class="review-body">
+        <ul id="reviewWarnings" class="review-warnings"></ul>
+        <div id="reviewFacts" class="review-facts"></div>
+        <p class="hint" id="reviewManual"></p>
+        <button type="button" class="ghost review-preview" id="reviewPreview"></button>
+      </div>
+    </details>
     <div class="block unlock" id="unlockBlock">
       <h2><span>4</span><em data-t="unlockTitle"></em><b class="badge" id="unlockBadge"></b></h2>
       <p class="hint" id="unlockHint"></p>
@@ -214,6 +226,7 @@
 <script src="editor/mascot.js"></script>
 <script src="editor/vendor/qrcode.js"></script>
 <script src="editor/local-drafts.js"></script>
+<script src="editor/coach.js"></script>
 <script src="editor/editor.js"></script>
 </body>
 </html>

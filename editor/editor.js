@@ -595,6 +595,7 @@
   function fieldShell(f) {
     const wrap = document.createElement('div');
     wrap.className = 'field';
+    if (f.step) wrap.dataset.fieldKey = f.key;
     const lab = document.createElement('label');
     lab.innerHTML = '<span></span>';
     lab.firstChild.textContent = tx(f.label);
@@ -631,6 +632,7 @@
         onChange(f.type === 'lines' ? el.value.split('\n').map((s) => s.trim()).filter(Boolean) : el.value);
       });
       wrap.appendChild(el);
+      addWritingIdeas(wrap, f, el);
     } else if (f.type === 'date' || f.type === 'time') {
       const el = document.createElement('input');
       el.type = f.type; el.id = id; el.value = value || '';
@@ -693,6 +695,131 @@
     addHint(wrap, f);
     return wrap;
   }
+
+  const coachCopy = (key, vars) => SOMEditorCoach.copy(ui, key, vars);
+  function addWritingIdeas(wrap, field, input) {
+    const ideas = SOMEditorCoach.suggestions(tplId, field, data.lang);
+    if (!ideas.length) return;
+    const owner = data;
+    const box = document.createElement('details');
+    box.className = 'writing-ideas';
+    const summary = document.createElement('summary');
+    summary.textContent = '✧ ' + coachCopy('helper');
+    summary.setAttribute('aria-label', coachCopy('helper') + ': ' + tx(field.label));
+    const body = document.createElement('div'); body.className = 'writing-body';
+    const tones = document.createElement('div'); tones.className = 'writing-tones';
+    const example = document.createElement('p'); example.className = 'writing-example';
+    example.setAttribute('aria-live', 'polite');
+    example.lang = JTS.langInfo(data.lang).html;
+    const actions = document.createElement('div'); actions.className = 'writing-actions';
+    const apply = document.createElement('button'); apply.type = 'button'; apply.className = 'ghost';
+    apply.textContent = coachCopy('apply');
+    const undo = document.createElement('button'); undo.type = 'button'; undo.className = 'ghost';
+    undo.textContent = coachCopy('undo'); undo.hidden = true;
+    let selected = 0, previous = null, applying = false;
+    function paint() {
+      Array.from(tones.children).forEach((b, i) => {
+        b.setAttribute('aria-pressed', String(i === selected));
+        b.classList.toggle('on', i === selected);
+      });
+      example.textContent = ideas[selected].text;
+      apply.disabled = input.value === ideas[selected].text;
+      undo.hidden = !previous || input.value !== previous.applied;
+    }
+    ideas.forEach((idea, i) => {
+      const b = document.createElement('button'); b.type = 'button';
+      b.textContent = coachCopy(idea.tone);
+      b.addEventListener('click', () => { selected = i; paint(); });
+      tones.append(b);
+    });
+    function setText(value) {
+      applying = true;
+      input.value = value;
+      input.dispatchEvent(new Event('input', { bubbles: true }));
+      applying = false;
+      paint();
+    }
+    apply.addEventListener('click', () => {
+      if (owner !== data || !input.isConnected || input.value === ideas[selected].text) return;
+      if (input.value.trim() && !confirm(coachCopy('replace'))) return;
+      previous = { text: input.value, applied: ideas[selected].text };
+      setText(previous.applied);
+    });
+    undo.addEventListener('click', () => {
+      if (owner !== data || !input.isConnected || !previous || input.value !== previous.applied) return;
+      const old = previous.text; previous = null;
+      setText(old);
+    });
+    input.addEventListener('input', () => {
+      if (!applying) previous = null;
+      paint();
+    });
+    actions.append(apply, undo); body.append(tones, example, actions);
+    box.append(summary, body); wrap.append(box); paint();
+  }
+
+  // Non-blocking review before sharing: examples are reminders, not required fields.
+  function editReviewItem(item) {
+    let target;
+    if (item.setting === 'openAt') target = $('openAt');
+    else if (item.setting === 'music') target = item.kind === 'musicYt' ? $('ytInput') : $('musicPick');
+    else {
+      const field = Array.from($('form').querySelectorAll('[data-field-key]')).find(el => el.dataset.fieldKey === item.key);
+      if (!field) return;
+      const group = field.closest('.group');
+      if (group) group.open = true;
+      target = field.querySelector('input:not([hidden]):not([type="file"]):not([disabled]), textarea:not([disabled]), select:not([disabled])')
+        || field.querySelector('button:not([disabled])') || (group && group.querySelector('summary'));
+    }
+    if (target) {
+      target.scrollIntoView({ block: 'center', behavior: 'auto' });
+      target.focus({ preventScroll: true });
+    }
+  }
+  function paintReview() {
+    if (!data) return;
+    const s = schema(), review = SOMEditorCoach.review(s, data, JTS.defaults(s, data.lang, themOf(data)), Date.now(), JTS.ytId);
+    const block = $('reviewBlock');
+    block.hidden = false;
+    $('reviewTitle').textContent = coachCopy('review');
+    $('reviewCount').textContent = coachCopy(review.warnings.length ? 'reminders' : 'clear', { n: review.warnings.length });
+    block.dataset.attention = String(!!review.warnings.length);
+    if (!block.open) return;
+    const list = $('reviewWarnings');
+    list.replaceChildren();
+    list.hidden = !review.warnings.length;
+    for (const item of review.warnings) {
+      const row = document.createElement('li');
+      const description = document.createElement('div');
+      const field = s.fields.find(f => f.key === item.key);
+      if (field) {
+        const title = document.createElement('b'); title.textContent = tx(field.label); description.append(title);
+      }
+      const hint = document.createElement('span'); hint.textContent = coachCopy(item.kind);
+      description.append(hint);
+      const edit = document.createElement('button');
+      edit.type = 'button'; edit.className = 'ghost'; edit.textContent = coachCopy('edit');
+      edit.setAttribute('aria-label', coachCopy('edit') + ': ' + (field ? tx(field.label) : hint.textContent));
+      edit.addEventListener('click', () => editReviewItem(item));
+      row.append(description, edit); list.append(row);
+    }
+    const facts = $('reviewFacts'); facts.replaceChildren();
+    const addFact = text => { const p = document.createElement('p'); p.textContent = text; facts.append(p); };
+    if (review.hasMedia) addFact(coachCopy('media', { n: review.mediaCount }));
+    const sound = { none: 'soundNone', box: 'soundBox', file: 'soundFile', youtube: 'soundYt' };
+    addFact(coachCopy('music') + ': ' + coachCopy(sound[review.mode]));
+    const date = review.schedule ? new Date(review.schedule) : null;
+    addFact(date ? coachCopy('scheduled', { date: date.toLocaleString(JTS.langInfo(ui).html, { dateStyle: 'medium', timeStyle: 'short' }) }) : coachCopy('anytime'));
+    $('reviewManual').textContent = coachCopy('manual');
+    $('reviewPreview').textContent = coachCopy('preview');
+  }
+  $('reviewBlock').addEventListener('toggle', () => { if ($('reviewBlock').open) paintReview(); });
+  $('reviewPreview').addEventListener('click', () => {
+    lockPreview = false;
+    focus = { step: null, index: null }; paintSteps();
+    if (window.innerWidth <= 900) document.querySelector('.mobilebar button[data-view="preview"]').click();
+    else { schedulePreview(0); $('frame').focus({ preventScroll: true }); }
+  });
 
   function imageControl(value, onChange) {
     const box = document.createElement('div');
@@ -1494,6 +1621,7 @@
 
   function changed(f) {
     paintUnlock();
+    paintReview();
     cloudLater();
     mascot.react(f);
     schedulePreview();
@@ -1576,7 +1704,7 @@
     ui = JTS.langOk(e.target.value) || 'en';
     try { localStorage.setItem('jts-ui', ui); } catch (e2) {}
     await loadUiDicts(ui);
-    paintUi(); paintPicker(); paintSettings(); paintForm(); paintSteps(); paintUnlock(); paintLocal();
+    paintUi(); paintPicker(); paintSettings(); paintForm(); paintSteps(); paintUnlock(); paintLocal(); paintReview();
   });
 
   // ---------------- 手机：分页 ----------------
@@ -1600,7 +1728,7 @@
     toastTimer = setTimeout(() => { el.hidden = true; }, ms || 4200);
   }
 
-  function paintAll() { paintUi(); paintPicker(); paintSettings(); paintForm(); paintSteps(); paintUnlock(); paintLocal(); refreshBackup(); fitPhone(); schedulePreview(0); }
+  function paintAll() { paintUi(); paintPicker(); paintSettings(); paintForm(); paintSteps(); paintUnlock(); paintLocal(); paintReview(); refreshBackup(); fitPhone(); schedulePreview(0); }
 
   // ---------------- 启动 ----------------
   (async function boot() {
