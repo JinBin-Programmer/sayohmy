@@ -90,7 +90,14 @@ async function openPage(url, before, viewport={width:390,height:844,mobile:true}
     return r.result.value;
   };
   const close = async () => { listeners.splice(listeners.indexOf(on), 1); await send('Target.closeTarget', { targetId }); };
-  return { evaluate, errors, close, status:()=>status };
+  const clickCenter = async () => {
+    const {x,y}=await evaluate('({x:innerWidth/2,y:innerHeight/2})');
+    // A real pointer click works on HTML, SVG and canvas; SVG elements do
+    // not necessarily implement HTMLElement.click().
+    await send('Input.dispatchMouseEvent',{type:'mousePressed',x,y,button:'left',clickCount:1},sessionId);
+    await send('Input.dispatchMouseEvent',{type:'mouseReleased',x,y,button:'left',clickCount:1},sessionId);
+  };
+  return { evaluate, errors, close, clickCenter, status:()=>status };
 }
 
 try {
@@ -102,7 +109,7 @@ try {
     const state=await p.evaluate('({text:document.body?.innerText.trim().length||0,id:window.JTS?.schema?.id,locale:window.JTS?.locale,initialized:!!window.JTS?.fields})');
     const text=state?.text;
     // 点一下画面中间（很多模板第一步是"点一下打开"），再看有没有错
-    await p.evaluate('(document.elementFromPoint(innerWidth / 2, innerHeight / 2) || document.body).click()');
+    await p.clickCenter();
     await sleep(700);
     if (p.errors.length) fail(id + '：JavaScript 错误 ' + p.errors[0]);
     else if (p.status()!==200||!text||state.id!==id||state.locale!=='en'||!state.initialized) fail(id + ': invalid document/runtime '+JSON.stringify(state));

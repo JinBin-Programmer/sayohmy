@@ -55,6 +55,13 @@ try{
   const {JTS,JTS_TEMPLATES:ids,JTSBuild,SOM_PREVIEW_SCENES:scenes}=context;
   assert.equal(ids.length,30);
   assert.equal(JTS.LANGS.length,11);
+  // Language metadata must always be a real BCP 47 code, including on
+  // writing suggestions that set an element's lang directly.
+  for(const {id:lang,html} of JTS.LANGS){
+    assert.equal(html,lang==='zh'?'zh-CN':lang,lang+': missing or incorrect HTML language');
+    assert.equal(Intl.getCanonicalLocales(html)[0],html,lang+': invalid HTML language');
+    assert.equal(JTS.langInfo(lang).html,html,lang+': invalid language lookup');
+  }
   await verifyTemplateFiles(base,ids);
   // The storefront only loads registered screenshots, not nonexistent or legacy files.
   const posters=context.SOM_VERIFIED_POSTERS;

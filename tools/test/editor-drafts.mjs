@@ -23,18 +23,21 @@ try {
   const field = page.locator('#form .group[data-section="cover"] input[type=text]').first();
   const setName = async value => {
     await page.locator('#form .group[data-section="cover"]').evaluate(el => { el.open = true; });
+    const limit = await field.evaluate(el => el.maxLength);
+    assert.ok(limit < 0 || value.length <= limit, 'Test name exceeds field length');
     await field.fill(value);
+    assert.equal(await field.inputValue(), value, 'Name must be entered in full before testing persistence');
   };
   const saved = () => page.waitForFunction(() => document.querySelector('#localDraft').dataset.state === 'saved');
   await go();
   await field.waitFor();
   await page.waitForFunction(() => document.querySelector('#frame').srcdoc.includes('window.JTS_DATA='));
   const original = await field.inputValue();
-  await setName('Draft recovery test');
+  await setName('Draft saved');
   await saved();
   await go();
   await field.waitFor();
-  assert.equal(await field.inputValue(), 'Draft recovery test');
+  assert.equal(await field.inputValue(), 'Draft saved');
   await page.locator('#sectionJumpSelect').selectOption('intro');
   assert.equal(await page.locator('#form .group[data-section="intro"]').evaluate(el => el.open), true);
   await page.waitForFunction(() => document.querySelector('#frame').srcdoc.includes('"step":"intro"'));
@@ -45,20 +48,20 @@ try {
   await page.locator('#localRestore').click();
   await saved();
   await field.waitFor();
-  assert.equal(await field.inputValue(), 'Draft recovery test');
+  assert.equal(await field.inputValue(), 'Draft saved');
   // Restoring is reversible: the version just replaced becomes the backup.
   await page.locator('#localRestore').click();
   await saved();
   assert.equal(await field.inputValue(), original);
 
   // Immediately switch after an edit; the old template must still be saved.
-  await setName('Before switching');
+  await setName('Before swap');
   await page.locator('#pickToggle').click();
   await page.locator('#tpls .tpl').filter({ hasText: 'Chat' }).first().click();
   await page.waitForFunction(() => document.querySelector('#pickName').textContent !== 'Written in the Stars');
   await go();
   await field.waitFor();
-  assert.equal(await field.inputValue(), 'Before switching');
+  assert.equal(await field.inputValue(), 'Before swap');
 
   // Real IDB: put() success is not enough; failure during the second write rolls back both.
   const atomic = await page.evaluate(async () => {
@@ -91,7 +94,7 @@ try {
       return original.call(this, value, key);
     };
   });
-  await setName('Unsaved changes');
+  await setName('Unsaved');
   await page.waitForFunction(() => document.querySelector('#localDraft').dataset.state === 'failed');
   assert.match(await page.locator('#localDraftStatus').textContent(), /Could not save/);
 

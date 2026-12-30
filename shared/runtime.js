@@ -17,15 +17,15 @@
   JTS.LANGS = [
     { id: 'zh', name: '简体中文', base: 'zh', html: 'zh-CN' },
     { id: 'zh-Hant', name: '繁體中文', base: 'zh', html: 'zh-Hant' },
-    { id: 'en', name: 'English', base: 'en' },
-    { id: 'es', name: 'Español', base: 'en' },
-    { id: 'pt', name: 'Português', base: 'en' },
-    { id: 'fr', name: 'Français', base: 'en' },
-    { id: 'de', name: 'Deutsch', base: 'en' },
-    { id: 'id', name: 'Bahasa Indonesia', base: 'en' },
-    { id: 'ms', name: 'Bahasa Melayu', base: 'en' },
-    { id: 'ja', name: '日本語', base: 'zh' },
-    { id: 'ko', name: '한국어', base: 'zh' },
+    { id: 'en', name: 'English', base: 'en', html: 'en' },
+    { id: 'es', name: 'Español', base: 'en', html: 'es' },
+    { id: 'pt', name: 'Português', base: 'en', html: 'pt' },
+    { id: 'fr', name: 'Français', base: 'en', html: 'fr' },
+    { id: 'de', name: 'Deutsch', base: 'en', html: 'de' },
+    { id: 'id', name: 'Bahasa Indonesia', base: 'en', html: 'id' },
+    { id: 'ms', name: 'Bahasa Melayu', base: 'en', html: 'ms' },
+    { id: 'ja', name: '日本語', base: 'zh', html: 'ja' },
+    { id: 'ko', name: '한국어', base: 'zh', html: 'ko' },
   ];
   const LANG_IDS = JTS.LANGS.map((l) => l.id);
   JTS.langOk = (l) => (LANG_IDS.includes(l) ? l : null);
