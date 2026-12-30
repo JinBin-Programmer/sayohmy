@@ -1,0 +1,182 @@
+name: SayOhMy preview QA and deploy
+
+# The live site is NOT deployed by this workflow.
+on:
+  push:
+    branches: [ui-redesign-v2]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sayohmy-preview-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-preview:
+    if: github.repository == 'JinBin-Programmer/sayohmy' && github.ref == 'refs/heads/ui-redesign-v2'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate localhost and media
+        run: |
+          set -euo pipefail
+          for test in local-server media-assets localhost gift-finder local-drafts editor-coach photo-editor surprises gift-presentation; do
+            if [ "$test" = media-assets ]; then
+              node tools/test/media-assets.mjs --videos
+            else
+              node "tools/test/$test.test.mjs"
+            fi
+          done
+      - name: Find Chrome
+        run: |
+          set -euo pipefail
+          browser="$(command -v google-chrome || command -v chromium || true)"
+          if [ -z "$browser" ]; then
+            npm install --prefix "$RUNNER_TEMP/preview-deps" --no-save --no-package-lock playwright@1.62.1
+            "$RUNNER_TEMP/preview-deps/node_modules/.bin/playwright" install --with-deps chromium
+            browser="$(node -e 'console.log(require(process.env.RUNNER_TEMP+"/preview-deps/node_modules/playwright").chromium.executablePath())')"
+          fi
+          test -x "$browser"
+          echo "CHROME=$browser" >> "$GITHUB_ENV"
+      - name: Capture 90 actual template previews
+        run: node tools/preview/capture.mjs
+      - name: Validate captured assets
+        run: node tools/test/localhost.test.mjs
+      - name: Build isolated static preview
+        run: node tools/deploy/prepare-preview.mjs "$RUNNER_TEMP/preview-site" "$GITHUB_SHA"
+      - name: Save preview package
+        uses: actions/upload-artifact@v4
+        with:
+          name: sayohmy-preview
+          path: ${{ runner.temp }}/preview-site/
+          if-no-files-found: error
+          retention-days: 7
+      - name: Save verified screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sayohmy-template-posters
+          path: |
+            shop/thumbs-v3-verified/
+            shop/preview-posters.js
+          if-no-files-found: warn
+          retention-days: 7
+
+  browser-qa:
+    if: github.repository == 'JinBin-Programmer/sayohmy' && github.ref == 'refs/heads/ui-redesign-v2'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install isolated browser test dependencies
+        run: |
+          set -euo pipefail
+          npm install --prefix "$RUNNER_TEMP/qa-deps" --no-save --no-package-lock playwright@1.62.1 @napi-rs/canvas@0.1.100
+          echo "NODE_PATH=$RUNNER_TEMP/qa-deps/node_modules" >> "$GITHUB_ENV"
+          browser="$(command -v google-chrome || command -v chromium || true)"
+          if [ -z "$browser" ]; then
+            "$RUNNER_TEMP/qa-deps/node_modules/.bin/playwright" install --with-deps chromium
+            browser="$(node -e 'console.log(require(process.env.RUNNER_TEMP+"/qa-deps/node_modules/playwright").chromium.executablePath())')"
+          fi
+          test -x "$browser"
+          echo "CHROME=$browser" >> "$GITHUB_ENV"
+          echo "CHROME_PATH=$browser" >> "$GITHUB_ENV"
+      - name: Template interaction checks
+        run: node tools/test/templates.mjs
+      - name: Editor and dashboard browser checks
+        if: always()
+        run: |
+          failure=0
+          for test in editor-drafts editor-coach.browser photo-editor.browser surprises.browser gift-presentation.browser; do
+            node "tools/test/$test.mjs" || failure=1
+          done
+          exit "$failure"
+      - name: Desktop and mobile screenshots and report
+        if: always()
+        run: node tools/test/visual-qa.mjs --out="$RUNNER_TEMP/visual-qa"
+      - name: Save visual QA evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sayohmy-visual-qa
+          path: ${{ runner.temp }}/visual-qa/
+          if-no-files-found: warn
+          retention-days: 7
+
+  deploy-preview:
+    # A static preview is for review, not a production release. Browser QA
+    # failures remain visible independently; production is intentionally absent.
+    needs: build-preview
+    if: github.repository == 'JinBin-Programmer/sayohmy' && github.ref == 'refs/heads/ui-redesign-v2'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: sayohmy-preview
+          path: ${{ runner.temp }}/isolated-preview/site
+      - name: Install Wrangler separately from credentials
+        run: npm install --prefix "$RUNNER_TEMP/wrangler-deps" --no-save --no-package-lock wrangler@4.80.0
+      - name: Verify target and deploy non-production branch
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CI: 'true'
+        working-directory: ${{ runner.temp }}/isolated-preview
+        run: |
+          set -euo pipefail
+          test -n "$CLOUDFLARE_API_TOKEN" || { echo "Missing CLOUDFLARE_API_TOKEN"; exit 1; }
+          test -n "$CLOUDFLARE_ACCOUNT_ID" || { echo "Missing CLOUDFLARE_ACCOUNT_ID"; exit 1; }
+          # Ensure this is the existing Pages project and protect production.
+          curl --silent --show-error --fail \
+            --header "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
+            "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/pages/projects/sayohmy" \
+            --output "$RUNNER_TEMP/pages-project.json"
+          jq -e '.success == true and .result.name == "sayohmy" and .result.production_branch == "main"' "$RUNNER_TEMP/pages-project.json" >/dev/null \
+            || { echo "Unexpected Pages project/production branch; refusing deployment."; exit 1; }
+          rm "$RUNNER_TEMP/pages-project.json"
+          jq -e --arg sha "$GITHUB_SHA" '.production == false and .commit == $sha' site/preview-build.json >/dev/null
+          test ! -e site/admin.html
+          test ! -e site/functions
+          test ! -e site/wrangler.toml
+          test ! -e functions
+          test ! -e wrangler.toml
+          "$RUNNER_TEMP/wrangler-deps/node_modules/.bin/wrangler" pages deploy site \
+            --project-name=sayohmy --branch=ui-redesign-v2 --commit-hash="$GITHUB_SHA" \
+            --commit-message="Static SayOhMy redesign preview"
+      - name: Verify deployed preview and commit
+        run: |
+          set -euo pipefail
+          url="https://ui-redesign-v2.sayohmy.pages.dev"
+          for attempt in $(seq 1 12); do
+            if curl -fsS --max-time 15 "$url/preview-build.json" -o "$RUNNER_TEMP/preview-marker.json" &&
+              jq -e --arg sha "$GITHUB_SHA" '.mode == "static-preview" and .production == false and .commit == $sha' "$RUNNER_TEMP/preview-marker.json" >/dev/null; then
+              echo "Verified: $url"
+              {
+                echo "## Static preview deployed"
+                echo "[$url]($url)"
+                echo ""
+                echo "Production untouched. Orders, payments and publishing are disabled."
+              } >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "Preview deployment was reported by Wrangler but its public URL could not be verified."
+          exit 1
