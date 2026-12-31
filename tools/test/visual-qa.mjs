@@ -131,7 +131,12 @@ async function run(c){
       await page.locator('#gfSearch').fill('chat');
       await wait(()=>!!document.querySelector('#grid [data-tpl=chat]'));
       const card=page.locator('#grid [data-tpl=chat]');
-      await card.locator('[data-favorite]').click();
+      const favorite=card.locator('[data-favorite]');
+      // Scroll as a real user would to move a button away from the bottom
+      // dock, then require a normal, unobstructed click (never force-click).
+      await favorite.evaluate(el=>el.scrollIntoView({block:'center',inline:'nearest',behavior:'instant'}));
+      await favorite.click();
+      assert.equal(await favorite.getAttribute('aria-pressed'),'true');
       await page.locator('#gfSaved').click();
       await wait(()=>document.querySelectorAll('#grid .tpl').length===1);
       await card.locator('.som-preview-toggle').click();

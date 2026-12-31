@@ -141,6 +141,9 @@ html[data-som-ui="shop"] footer { background: var(--som-cream); }
   html[data-som-ui="shop"] .grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
 }
 @media(max-width: 640px) {
+  /* Keep programmatic scrolling and keyboard focus away from the fixed CTA dock. */
+  html[data-som-ui="shop"] { scroll-padding-bottom: calc(96px + env(safe-area-inset-bottom,0px)); }
+  html[data-som-ui="shop"] .gf-heart { scroll-margin-block: 16px; position: relative; z-index: 1; }
   html[data-som-ui="shop"] .nav.classic .wrap { height: 62px; gap: 8px; }
   html[data-som-ui="shop"] .nav .links #navCode { display: none; }
   html[data-som-ui="shop"] .classic .logo .lgt b { font-size: 22px; }
@@ -210,3 +213,4 @@ html[data-som-ui="codes"] .btn.ghost { border-color: var(--som-line); }
   html[data-som-ui] :is(.btn,.tpl,.vcard .pv,.tpl .sw,.reveal,.mochi-body svg) { animation: none !important; transition: none !important; }
   html[data-som-ui] :is(.bigmochi svg,.bigmochi .arm,.bigmochi .sprout,.custom-band svg,.custom-band .arm,.endband svg,.endband .arm,.mochi .sprout) { animation: none !important; }
 }
+

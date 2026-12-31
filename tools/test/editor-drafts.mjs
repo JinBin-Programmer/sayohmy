@@ -29,6 +29,13 @@ try {
     assert.equal(await field.inputValue(), value, 'Name must be entered in full before testing persistence');
   };
   const saved = () => page.waitForFunction(() => document.querySelector('#localDraft').dataset.state === 'saved');
+  // Restore reads IndexedDB asynchronously; "saved" may still describe the
+  // previous version until the replacement starts. Wait for the actual value.
+  const restored = async expected => {
+    await page.waitForFunction(value => document.querySelector('#form .group[data-section="cover"] input[type=text]')?.value === value, expected);
+    await saved();
+    assert.equal(await field.inputValue(), expected);
+  };
   await go();
   await field.waitFor();
   await page.waitForFunction(() => document.querySelector('#frame').srcdoc.includes('window.JTS_DATA='));
@@ -42,17 +49,12 @@ try {
   assert.equal(await page.locator('#form .group[data-section="intro"]').evaluate(el => el.open), true);
   await page.waitForFunction(() => document.querySelector('#frame').srcdoc.includes('"step":"intro"'));
   await page.locator('#reset').click();
-  await saved();
-  await field.waitFor();
-  assert.equal(await field.inputValue(), original);
+  await restored(original);
   await page.locator('#localRestore').click();
-  await saved();
-  await field.waitFor();
-  assert.equal(await field.inputValue(), 'Draft saved');
+  await restored('Draft saved');
   // Restoring is reversible: the version just replaced becomes the backup.
   await page.locator('#localRestore').click();
-  await saved();
-  assert.equal(await field.inputValue(), original);
+  await restored(original);
 
   // Immediately switch after an edit; the old template must still be saved.
   await setName('Before swap');
