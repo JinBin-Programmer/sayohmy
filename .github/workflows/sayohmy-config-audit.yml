@@ -1,0 +1,70 @@
+name: SayOhMy read-only production configuration audit
+on:
+  push:
+    branches: [release-config-audit]
+permissions:
+  contents: read
+jobs:
+  audit:
+    if: github.repository == 'JinBin-Programmer/sayohmy'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check current project and historical deployments (GET only)
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          set -euo pipefail
+          umask 077
+          tmp="$(mktemp -d)"
+          trap 'rm -rf "$tmp"' EXIT
+          api="https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/pages/projects/sayohmy"
+          curl -fsS -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "$api" -o "$tmp/project.json"
+          curl -fsS -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "$api/deployments?env=production&per_page=20" -o "$tmp/deployments.json"
+          jq -e '.success == true' "$tmp/project.json" >/dev/null
+          jq -e '.success == true' "$tmp/deployments.json" >/dev/null
+          current="$(jq -er .result.canonical_deployment.id "$tmp/project.json")"
+          candidate="$(jq -er '.result[]|select(.short_id=="01c88d79")|.id' "$tmp/deployments.json")"
+          curl -fsS -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "$api/deployments/$current" -o "$tmp/current.json"
+          curl -fsS -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "$api/deployments/$candidate" -o "$tmp/candidate.json"
+          curl -fsSL --max-time 20 https://sayohmy.com/api/pay -o "$tmp/live-pay.json"
+          curl -fsSL --max-time 20 https://01c88d79.sayohmy.pages.dev/api/pay -o "$tmp/candidate-pay.json" || rm -f "$tmp/candidate-pay.json"
+          python - "$tmp" <<'PY'
+          import sys,json,re,pathlib
+          p=pathlib.Path(sys.argv[1])
+          def read(name): return json.loads((p/name).read_text())
+          project=read("project.json")["result"]
+          current=read("current.json")["result"]
+          candidate=read("candidate.json")["result"]
+          cfg=project["deployment_configs"]["production"]
+          expected=re.search(r'^id = "([0-9a-f]{32})"',pathlib.Path("wrangler.toml").read_text(),re.M).group(1)
+          def summary(name,value): print(f"{name}: {json.dumps(value,sort_keys=True)}")
+          summary("Rollback restored previous deployment",current["id"]!=candidate["id"])
+          summary("Current project has expected production branch",project.get("production_branch")=="main")
+          summary("Current project has original customer KV binding",cfg.get("kv_namespaces",{}).get("PAGES_KV",{}).get("namespace_id")==expected)
+          summary("Current project has original viewer URL",cfg.get("env_vars",{}).get("VIEW_URL",{}).get("value")=="https://for.sayohmy.com")
+          summary("Production config property names",sorted(cfg.keys()))
+          # Print only field names, booleans and counts; never values of bindings,
+          # environment variables, IDs, credentials or returned customer data.
+          summary("Prior deployment properties",sorted(current.keys()))
+          summary("Candidate deployment properties",sorted(candidate.keys()))
+          summary("Prior and candidate common properties that differ",sorted(k for k in current.keys()&candidate.keys() if current[k]!=candidate[k]))
+          for key in ("env_vars","kv_namespaces","compatibility_date","compatibility_flags","deployment_configs"):
+              if key in current and key in candidate:
+                  summary(key+" same between prior and candidate",current[key]==candidate[key])
+          if isinstance(current.get("env_vars"),dict) and isinstance(candidate.get("env_vars"),dict):
+              a=current["env_vars"]; b=candidate["env_vars"]
+              summary("Environment variable names identical",a.keys()==b.keys())
+              summary("Environment variable entries changed count",sum(a.get(k)!=b.get(k) for k in a.keys()|b.keys()))
+          live=read("live-pay.json")
+          summary("Live payment API and orders available",live.get("orders") is True and isinstance(live.get("enabled"),bool))
+          summary("Live API viewer URL matches",live.get("view")=="https://for.sayohmy.com")
+          if (p/"candidate-pay.json").exists():
+              other=read("candidate-pay.json")
+              summary("Candidate payment API identical to live",all(live.get(k)==other.get(k) for k in ("enabled","orders","price","prices","mode","view")))
+          else: summary("Candidate payment API accessible",False)
+          PY
