@@ -1,0 +1,158 @@
+name: SayOhMy activate audited production release
+on:
+  push:
+    branches: [release-config-audit]
+    paths: ['.github/workflows/sayohmy-activate-verified.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: sayohmy-deploy-refs/heads/main
+  cancel-in-progress: false
+jobs:
+  activate:
+    if: github.repository == 'JinBin-Programmer/sayohmy' && github.ref == 'refs/heads/release-config-audit'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Confirm exact previously tested main commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          sha="7beda8ad25cf235a4c8c2b6a580cfb4f86a7a394"
+          test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq '.object.sha')" = "$sha"
+          test "$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/52895217519" --jq '.head_sha')" = "$sha"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/52895217519/jobs?filter=latest" > "$RUNNER_TEMP/release-jobs.json"
+          jq -e '[.jobs[] | select(.name == "build-preview" or .name == "browser-qa") | .conclusion] == ["success","success"]' "$RUNNER_TEMP/release-jobs.json" >/dev/null
+          rm -f "$RUNNER_TEMP/release-jobs.json"
+          echo "Verified that the exact main commit passed build and browser QA."
+      - name: Activate only the previously audited Pages deployment and verify live
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import urllib.request, urllib.error, json, os, time, re, datetime, hashlib
+          SHA = "7beda8ad25cf235a4c8c2b6a580cfb4f86a7a394"
+          SHORT = "01c88d79"
+          SITE = "https://sayohmy.com"
+          CANDIDATE = "https://01c88d79.sayohmy.pages.dev"
+          API = "https://api.cloudflare.com/client/v4/accounts/" + os.environ["CLOUDFLARE_ACCOUNT_ID"] + "/pages/projects/sayohmy"
+          TOKEN = os.environ["CLOUDFLARE_API_TOKEN"]
+          def require(condition, message):
+              if not condition: raise RuntimeError(message)
+          def request(url, headers=None, method="GET"):
+              req=urllib.request.Request(url,headers=headers or {},method=method)
+              with urllib.request.urlopen(req,timeout=18) as res:
+                  return res.read(8_000_000)
+          def api(path="", method="GET"):
+              try:
+                  result=json.loads(request(API+path,{"Authorization":"Bearer "+TOKEN,"Accept":"application/json"},method))
+              except urllib.error.HTTPError as exc:
+                  raise RuntimeError("Cloudflare API returned HTTP "+str(exc.code)) from None
+              require(result.get("success") is True,"Cloudflare API rejected request")
+              return result["result"]
+          def get(base, path):
+              return request(base+path+("&" if "?" in path else "?")+"release_verify="+str(time.time_ns()),{"Cache-Control":"no-cache","User-Agent":"SayOhMy-ReleaseVerification/1.0"})
+          def payment(base):
+              p=json.loads(get(base,"/api/pay"))
+              require(p.get("orders") is True and isinstance(p.get("enabled"),bool),"Payment/order endpoint failed expected read-only checks")
+              require(p.get("view")=="https://for.sayohmy.com" and isinstance(p.get("prices"),dict),"Payment endpoint viewer or prices differ")
+              return {k:p.get(k) for k in ("enabled","orders","price","prices","mode","view")}
+          def marker(base):
+              m=json.loads(get(base,"/release-build.json"))
+              require(m.get("commit")==SHA and m.get("production") is True and m.get("mode")=="production","Release marker does not match tested main commit")
+          def page_checks(base):
+              home=get(base,"/").decode("utf-8")
+              require('data-som-ui="shop"' in home and "shop/ui-redesign-v2.css" in home and "gift-finder" in home,"Expected redesigned homepage not found")
+              editor=get(base,"/editor.html").decode("utf-8")
+              require('data-som-ui="editor"' in editor and "shop/ui-redesign-v2.css" in editor,"Expected redesigned editor not found")
+              posters=get(base,"/shop/preview-posters.js").decode("utf-8")
+              require("SOM_VERIFIED_POSTERS" in posters and len(set(re.findall(r'["\'](?:en|zh|ms)/[a-z0-9-]+["\']',posters)))==90,"Verified template poster inventory differs")
+              for route in ("/my-surprises.html","/guide.html","/admin.html","/sitemap.xml"):
+                  require(bool(get(base,route)),"Required public route missing: "+route)
+              css=get(base,"/shop/ui-redesign-v2.css")
+              require(len(css)>1000,"Redesign stylesheet missing")
+              return hashlib.sha256(css).hexdigest()
+          def config(project):
+              return project["deployment_configs"]["production"]
+          def changed_fields(a,b):
+              return sorted(k for k in a.keys()|b.keys() if (k in a)!=(k in b) or a.get(k)!=b.get(k))
+          def deployment(project,did):
+              require(isinstance(did,str) and re.fullmatch(r"[0-9a-fA-F-]{36}",did) is not None,"Unexpected deployment ID format")
+              return api("/deployments/"+did)
+          def stamp(d):
+              return datetime.datetime.fromisoformat(d["created_on"].replace("Z","+00:00"))
+          before=api()
+          require(before.get("name")=="sayohmy" and before.get("production_branch")=="main" and "sayohmy.com" in before.get("domains",[]),"Wrong production project; refusing activation")
+          settings=config(before)
+          require(settings.get("kv_namespaces",{}).get("PAGES_KV",{}).get("namespace_id") and settings.get("env_vars",{}).get("VIEW_URL",{}).get("value")=="https://for.sayohmy.com","Existing customer storage or viewer binding is missing")
+          prior=deployment(before,before["canonical_deployment"]["id"])
+          matches=[d for d in api("/deployments?env=production&per_page=20") if d.get("short_id")==SHORT]
+          require(len(matches)==1,"Audited deployment not uniquely present")
+          target=deployment(before,matches[0]["id"])
+          require(target.get("short_id")==SHORT and target.get("environment")=="production" and target.get("production_branch")=="main" and target.get("project_name")=="sayohmy" and target.get("latest_stage",{}).get("status")=="success" and target.get("deployment_trigger",{}).get("metadata",{}).get("commit_hash")==SHA and target.get("uses_functions") is True,"Audited deployment no longer matches tested production release")
+          require(prior.get("environment")=="production" and prior.get("latest_stage",{}).get("status")=="success","Current deployment is not a verified production rollback point")
+          require(prior["id"]==target["id"] or stamp(prior)<stamp(target),"A newer production release exists; refusing overwrite")
+          runtime_keys=("env_vars","kv_namespaces","compatibility_date","compatibility_flags","usage_model","build_image_major_version","uses_functions")
+          require(all(k in prior and k in target and prior[k]==target[k] for k in runtime_keys),"Runtime settings differ between prior and candidate; refusing activation")
+          require(target["kv_namespaces"].get("PAGES_KV",{}).get("namespace_id")==settings["kv_namespaces"]["PAGES_KV"]["namespace_id"],"Candidate customer storage binding differs")
+          baseline=payment(SITE)
+          require(payment(CANDIDATE)==baseline,"Audited candidate payment API differs from live; refusing activation")
+          marker(CANDIDATE)
+          css_hash=page_checks(CANDIDATE)
+          print("Preflight passed: exact QA-tested candidate, identical runtime settings, reachable redesigned pages, 90 posters, and identical payment API.",flush=True)
+          # Recheck canonical deployment immediately before switching. No project
+          # configuration, domains, environment variables, KV or files are written.
+          latest=api()
+          require(latest["canonical_deployment"]["id"]==prior["id"] and not changed_fields(settings,config(latest)),"Production changed during preflight; refusing activation")
+          switched=False
+          try:
+              if prior["id"]!=target["id"]:
+                  print("Activating existing verified production deployment (no upload).",flush=True)
+                  switched=True
+                  api("/deployments/"+target["id"]+"/rollback","POST")
+              else:
+                  print("Verified target already active; no production change needed.",flush=True)
+              last_error="not yet propagated"
+              for attempt in range(15):
+                  try:
+                      state=api()
+                      require(state["canonical_deployment"]["id"]==target["id"],"Cloudflare has not yet switched canonical deployment")
+                      diff=changed_fields(settings,config(state))
+                      require(not diff,"Project configuration changed: "+", ".join(diff))
+                      marker(SITE)
+                      require(payment(SITE)==baseline,"Live payment API no longer matches baseline")
+                      require(page_checks(SITE)==css_hash,"Live redesign stylesheet differs from audited candidate")
+                      print("VERIFIED: https://sayohmy.com serves the tested redesigned release.",flush=True)
+                      print("Homepage, editor, saved surprises, guide, admin, sitemap, 90 template posters, payment API and original project configuration verified.",flush=True)
+                      with open(os.environ["GITHUB_STEP_SUMMARY"],"a") as f:
+                          f.write("## Production release verified\n\n[SayOhMy](https://sayohmy.com)\n\nRelease: `"+SHA+"`\n\nExisting Pages deployment activated without uploading, configuration changes, or payment transactions.\n")
+                      break
+                  except Exception as exc:
+                      last_error=str(exc)
+                      if last_error.startswith("Project configuration changed:"): raise
+                      time.sleep(4)
+              else:
+                  raise RuntimeError("Live verification failed: "+last_error)
+          except Exception as exc:
+              print("Activation or verification failed: "+str(exc),flush=True)
+              if switched:
+                  state=api()
+                  if state["canonical_deployment"]["id"]==target["id"]:
+                      api("/deployments/"+prior["id"]+"/rollback","POST")
+                      restored=False
+                      for attempt in range(12):
+                          try:
+                              restored=api()["canonical_deployment"]["id"]==prior["id"] and payment(SITE)==baseline
+                              if restored: break
+                          except Exception: pass
+                          time.sleep(4)
+                      print("Previous production deployment and payment API restored: "+str(restored),flush=True)
+                      require(restored,"Rollback could not be verified; check Cloudflare dashboard")
+                  else:
+                      print("Candidate not canonical; no unrelated deployment was rolled back.",flush=True)
+              raise SystemExit(1) from None
+          PY
